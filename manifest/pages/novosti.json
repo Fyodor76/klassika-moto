@@ -1,0 +1,6 @@
+{
+  "order": 40,
+  "uri": "/novosti",
+  "title": "Новости",
+  "blocks": ["site_nav", "news_page", "site_footer", "site_chrome"]
+}

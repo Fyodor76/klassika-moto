@@ -1,0 +1,78 @@
+{
+  "id": "klassika-moto",
+  "title": "Классика Мото",
+  "version": "0.1.17",
+  "kind": "landing",
+  "renderer": "astro",
+  "editor": "theme-blocks",
+  "active": true,
+  "source": "dealercms-sites/klassika-moto",
+  "asset_base_url": "https://80pyeo2vg2.a.trbcdn.net/themes/klassika-moto/0.1.17/",
+  "package": {
+    "artifact_url": "",
+    "entrypoint": "render.js",
+    "preview_entrypoint": "render.js",
+    "render_mode": "module"
+  },
+  "framework": {
+    "name": "astro",
+    "status": "module",
+    "current_delivery": "astro-container-ssr",
+    "output": "module",
+    "render_mode": "module",
+    "entrypoint": "render.js",
+    "container_entry": "src/render/containerEntry.ts",
+    "pages_dir": "src/pages",
+    "layouts_dir": "src/layouts",
+    "components_dir": "src/components/blocks",
+    "registry": "src/blocks/registry.ts"
+  },
+  "payload": {
+    "site": true,
+    "page": true,
+    "seo": true,
+    "floors": true,
+    "floor_shape": {
+      "id": "string",
+      "type": "block type",
+      "props": "object"
+    }
+  },
+  "panelSettings": {
+    "nav": {
+      "stages": false,
+      "tools": false,
+      "formsConstructor": false,
+      "structure": false,
+      "layouts": false,
+      "collections": false,
+      "auto": false,
+      "dealerships": false
+    },
+    "pages": {
+      "create": true,
+      "copy": true,
+      "delete": true,
+      "editUri": true,
+      "hideFromMenu": true,
+      "menuHeaderNotClickable": false,
+      "collectionTab": false,
+      "sortOrder": true
+    },
+    "floors": {
+      "add": true,
+      "remove": true,
+      "reorder": true,
+      "offsets": false
+    }
+  },
+  "notes": [
+    "Источник правды — папка manifest/ (theme.json + pages/ + blocks/). Корневой theme.manifest.json собирается скриптом build-manifest.",
+    "CI публикует собранный theme.manifest.json в каталог тем.",
+    "render.sites: themeId → каталог → package.artifact_url (S3 tarball) → кэш в поде, не checkout темы.",
+    "Браузерная статика (css/, images/, app.js) — S3; asset_base_url = …/themes/{id}/{version}/.",
+    "Каталог техники, бренды и модалка заявки наполняются из app.js по id (#product-grid, #brand-track, #request-dialog).",
+    "Пустые props блока = тексты и картинки по умолчанию из компонента.",
+    "Новая страница = новый файл в manifest/pages/. Разметка блоков — src/components/blocks/*.astro."
+  ]
+}

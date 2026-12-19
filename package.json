@@ -1,0 +1,38 @@
+{
+  "name": "klassika-moto",
+  "private": true,
+  "version": "0.1.17",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 4322",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1 --port 4322",
+    "build:manifest": "node scripts/build-manifest.mjs",
+    "validate:manifest": "npm run build:manifest && node scripts/validate-theme-manifest.mjs theme.manifest.json && node scripts/validate-theme-structure.mjs",
+    "validate": "npm run build:islands && npm run validate:manifest",
+    "embed:theme": "node scripts/embed-theme-data.mjs",
+    "build:islands": "node scripts/build-client-islands.mjs",
+    "build:css": "node scripts/bundle-theme-css.mjs --write",
+    "build:ssr": "node scripts/embed-theme-data.mjs && node scripts/build-ssr-bundle.mjs",
+    "pack:render": "npm run build:islands && npm run build:css && node scripts/pack-theme-render.mjs",
+    "upload:render": "npm run build:css && node scripts/upload-theme-artifact.mjs",
+    "smoke:render": "npm run build:islands && npm run build:ssr && node scripts/smoke-render.mjs",
+    "render:fixture": "node scripts/render-fixture.mjs",
+    "test": "node scripts/embed-theme-data.mjs && node --test \"src/**/*.test.mjs\"",
+    "version:bump": "node scripts/bump-version.mjs",
+    "version:patch": "node scripts/bump-version.mjs patch",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.0.1",
+    "astro": "^5.14.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.9.2"
+  }
+}

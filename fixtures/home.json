@@ -1,0 +1,30 @@
+{
+  "themeId": "klassika-moto",
+  "site": { "id": "local", "clientId": "local-client", "domain": "localhost" },
+  "page": { "id": "home", "uri": "/" },
+  "seo": {
+    "title": "Классика Мото СПБ — мотоциклы, квадроциклы и снегоходы в Санкт-Петербурге",
+    "description": "Мотосалон «Классика Мото» на Руставели в Санкт-Петербурге: мотоциклы, квадроциклы и снегоходы. Каталог, цены, кредит, доставка.",
+    "openGraph": {
+      "title": "Классика Мото СПБ — мотоциклы, квадроциклы и снегоходы",
+      "description": "Мотосалон на Руставели в Санкт-Петербурге: каталог техники, цены, кредит и доставка.",
+      "type": "website",
+      "locale": "ru_RU",
+      "siteName": "Классика Мото"
+    }
+  },
+  "assetBaseUrl": "/",
+  "floors": [
+    { "id": "nav", "type": "site_nav", "props": {} },
+    { "id": "hero", "type": "hero", "props": {} },
+    { "id": "journey", "type": "journey_showcase", "props": {} },
+    { "id": "catalog", "type": "catalog_preview", "props": {} },
+    { "id": "brands", "type": "brands_marquee", "props": {} },
+    { "id": "buyers", "type": "buyers", "props": {} },
+    { "id": "news", "type": "news_offers", "props": {} },
+    { "id": "consult", "type": "consult_form", "props": {} },
+    { "id": "salon", "type": "salon_contacts", "props": {} },
+    { "id": "footer", "type": "site_footer", "props": {} },
+    { "id": "chrome", "type": "site_chrome", "props": {} }
+  ]
+}

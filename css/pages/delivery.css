@@ -1,0 +1,154 @@
+/* —— Доставка —— */
+.delivery-page__intro {
+  margin-bottom: 0;
+}
+.delivery-page__methods {
+  margin-top: 42px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--night);
+  color: var(--cream);
+}
+.delivery-page__method {
+  padding: 34px 32px 42px;
+  border-right: 1px solid #ffffff27;
+}
+.delivery-page__method:last-child {
+  border: 0;
+}
+.delivery-page__idx {
+  color: #ed6877;
+  font: 500 16px Oswald, sans-serif;
+}
+.delivery-page__method h2 {
+  font: 500 33px / 1.2 Oswald, sans-serif;
+  margin: 34px 0 15px;
+}
+.delivery-page__method p {
+  font-size: 14px;
+  line-height: 1.85;
+  color: #b7bab8;
+  margin: 0;
+}
+.delivery-page__summary {
+  color: #717471;
+  font-size: 12px;
+  line-height: 1.75;
+  margin: 16px 0 0;
+}
+.delivery-page__sectionhead {
+  margin-bottom: 35px;
+}
+.delivery-page__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid #ceccc6;
+}
+.delivery-page__steps li {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 25px;
+  border-bottom: 1px solid #ceccc6;
+  padding: 25px 0;
+}
+.delivery-page__steps li > span {
+  font: 500 41px Oswald, sans-serif;
+  color: var(--red);
+}
+.delivery-page__steps h3 {
+  font: 500 27px Oswald, sans-serif;
+  margin: 0 0 7px;
+}
+.delivery-page__steps li p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #656764;
+  margin: 0;
+}
+.delivery-page__rateshead {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 40px;
+  margin-bottom: 30px;
+}
+.delivery-page__rateshead .km-title {
+  margin-bottom: 0;
+}
+.delivery-page__rateshead p {
+  font-size: 12px;
+  color: #b9bbb9;
+  line-height: 1.8;
+  max-width: 440px;
+  margin: 0;
+}
+.delivery-page__tablewrap {
+  overflow-x: auto;
+}
+.delivery-page__rates table {
+  border-collapse: collapse;
+  min-width: 780px;
+  width: 100%;
+  font-size: 13px;
+}
+.delivery-page__rates th,
+.delivery-page__rates td {
+  text-align: left;
+  padding: 20px 14px;
+  border-bottom: 1px solid #ffffff25;
+}
+.delivery-page__rates thead th {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #afb1af;
+}
+.delivery-page__rates tbody th {
+  font-weight: 800;
+}
+.delivery-page__rates tbody td:last-child {
+  color: #fff;
+  font-weight: 800;
+}
+.delivery-page__disclaimer {
+  font-size: 12px;
+  color: #b3b5b3;
+  line-height: 1.7;
+  max-width: 920px;
+  margin: 18px 0 10px;
+}
+.delivery-page__rates .km-btn--text {
+  color: var(--cream);
+  border-bottom-color: var(--red);
+}
+@media (max-width: 850px) {
+  .delivery-page__methods {
+    grid-template-columns: 1fr;
+    margin-top: 30px;
+  }
+  .delivery-page__method {
+    border-right: 0;
+    border-bottom: 1px solid #ffffff28;
+    padding: 25px;
+  }
+  .delivery-page__method:last-child {
+    border: 0;
+  }
+  .delivery-page__method h2 {
+    margin: 14px 0;
+  }
+  .delivery-page__steps li {
+    grid-template-columns: 55px 1fr;
+    gap: 14px;
+  }
+  .delivery-page__steps li > span {
+    font-size: 30px;
+  }
+  .delivery-page__rateshead {
+    display: block;
+  }
+  .delivery-page__rateshead p {
+    margin-top: 15px;
+  }
+}

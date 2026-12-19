@@ -1,0 +1,183 @@
+/* home/dialog.css — extracted from style.css */
+.dialog {
+  width: min(92vw, 480px);
+  max-height: min(90vh, 720px);
+  margin: auto;
+  padding: 28px 28px 24px;
+  border: 0;
+  background: var(--cream);
+  color: var(--night);
+  overflow: auto;
+  opacity: 0;
+  transform: translateY(14px) scale(0.98);
+  transition:
+    opacity 0.28s ease,
+    transform 0.28s ease,
+    overlay 0.28s allow-discrete,
+    display 0.28s allow-discrete;
+}
+
+.dialog[open] {
+  opacity: 1;
+  transform: none;
+}
+
+.dialog[open].is-closing {
+  opacity: 0;
+  transform: translateY(14px) scale(0.98);
+}
+
+@starting-style {
+  .dialog[open] {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+}
+
+.dialog::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+  opacity: 0;
+  transition:
+    opacity 0.28s ease,
+    overlay 0.28s allow-discrete,
+    display 0.28s allow-discrete;
+}
+
+.dialog[open]::backdrop {
+  opacity: 1;
+}
+
+.dialog[open].is-closing::backdrop {
+  opacity: 0;
+}
+
+@starting-style {
+  .dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog,
+  .dialog::backdrop {
+    transition: none;
+  }
+
+  .dialog,
+  .dialog[open],
+  .dialog[open].is-closing {
+    opacity: 1;
+    transform: none;
+  }
+
+  .dialog::backdrop,
+  .dialog[open]::backdrop,
+  .dialog[open].is-closing::backdrop {
+    opacity: 1;
+  }
+}
+
+.dialog form {
+  display: flex;
+  flex-direction: column;
+}
+
+.dialog-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 12px;
+}
+
+.dialog-head h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: clamp(26px, 3.5vw, 34px);
+  line-height: 1.12;
+}
+
+.dialog-lead {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.dialog-choice {
+  margin: 0 0 22px;
+  color: var(--night);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.dialog-field {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 14px;
+}
+
+.dialog label {
+  display: block;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.dialog input,
+.dialog textarea {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #cfcbc3;
+  background: var(--cream);
+  border-radius: 0;
+}
+
+.dialog textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.dialog input:focus,
+.dialog textarea:focus {
+  outline: none;
+  border-color: var(--night);
+}
+
+.dialog .cta {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.dialog .form-status {
+  min-height: 0;
+  margin: 10px 0 0;
+}
+
+.dialog .form-status:empty { display: none; }
+
+.dialog .fine {
+  margin: 14px 0 0;
+}
+
+.close {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: -4px -10px 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--night);
+  font-size: 28px;
+  line-height: 1;
+}
+
+.close:hover { color: var(--red); }

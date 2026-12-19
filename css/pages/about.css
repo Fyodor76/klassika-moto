@@ -1,0 +1,116 @@
+/* —— О компании —— */
+.about-page__brand-main,
+.about-page__brand-sub {
+  display: block;
+}
+.about-page__brand-sub {
+  color: var(--red);
+}
+.about-page__slogan {
+  font: 500 clamp(23px, 2.4vw, 36px) / 1.3 Oswald, Impact, sans-serif;
+  margin: 0 0 27px;
+}
+.about-page__lead {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.about-page__body {
+  margin-top: 0;
+}
+.about-page__actions {
+  margin-top: 35px;
+}
+.about-page__photo {
+  aspect-ratio: 1.12;
+  margin: 0;
+  background: #d6d7d4;
+  overflow: hidden;
+}
+.about-page__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.about-page__caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #697071;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+.about-page__redline {
+  height: 2px;
+  background: var(--red);
+  width: 48px;
+}
+.about-page__benefits-title {
+  font-size: clamp(36px, 3.8vw, 60px);
+  font-weight: 500;
+  line-height: 1.15;
+  text-transform: none;
+  margin: 8px 0 55px;
+}
+.about-page__benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid #ffffff3a;
+  gap: 0;
+}
+.about-page__benefit {
+  padding: 34px 32px 35px 0;
+  min-height: 280px;
+}
+.about-page__benefit + .about-page__benefit {
+  border-left: 1px solid #ffffff30;
+  padding-left: 34px;
+}
+.about-page__benefit-num {
+  color: #f35a6c;
+  font: 500 17px Oswald, sans-serif;
+}
+.about-page__benefit h3 {
+  font: 500 clamp(26px, 2.4vw, 37px) / 1.18 Oswald, sans-serif;
+  margin: 47px 0 17px;
+}
+.about-page__benefit p {
+  max-width: 335px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #b9babb;
+  margin: 0;
+}
+
+@media (max-width: 850px) {
+  .about-page__photo {
+    aspect-ratio: 1.6;
+  }
+  .about-page__benefit-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-page__benefit,
+  .about-page__benefit + .about-page__benefit {
+    min-height: 0;
+    border-left: 0;
+    border-bottom: 1px solid #ffffff30;
+    padding: 28px 0;
+  }
+  .about-page__benefit h3 {
+    margin: 20px 0 10px;
+  }
+  .about-page__slogan {
+    font-size: 28px;
+  }
+}
+@media (max-width: 600px) {
+  .about-page__slogan {
+    font-size: 25px;
+  }
+  .about-page__benefits-title {
+    margin-bottom: 31px;
+  }
+}

@@ -1,0 +1,14 @@
+---
+type Props = {
+  type: string
+  props?: Record<string, unknown>
+  assetBaseUrl?: string
+  floors?: unknown[]
+}
+
+const { type } = Astro.props
+---
+
+<section class="theme-block theme-block--unknown" data-block={type} hidden>
+  <!-- Блок {type} не поддерживается темой klassika-moto -->
+</section>

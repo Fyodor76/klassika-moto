@@ -1,0 +1,141 @@
+---
+import { themeAsset } from '../../lib/assets'
+import { mergeProps } from '../../lib/props'
+import Container from '../ui/Container.astro'
+import Section from '../ui/Section.astro'
+
+type Props = { type: string; props?: Record<string, unknown>; assetBaseUrl?: string; floors?: unknown[] }
+
+const asset = (rel: string) => themeAsset(Astro.props.assetBaseUrl, rel)
+
+const defaults = {
+  variant: '2',
+  eyebrow: 'ПОДБОР ТЕХНИКИ',
+  title: 'Помочь выбрать технику?',
+  text: 'Расскажите, где планируете ездить и на какой бюджет рассчитываете. Подскажем подходящие модели и наличие в салоне.',
+  lightText: 'Расскажите, где планируете ездить и на какой бюджет рассчитываете. Менеджер подберёт модели и уточнит, какие из них можно посмотреть в салоне.',
+  darkEyebrow: 'ПОДБОР ТЕХНИКИ',
+  darkTitle: 'Поможем подобрать вашу технику.',
+  darkText: 'Подскажем подходящие модели и наличие в салоне.',
+  formTitle: 'Оставьте контакты',
+  phoneLabel: 'Номер телефона',
+  phonePlaceholder: 'Номер телефона',
+  nameLabel: 'Как к вам обращаться?',
+  namePlaceholder: 'Как к вам обращаться?',
+  wishLabel: 'Комментарий',
+  wishPlaceholder: 'Ваши пожелания (марка, тип техники, бюджет)',
+  submitLabel: 'Получить консультацию',
+  policyLabel: 'Политика конфиденциальности',
+  policyHref: 'https://klassika-moto.ru/data/politika.pdf',
+  callText: 'Удобнее позвонить?',
+  phone: '+7 (812) 336-98-88',
+  phoneHref: 'tel:+78123369888',
+  mountains: 'images/consult-mountains.webp',
+  photo: 'images/showcase-atv.webp',
+}
+
+const p = mergeProps(defaults, Astro.props.props)
+const variant = String(p.variant || defaults.variant)
+const mountains = asset(String(p.mountains || defaults.mountains))
+const photo = asset(String(p.photo || defaults.photo))
+const showFormTitle = Boolean(String(p.formTitle || '').trim())
+---
+
+<Section
+  class="consult"
+  id="consult"
+  dataBlock="consult_form"
+  tone="cream"
+  pad="flush"
+  ariaLabelledby="consult-title"
+  dataConsultVariant={variant}
+>
+  <img class="consult-mountains" src={mountains} alt="" aria-hidden="true" />
+
+  <div class="consult-variant-bar">
+    <Container>
+      <div class="consult-variant-switch" role="group" aria-label="Вариант формы">
+        <button type="button" class="consult-variant-btn is-active" data-consult-variant-btn="2">2 · Без карточки</button>
+        <button type="button" class="consult-variant-btn" data-consult-variant-btn="3">3 · Компакт</button>
+        <button type="button" class="consult-variant-btn" data-consult-variant-btn="credit">Кредит</button>
+        <button type="button" class="consult-variant-btn" data-consult-variant-btn="light">4 · Линия</button>
+        <button type="button" class="consult-variant-btn" data-consult-variant-btn="dark">В2 · Тёмный</button>
+      </div>
+    </Container>
+  </div>
+
+  <Container>
+    <div class="consult-panel">
+      <div class="consult-media" style={`--consult-photo: url('${photo.replaceAll("'", "%27")}')`}>
+        <div class="consult-copy">
+          <p class="consult-eyebrow consult-eyebrow--light">{String(p.eyebrow)}</p>
+          <p class="consult-eyebrow consult-eyebrow--dark" hidden>{String(p.darkEyebrow)}</p>
+          <h2 id="consult-title" class="consult-title consult-title--light">{String(p.title)}</h2>
+          <h2 class="consult-title consult-title--dark" hidden>{String(p.darkTitle)}</h2>
+          <p class="consult-lead consult-lead--light">{String(p.text)}</p>
+          <p class="consult-lead consult-lead--line" hidden>{String(p.lightText)}</p>
+          <p class="consult-lead consult-lead--dark" hidden>{String(p.darkText)}</p>
+        </div>
+      </div>
+
+      <div class="consult-form-col">
+        <form id="consult-form" class="consult-form" novalidate>
+          {showFormTitle ? <h3 class="consult-form-title">{String(p.formTitle)}</h3> : null}
+
+          <div class="consult-fields">
+            <div class="consult-field">
+              <label class="visually-hidden" for="consult-phone">{String(p.phoneLabel)}</label>
+              <input
+                id="consult-phone"
+                name="phone"
+                type="tel"
+                autocomplete="tel"
+                inputmode="tel"
+                placeholder={String(p.phonePlaceholder)}
+                required
+                minlength="10"
+              />
+              <p class="field-error" id="consult-phone-error" hidden></p>
+            </div>
+
+            <div class="consult-field">
+              <label class="visually-hidden" for="consult-name">{String(p.nameLabel)}</label>
+              <input
+                id="consult-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                placeholder={String(p.namePlaceholder)}
+                maxlength="80"
+              />
+            </div>
+          </div>
+
+          <div class="consult-field">
+            <label class="visually-hidden" for="consult-wish">{String(p.wishLabel)}</label>
+            <textarea
+              id="consult-wish"
+              name="wish"
+              rows="3"
+              placeholder={String(p.wishPlaceholder)}
+              maxlength="600"
+            ></textarea>
+          </div>
+
+          <button class="consult-submit" type="submit">
+            <span>{String(p.submitLabel)}</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 12h16m-7-7 7 7-7 7"></path>
+            </svg>
+          </button>
+
+          <p class="form-status" id="consult-status" role="status" aria-live="polite"></p>
+          <p class="consult-legal">
+            <a href={String(p.policyHref)}>{String(p.policyLabel)}</a>.
+            {String(p.callText)} <a href={String(p.phoneHref)}>{String(p.phone)}</a>.
+          </p>
+        </form>
+      </div>
+    </div>
+  </Container>
+</Section>

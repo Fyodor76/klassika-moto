@@ -1,0 +1,122 @@
+{
+  "order": 100,
+  "type": "site_footer",
+  "title": "Подвал: подписка и навигация",
+  "component": "blocks/SiteFooter.astro",
+  "fields": [
+    {
+      "key": "subscribeTitle",
+      "type": "input",
+      "label": "Заголовок подписки (горизонт)"
+    },
+    {
+      "key": "subscribeLead",
+      "type": "input",
+      "label": "Подзаголовок (горизонт)"
+    },
+    {
+      "key": "footerTitle",
+      "type": "input",
+      "label": "Заголовок (в футере)"
+    },
+    {
+      "key": "footerLead",
+      "type": "input",
+      "label": "Подзаголовок (в футере)"
+    },
+    {
+      "key": "accentTitle",
+      "type": "input",
+      "label": "Заголовок (акцент)"
+    },
+    {
+      "key": "accentLead",
+      "type": "input",
+      "label": "Подзаголовок (акцент)"
+    },
+    {
+      "key": "subscribeButton",
+      "type": "input",
+      "label": "Кнопка подписки"
+    },
+    {
+      "key": "consentLabel",
+      "type": "input",
+      "label": "Текст согласия"
+    },
+    {
+      "key": "policyHref",
+      "type": "input",
+      "label": "Ссылка на политику"
+    },
+    {
+      "key": "phone",
+      "type": "input",
+      "label": "Телефон"
+    },
+    {
+      "key": "phoneHref",
+      "type": "input",
+      "label": "tel: ссылка"
+    },
+    {
+      "key": "copyright",
+      "type": "input",
+      "label": "Копирайт"
+    },
+    {
+      "key": "navLinks",
+      "type": "pack",
+      "label": "Навигация",
+      "itemFields": [
+        {
+          "key": "label",
+          "type": "input",
+          "label": "Текст"
+        },
+        {
+          "key": "href",
+          "type": "input",
+          "label": "Ссылка"
+        },
+        {
+          "key": "category",
+          "type": "input",
+          "label": "Категория каталога (moto / atv / snow)"
+        }
+      ]
+    },
+    {
+      "key": "salonLinks",
+      "type": "pack",
+      "label": "Салон",
+      "itemFields": [
+        {
+          "key": "label",
+          "type": "input",
+          "label": "Текст"
+        },
+        {
+          "key": "href",
+          "type": "input",
+          "label": "Ссылка"
+        }
+      ]
+    }
+  ],
+  "defaultProps": {
+    "subscribeTitle": "Новости и новинки на почту",
+    "subscribeLead": "Поступления, новые модели и акции салона.",
+    "footerTitle": "Будьте в курсе новинок",
+    "footerLead": "Редкие письма о поступлениях и предложениях.",
+    "accentTitle": "Первым узнавайте о новых моделях",
+    "accentLead": "Новости салона без лишних писем.",
+    "subscribeButton": "Подписаться",
+    "consentLabel": "Согласен получать рассылку на условиях",
+    "policyLabel": "Политики конфиденциальности",
+    "policyHref": "https://klassika-moto.ru/data/politika.pdf",
+    "phone": "+7 (812) 336-98-88",
+    "phoneHref": "tel:+78123369888",
+    "copyright": "© 2026 Классика Мото"
+  }
+}

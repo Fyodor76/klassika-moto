@@ -1,0 +1,111 @@
+---
+import { themeAsset } from '../../lib/assets'
+import { list, mergeProps, resolveImage } from '../../lib/props'
+import Container from '../ui/Container.astro'
+import Eyebrow from '../ui/Eyebrow.astro'
+import Section from '../ui/Section.astro'
+
+type Props = { type: string; props?: Record<string, unknown>; assetBaseUrl?: string; floors?: unknown[] }
+
+const asset = (rel: string) => themeAsset(Astro.props.assetBaseUrl, rel)
+
+type Slide = {
+  kicker: string
+  title: string
+  text: string
+  linkLabel: string
+  category: string
+  image: string
+  alt: string
+  reverse?: boolean
+}
+
+const defaults = {
+  ariaLabel: 'Виды мототехники',
+  eyebrow: 'Найди свой формат движения',
+  slides: [
+    {
+      kicker: '01 / Вне асфальта',
+      title: 'Квадроциклы',
+      text: 'Для маршрутов, которые не ограничиваются асфальтом.',
+      linkLabel: 'Смотреть модели',
+      category: 'atv',
+      image: 'images/showcase-atv.webp',
+      alt: 'HiSUN Tactic 550',
+      reverse: true,
+    },
+    {
+      kicker: '02 / Зимний маршрут',
+      title: 'Снегоходы',
+      text: 'Для движения даже тогда, когда привычные дороги скрыты снегом.',
+      linkLabel: 'Смотреть модели',
+      category: 'snow',
+      image: 'images/showcase-snow.webp',
+      alt: 'Снегоход',
+      reverse: false,
+    },
+    {
+      kicker: '03 / Город и трасса',
+      title: 'Мотоциклы',
+      text: 'Движение каждый день или дорога за горизонт — выбирай свой темп.',
+      linkLabel: 'Смотреть модели',
+      category: 'moto',
+      image: 'images/showcase-moto.webp',
+      alt: 'Мотоцикл для города и трассы',
+      reverse: true,
+    },
+  ] as Slide[],
+}
+
+const p = mergeProps(defaults, Astro.props.props)
+const slides = list<Slide>(p.slides, defaults.slides)
+const pad = (n: number) => String(n).padStart(2, '0')
+---
+
+<Section class="path-intro" id="journey" dataBlock="journey_showcase" pad="flush" ariaLabel={String(p.ariaLabel)}>
+  <Container class="path-pinned">
+    <div class="showcase-top">
+      <Eyebrow class="eyebrow">{String(p.eyebrow)}</Eyebrow>
+      <div class="showcase-counter"><b id="showcase-number">01</b> / {pad(slides.length)}</div>
+    </div>
+    <div class="showcase-progress" aria-hidden="true"><span id="showcase-progress"></span></div>
+    <div class="showcase-canvas">
+      {
+        slides.map((slide, index) => (
+          <article
+            class:list={[
+              'showcase-slide',
+              { reverse: Boolean(slide.reverse) },
+              { 'is-visible': index === 0 },
+            ]}
+            data-showcase={index}
+            aria-hidden={index === 0 ? undefined : 'true'}
+          >
+            <div class="showcase-copy">
+              <span class="showcase-kicker">{slide.kicker}</span>
+              <h2>{slide.title}</h2>
+              <p>{slide.text}</p>
+              <a class="showcase-link" href="#catalog" data-show-category={slide.category || undefined}>
+                {slide.linkLabel || 'Смотреть модели'} <span aria-hidden="true">⟶</span>
+              </a>
+            </div>
+            <div class="showcase-visual">
+              <img
+                src={resolveImage(slide.image, Astro.props.assetBaseUrl) || asset(defaults.slides[index % 3].image)}
+                alt={slide.alt}
+                loading={index === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+                fetchpriority={index === 0 ? 'low' : undefined}
+              />
+            </div>
+          </article>
+        ))
+      }
+    </div>
+    <div class="showcase-bottom">
+      <div class="showcase-dots" aria-hidden="true">
+        {slides.map((_, index) => <span class={index === 0 ? 'active' : undefined}></span>)}
+      </div>
+    </div>
+  </Container>
+</Section>

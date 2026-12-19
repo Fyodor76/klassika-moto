@@ -1,0 +1,6 @@
+{
+  "order": 15,
+  "uri": "/katalog",
+  "title": "Каталог",
+  "blocks": ["site_nav", "catalog_page", "site_footer", "site_chrome"]
+}

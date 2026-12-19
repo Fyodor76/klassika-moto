@@ -1,0 +1,11 @@
+{
+  "order": 18,
+  "uri": "/katalog/benelli-trk-702-x",
+  "title": "Benelli TRK 702 X",
+  "blocks": [
+    "site_nav",
+    "model_page",
+    "site_footer",
+    "site_chrome"
+  ]
+}

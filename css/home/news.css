@@ -1,0 +1,183 @@
+/* home/news.css — extracted from style.css */
+.moto-news {
+  --news-accent: var(--red);
+  --news-ink: #181818;
+  --news-muted: #555550;
+  --news-line: #dfdcd7;
+  --news-heading: Oswald, Arial, sans-serif;
+  background: var(--cream);
+  color: var(--news-ink);
+  font: 400 1rem / 1.45 Arial, sans-serif;
+}
+
+.moto-news,
+.moto-news * {
+  box-sizing: border-box;
+}
+
+.moto-news__inner {
+  width: min(calc(100% - 48px), 1180px);
+  margin-inline: auto;
+  padding-block: clamp(36px, 4vw, 64px);
+}
+
+.moto-news__heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px 24px;
+  margin-bottom: clamp(24px, 2.45vw, 36px);
+}
+
+.moto-news__title,
+.moto-news__name {
+  margin: 0;
+  font-family: var(--news-heading);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.moto-news__title {
+  font-style: italic;
+  padding-right: 0.16em;
+  font-size: clamp(33px, 3.65vw, 54px);
+  text-wrap: balance;
+}
+
+.moto-news__archive,
+.moto-news__action {
+  display: inline-flex;
+  width: fit-content;
+  align-items: baseline;
+  gap: 0.55em;
+  padding-bottom: 3px;
+  border-bottom: 1px solid currentColor;
+  color: var(--news-accent);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.moto-news__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 32px);
+}
+
+.moto-news__link {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100%;
+  background: var(--soft);
+  color: inherit;
+  text-decoration: none;
+}
+
+.moto-news__link--offer {
+  --news-accent: var(--red);
+  --news-muted: #ddd8d6;
+  --news-line: #65605d;
+  color: #fff;
+  background: #242322;
+}
+
+.moto-news__archive:hover,
+.moto-news__link:hover .moto-news__action {
+  color: var(--red);
+  border-bottom-width: 2px;
+  padding-bottom: 2px;
+}
+
+.moto-news__link--offer:hover .moto-news__action {
+  color: var(--red);
+}
+
+.moto-news a:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 4px;
+}
+
+.moto-news__media {
+  position: relative;
+  overflow: hidden;
+}
+
+.moto-news__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  background: var(--cream);
+}
+
+.moto-news__link--offer .moto-news__photo {
+  background: #242322;
+}
+
+.moto-news__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  max-width: calc(100% - 24px);
+  padding: 4px 8px;
+  border-radius: 3px;
+  color: #202020;
+  background: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.moto-news__badge--offer {
+  color: #fff;
+  background: var(--red);
+}
+
+.moto-news__copy {
+  padding: 16px 16px 14px;
+}
+
+.moto-news__name {
+  min-height: calc(2 * 1.15em);
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1.15;
+  text-wrap: pretty;
+}
+
+.moto-news__description {
+  margin: 7px 0 0;
+  color: var(--news-muted);
+  font-size: 0.9375rem;
+}
+
+.moto-news__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px 12px;
+  min-height: 49px;
+  margin-inline: 16px;
+  padding-block: 11px 13px;
+  border-top: 1px solid var(--news-line);
+}
+
+.moto-news__price {
+  font-size: clamp(20px, 1.85vw, 26px);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .moto-news__inner {
+    width: min(calc(100% - 32px), 520px);
+  }
+
+  .moto-news__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

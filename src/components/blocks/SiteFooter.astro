@@ -1,0 +1,171 @@
+---
+import { themeAsset } from '../../lib/assets'
+import { list, mergeProps, resolveImage } from '../../lib/props'
+import { sitePath } from '../../lib/sitePath'
+import Button from '../ui/Button.astro'
+import Container from '../ui/Container.astro'
+
+type Props = { type: string; props?: Record<string, unknown>; assetBaseUrl?: string; floors?: unknown[] }
+
+const asset = (rel: string) => themeAsset(Astro.props.assetBaseUrl, rel)
+
+type FooterLink = { label: string; href: string; category?: string }
+
+const defaults = {
+  subscribeTitle: 'Новости и новинки на почту',
+  subscribeLead: 'Поступления, новые модели и акции салона.',
+  footerTitle: 'Будьте в курсе новинок',
+  footerLead: 'Редкие письма о поступлениях и предложениях.',
+  accentTitle: 'Первым узнавайте о новых моделях',
+  accentLead: 'Новости салона без лишних писем.',
+  emailLabel: 'Электронная почта',
+  emailPlaceholder: 'Ваш email',
+  subscribeButton: 'Подписаться',
+  consentLabel: 'Согласен получать рассылку на условиях',
+  policyLabel: 'Политики конфиденциальности',
+  policyHref: 'https://klassika-moto.ru/data/politika.pdf',
+  brandName: 'Классика Мото',
+  logo: 'images/logo-moto.svg',
+  logoWidth: 213,
+  logoHeight: 33,
+  addressLines: ['Санкт-Петербург, ул. Руставели, 29.', 'Метро «Академическая».'] as string[],
+  phone: '+7 (812) 336-98-88',
+  phoneHref: 'tel:+78123369888',
+  navTitle: 'Навигация',
+  navLinks: [
+    { label: 'Каталог', href: '/katalog', category: 'moto' },
+    { label: 'Бренды', href: '/brendy' },
+    { label: 'Кредит и лизинг', href: '/kredit-i-lizing' },
+    { label: 'Доставка', href: '/dostavka' },
+    { label: 'Новости и акции', href: '/novosti' },
+    { label: 'Помочь выбрать', href: '/#consult' },
+  ] as FooterLink[],
+  salonTitle: 'Салон',
+  salonLinks: [
+    { label: 'Полный каталог салона', href: '/katalog' },
+    { label: 'Все бренды салона', href: '/brendy' },
+    { label: 'О компании', href: '/o-kompanii' },
+    { label: 'Контакты', href: '/kontakty' },
+    { label: 'Политика конфиденциальности', href: 'https://klassika-moto.ru/data/politika.pdf' },
+  ] as FooterLink[],
+  copyright: '© 2026 Классика Мото',
+}
+
+const p = mergeProps(defaults, Astro.props.props)
+const navLinks = list<FooterLink>(p.navLinks, defaults.navLinks)
+const salonLinks = list<FooterLink>(p.salonLinks, defaults.salonLinks)
+const addressLines = list<string>(p.addressLines, defaults.addressLines)
+const logo = resolveImage(p.logo, Astro.props.assetBaseUrl) || asset(defaults.logo)
+---
+
+<footer class="footer" data-block="site_footer" data-subscribe-variant="horizontal" id="site-footer">
+  <div class="footer-subscribe" id="subscribe">
+    <div class="footer-variant-bar">
+      <div class="footer-variant-switch" role="group" aria-label="Вариант подписки">
+        <button type="button" class="footer-variant-btn is-active" data-subscribe-variant-btn="horizontal">
+          1 · Горизонт
+        </button>
+        <button type="button" class="footer-variant-btn" data-subscribe-variant-btn="footer">
+          2 · В футере
+        </button>
+        <button type="button" class="footer-variant-btn" data-subscribe-variant-btn="accent">
+          3 · Акцент
+        </button>
+      </div>
+    </div>
+
+    <Container class="footer-subscribe-inner">
+      <div class="footer-subscribe-copy">
+        <h2 class="footer-subscribe-title footer-subscribe-title--horizontal" id="subscribe-title">
+          {String(p.subscribeTitle)}
+        </h2>
+        <h2 class="footer-subscribe-title footer-subscribe-title--footer" hidden>
+          {String(p.footerTitle)}
+        </h2>
+        <h2 class="footer-subscribe-title footer-subscribe-title--accent" hidden>
+          {String(p.accentTitle)}
+        </h2>
+        <p class="footer-subscribe-lead footer-subscribe-lead--horizontal">{String(p.subscribeLead)}</p>
+        <p class="footer-subscribe-lead footer-subscribe-lead--footer" hidden>{String(p.footerLead)}</p>
+        <p class="footer-subscribe-lead footer-subscribe-lead--accent" hidden>{String(p.accentLead)}</p>
+      </div>
+
+      <form id="subscribe-form" class="footer-subscribe-form" novalidate>
+        <div class="footer-subscribe-row">
+          <div class="footer-subscribe-field">
+            <label class="visually-hidden" for="subscribe-email">{String(p.emailLabel)}</label>
+            <input
+              id="subscribe-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder={String(p.emailPlaceholder)}
+              required
+            />
+          </div>
+          <Button class="cta footer-subscribe-submit" type="submit" variant="solid">
+            {String(p.subscribeButton)}
+          </Button>
+        </div>
+        <p class="field-error" id="subscribe-email-error" hidden></p>
+        <label class="footer-subscribe-legal" for="subscribe-consent">
+          <input id="subscribe-consent" type="checkbox" name="consent" />
+          <span class="footer-subscribe-consent-text">
+            {String(p.consentLabel)}{' '}
+            <a
+              class="footer-subscribe-policy"
+              href={String(p.policyHref)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >{String(p.policyLabel)}</a>
+          </span>
+        </label>
+        <p class="field-error" id="subscribe-consent-error" hidden></p>
+        <p class="form-status" id="subscribe-status" role="status" aria-live="polite"></p>
+      </form>
+    </Container>
+  </div>
+
+  <div class="footer-main">
+    <Container class="footer-top">
+      <div>
+        <a class="logo" href="/" aria-label={String(p.brandName)}
+          ><img
+            src={logo}
+            alt={String(p.brandName)}
+            width={Number(p.logoWidth) || 213}
+            height={Number(p.logoHeight) || 33}
+          /></a
+        >
+        <p>
+          {
+            addressLines.map((line, index) => (
+              <>
+                {index > 0 ? <br /> : null}
+                {line}
+              </>
+            ))
+          }
+        </p>
+        <a href={String(p.phoneHref)}>{String(p.phone)}</a>
+      </div>
+      <nav>
+        <strong>{String(p.navTitle)}</strong>
+        {
+          navLinks.map((link) => (
+            <a href={sitePath(link.href)} data-show-category={link.category || undefined}>
+              {link.label}
+            </a>
+          ))
+        }
+      </nav>
+      <nav>
+        <strong>{String(p.salonTitle)}</strong>
+        {salonLinks.map((link) => <a href={sitePath(link.href)}>{link.label}</a>)}
+      </nav>
+    </Container>
+    <Container class="footer-bottom">
+      <span>{String(p.copyright)}</span>
+    </Container>
+  </div>
+</footer>

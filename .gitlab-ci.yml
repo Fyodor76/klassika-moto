@@ -1,0 +1,83 @@
+# Без Auto DevOps. Деплой HTML на VM — через DealerCMS (page_cache → delivery).
+# Klassika Moto: тема-лендинг (Astro Container SSR).
+# CI: validate → pack SSR render.js → upload S3 (группа DEALERCMS_* как у nw) → publish каталог.
+stages:
+  - validate
+  - package
+  - publish
+
+variables:
+  THEME_ID: klassika-moto
+  THEME_CATALOG_URL: https://api.dealercms.ru/api/v1/proxy/sites.context/api/v1/themes
+  # Тот же GPUCloud-бакет / CDN, что shop-enzo.client
+  THEME_S3_BUCKET: 6budyj7axi-cnj3
+  THEME_S3_PREFIX: themes
+  THEME_S3_PORT: "443"
+  THEME_S3_USE_SSL: "true"
+  # Из группы (как nw / shop-enzo): DEALERCMS_S3_HOST,
+  # DEALERCMS_BUCKET_ACCESS_UNIVERSAL, DEALERCMS_BUCKET_KEY_UNIVERSAL,
+  # DEALERCMS_FRONTEND_PUBLIC_BASE — публичный CDN (80pyeo2vg2…), не cdn.dealercms.ru
+  # Проект: THEME_PUBLISH_TOKEN
+  # upload пишет asset_base_url = $DEALERCMS_FRONTEND_PUBLIC_BASE/themes/$THEME_ID/$VERSION/
+
+.validate_node: &validate_node
+  image: node:22-alpine
+  tags:
+    - dealercms
+  before_script:
+    - npm ci --registry https://registry.npmjs.org/
+
+validate:manifest:
+  stage: validate
+  <<: *validate_node
+  script:
+    - npm run validate
+    - npm run build:ssr
+    - npm test
+    - node scripts/smoke-render.mjs
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH
+
+package:theme-render:
+  stage: package
+  <<: *validate_node
+  script:
+    - apk add --no-cache tar
+    - node scripts/pack-theme-render.mjs
+    - node scripts/smoke-render.mjs
+    - mkdir -p dist/theme
+    - cp theme.manifest.json dist/theme/theme.manifest.json
+    - cp dist/theme-render.tgz dist/theme/theme-render.tgz
+    - printf '%s\n' "$THEME_ID" > dist/theme/THEME_ID
+  artifacts:
+    name: "${THEME_ID}-${CI_COMMIT_SHORT_SHA}"
+    paths:
+      - dist/
+    expire_in: 2 weeks
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_TAG
+
+publish:theme-artifact:
+  stage: publish
+  image: node:22-alpine
+  tags:
+    - dealercms
+  needs:
+    - package:theme-render
+  script:
+    - |
+      export THEME_S3_ENDPOINT="${DEALERCMS_S3_HOST:?missing DEALERCMS_S3_HOST (group var, as nw)}"
+      export THEME_S3_ACCESS_KEY="${DEALERCMS_BUCKET_ACCESS_UNIVERSAL:?missing DEALERCMS_BUCKET_ACCESS_UNIVERSAL}"
+      export THEME_S3_SECRET_KEY="${DEALERCMS_BUCKET_KEY_UNIVERSAL:?missing DEALERCMS_BUCKET_KEY_UNIVERSAL}"
+      export THEME_S3_BUCKET="${THEME_S3_BUCKET:-${BEGET_S3_BUCKET:-6budyj7axi-cnj3}}"
+      export THEME_S3_PUBLIC_BASE="${DEALERCMS_FRONTEND_PUBLIC_BASE:-https://80pyeo2vg2.a.trbcdn.net}"
+      echo "S3_HOST=$THEME_S3_ENDPOINT BUCKET=$THEME_S3_BUCKET PUBLIC_BASE=$THEME_S3_PUBLIC_BASE access_key_len=${#THEME_S3_ACCESS_KEY}"
+    - npm install minio --no-save --registry https://registry.npmjs.org/
+    - node scripts/upload-theme-artifact.mjs
+    - node scripts/validate-theme-manifest.mjs dist/theme.manifest.publish.json
+    - node scripts/publish-theme-manifest.mjs dist/theme.manifest.publish.json
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_TAG

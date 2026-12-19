@@ -1,0 +1,58 @@
+---
+type Variant = 'solid' | 'text' | 'text-muted' | 'ghost' | 'night'
+
+type Props = {
+  href?: string
+  class?: string
+  variant?: Variant
+  type?: 'button' | 'submit' | 'reset'
+  target?: string
+  rel?: string
+  ariaLabel?: string
+  id?: string
+  disabled?: boolean
+  dataShowCategory?: string
+  dataOpenConsult?: boolean
+}
+
+const variant = Astro.props.variant || 'solid'
+const className = [
+  'km-btn',
+  `km-btn--${variant}`,
+  Astro.props.class,
+]
+  .filter(Boolean)
+  .join(' ')
+
+const href = Astro.props.href
+const dataShowCategory = Astro.props.dataShowCategory
+const openConsult = Astro.props.dataOpenConsult ? '' : undefined
+---
+
+{
+  href ? (
+    <a
+      class={className}
+      href={href}
+      id={Astro.props.id}
+      target={Astro.props.target}
+      rel={Astro.props.rel}
+      aria-label={Astro.props.ariaLabel}
+      data-show-category={dataShowCategory || undefined}
+    >
+      <slot />
+    </a>
+  ) : (
+    <button
+      class={className}
+      type={Astro.props.type || 'button'}
+      id={Astro.props.id}
+      disabled={Astro.props.disabled}
+      aria-label={Astro.props.ariaLabel}
+      data-show-category={dataShowCategory || undefined}
+      data-open-consult={openConsult}
+    >
+      <slot />
+    </button>
+  )
+}

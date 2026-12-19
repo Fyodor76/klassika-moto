@@ -1,0 +1,22 @@
+---
+type Props = {
+  class?: string
+  gap?: 'sm' | 'default' | 'lg'
+  as?: 'div' | 'ul' | 'ol'
+}
+
+const Tag = Astro.props.as || 'div'
+const gap = Astro.props.gap || 'default'
+const className = [
+  'km-stack',
+  gap === 'sm' ? 'km-stack--sm' : '',
+  gap === 'lg' ? 'km-stack--lg' : '',
+  Astro.props.class,
+]
+  .filter(Boolean)
+  .join(' ')
+---
+
+<Tag class={className}>
+  <slot />
+</Tag>

@@ -1,0 +1,11 @@
+{
+  "order": 17,
+  "uri": "/katalog/qjmotor-srk-400",
+  "title": "QJMOTOR SRK 400",
+  "blocks": [
+    "site_nav",
+    "model_page",
+    "site_footer",
+    "site_chrome"
+  ]
+}

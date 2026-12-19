@@ -1,0 +1,119 @@
+/* —— Контакты —— */
+.contacts-page__list {
+  margin: 0;
+}
+.contacts-page__item {
+  padding: 17px 0;
+  border-top: 1px solid #11131524;
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 20px;
+}
+.contacts-page__item:last-child {
+  border-bottom: 1px solid #11131524;
+}
+.contacts-page dt {
+  font-size: 12px;
+  color: #666b6a;
+  font-weight: 600;
+}
+.contacts-page dd {
+  margin: 0;
+  display: grid;
+  gap: 5px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.contacts-page dd strong {
+  font-weight: 750;
+}
+.contacts-page dd span {
+  font-size: 13px;
+  color: #626766;
+}
+.contacts-page dd a {
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+.contacts-page dd a:hover,
+.contacts-page__social a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-underline-offset: 5px;
+}
+.contacts-page__social {
+  display: flex;
+  gap: 26px;
+  margin: 20px 0 25px;
+  flex-wrap: wrap;
+}
+.contacts-page__social a {
+  font-size: 13px;
+  font-weight: 750;
+}
+.contacts-page__social span {
+  color: var(--red);
+}
+.contacts-page__actions {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+.contacts-page__note {
+  max-width: 440px;
+  margin: 22px 0 0;
+  color: #6b6d6c;
+  font-size: 12px;
+  line-height: 1.75;
+}
+.contacts-page__map {
+  background: #dedfd9;
+  min-height: 550px;
+  display: flex;
+  flex-direction: column;
+}
+.contacts-page__map iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  flex: 1;
+  min-height: 480px;
+  background: #d7dad4;
+}
+.contacts-page__map-foot {
+  background: #242729;
+  color: var(--cream);
+  padding: 17px 21px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+.contacts-page__map-foot a {
+  letter-spacing: 0;
+  font-size: 12px;
+  white-space: nowrap;
+}
+@media (max-width: 850px) {
+  .contacts-page__map {
+    min-height: 400px;
+  }
+  .contacts-page__map iframe {
+    min-height: 390px;
+  }
+}
+@media (max-width: 580px) {
+  .contacts-page__item {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 13px 0;
+  }
+  .contacts-page__form,
+  .contacts-page__route {
+    width: 100%;
+    max-width: 340px;
+  }
+}

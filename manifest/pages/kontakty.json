@@ -1,0 +1,6 @@
+{
+  "order": 30,
+  "uri": "/kontakty",
+  "title": "Контакты",
+  "blocks": ["site_nav", "contacts_page", "site_footer", "site_chrome"]
+}

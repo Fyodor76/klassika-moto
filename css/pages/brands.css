@@ -1,0 +1,226 @@
+/* —— Бренды —— */
+.brands-page {
+  min-height: 75vh;
+}
+.brands-page__top {
+  border-bottom: 1px solid #c9c8c3;
+  padding-bottom: 38px;
+}
+.brands-page__tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 27px;
+  margin-bottom: 16px;
+}
+.brands-page__tabs {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+  flex-wrap: wrap;
+}
+.brands-page__tab {
+  appearance: none;
+  cursor: pointer;
+  background: transparent;
+  color: #666;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 12px 0 14px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.025em;
+}
+.brands-page__tab[aria-pressed="true"] {
+  color: var(--night);
+  border-color: var(--red);
+}
+.brands-page__count {
+  color: #777;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.brands-page__list {
+  border-top: 1px solid #c9c8c3;
+}
+.brands-page__item {
+  display: grid;
+  grid-template-columns: 52px minmax(210px, 0.95fr) minmax(240px, 1.1fr) 175px;
+  align-items: center;
+  gap: 20px;
+  min-height: 132px;
+  border-bottom: 1px solid #cbc9c4;
+  padding: 12px 0;
+  transition: background 0.22s, padding 0.22s;
+}
+.brands-page__item:hover {
+  background: #eae8e2;
+  padding-inline: 12px;
+}
+.brands-page__item[hidden] {
+  display: none;
+}
+.brands-page__num {
+  font-size: 12px;
+  font-weight: 800;
+  color: #9e9e9a;
+  align-self: start;
+  padding-top: 23px;
+}
+.brands-page__identity {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.4vw, 20px);
+}
+.brands-page__logo {
+  width: clamp(68px, 6.2vw, 88px);
+  height: 54px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 6px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+}
+.brands-page__logo img {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  max-height: 40px;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+}
+.brands-page__logo--contrast {
+  background: #343738;
+}
+.brands-page__logo--fallback {
+  background: transparent;
+}
+.brands-page__logo-fallback {
+  font-family: Oswald, "Arial Narrow", sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  color: #73736e;
+  line-height: 1;
+  text-align: center;
+}
+.brands-page__namegroup {
+  min-width: 0;
+}
+.brands-page__name {
+  font-family: Oswald, "Arial Narrow", sans-serif;
+  font-size: clamp(27px, 2.1vw, 39px);
+  font-weight: 500;
+  line-height: 1.13;
+  letter-spacing: 0.005em;
+  overflow-wrap: anywhere;
+}
+.brands-page__cat {
+  font-size: 10px;
+  font-weight: 800;
+  color: #a21a2b;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  margin-top: 13px;
+}
+.brands-page__desc {
+  font-size: 13px;
+  line-height: 1.9;
+  color: #606362;
+  max-width: 410px;
+  margin: 0;
+}
+.brands-page__go {
+  justify-self: end;
+  align-self: center;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 800;
+  border-bottom: 1px solid var(--red);
+  padding: 8px 0;
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+}
+.brands-page__go span {
+  color: var(--red);
+  font-size: 20px;
+  font-weight: 400;
+}
+.brands-page__cta {
+  margin-top: 37px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brands-page__cta p {
+  color: #696c6a;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.brands-page__cta .km-btn {
+  flex: none;
+  gap: 10px;
+}
+@media (max-width: 950px) {
+  .brands-page__item {
+    grid-template-columns: 36px minmax(180px, 0.9fr) 1.1fr;
+    gap: 13px;
+  }
+  .brands-page__go {
+    grid-column: 2 / -1;
+    justify-self: start;
+    margin: 0 0 14px;
+  }
+  .brands-page__desc {
+    max-width: none;
+  }
+}
+@media (max-width: 650px) {
+  .brands-page__tools {
+    align-items: flex-start;
+    gap: 7px;
+  }
+  .brands-page__tabs {
+    gap: 15px;
+  }
+  .brands-page__item {
+    grid-template-columns: 28px 1fr;
+    gap: 0 12px;
+    min-height: 0;
+    padding: 24px 0 21px;
+  }
+  .brands-page__item:hover {
+    padding-inline: 0;
+  }
+  .brands-page__num {
+    padding-top: 6px;
+  }
+  .brands-page__name {
+    font-size: clamp(26px, 7.3vw, 34px);
+  }
+  .brands-page__desc {
+    grid-column: 2;
+    font-size: 12px;
+    margin: 12px 0 4px;
+  }
+  .brands-page__go {
+    grid-column: 2;
+    margin: 8px 0 0;
+  }
+  .brands-page__cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .brands-page__cta .km-btn {
+    justify-content: center;
+  }
+}

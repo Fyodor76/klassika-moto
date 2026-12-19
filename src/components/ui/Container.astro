@@ -1,0 +1,11 @@
+---
+type Props = {
+  class?: string
+}
+
+const className = ['km-container', Astro.props.class].filter(Boolean).join(' ')
+---
+
+<div class={className}>
+  <slot />
+</div>

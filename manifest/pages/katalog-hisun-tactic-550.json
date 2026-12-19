@@ -1,0 +1,11 @@
+{
+  "order": 19,
+  "uri": "/katalog/hisun-tactic-550",
+  "title": "HiSUN Tactic 550",
+  "blocks": [
+    "site_nav",
+    "model_page",
+    "site_footer",
+    "site_chrome"
+  ]
+}

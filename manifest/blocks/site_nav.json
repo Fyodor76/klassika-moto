@@ -1,0 +1,67 @@
+{
+  "order": 10,
+  "type": "site_nav",
+  "title": "Шапка: навигация",
+  "component": "blocks/SiteNav.astro",
+  "fields": [
+    {
+      "key": "brandName",
+      "type": "input",
+      "label": "Название бренда"
+    },
+    {
+      "key": "logo",
+      "type": "image",
+      "label": "Логотип"
+    },
+    {
+      "key": "phone",
+      "type": "input",
+      "label": "Телефон"
+    },
+    {
+      "key": "phoneHref",
+      "type": "input",
+      "label": "tel: ссылка"
+    },
+    {
+      "key": "address",
+      "type": "input",
+      "label": "Адрес в верхней полосе"
+    },
+    {
+      "key": "addressHref",
+      "type": "input",
+      "label": "Ссылка адреса"
+    },
+    {
+      "key": "links",
+      "type": "pack",
+      "label": "Пункты меню",
+      "itemFields": [
+        {
+          "key": "label",
+          "type": "input",
+          "label": "Текст"
+        },
+        {
+          "key": "href",
+          "type": "input",
+          "label": "Ссылка"
+        },
+        {
+          "key": "category",
+          "type": "input",
+          "label": "Категория каталога (moto / atv / snow)"
+        }
+      ]
+    }
+  ],
+  "defaultProps": {
+    "brandName": "Классика Мото",
+    "phone": "+7 (812) 336-98-88",
+    "phoneHref": "tel:+78123369888",
+    "address": "Санкт-Петербург, ул. Руставели, 29",
+    "addressHref": "/kontakty"
+  }
+}

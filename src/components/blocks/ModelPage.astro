@@ -1,0 +1,266 @@
+---
+import { themeAsset } from '../../lib/assets'
+import { list, mergeProps, resolveImage, textList } from '../../lib/props'
+import { sitePath } from '../../lib/sitePath'
+import Container from '../ui/Container.astro'
+import Section from '../ui/Section.astro'
+
+type Props = { type: string; props?: Record<string, unknown>; assetBaseUrl?: string; floors?: unknown[] }
+
+const asset = (rel: string) => themeAsset(Astro.props.assetBaseUrl, rel)
+const assetBase = Astro.props.assetBaseUrl
+
+type GalleryItem = { src: string; alt: string }
+type QuickSpec = { label: string; value: string; unit?: string }
+type SpecRow = { label: string; value: string }
+type SpecGroup = { title: string; rows: SpecRow[] }
+type Similar = {
+  href: string
+  title: string
+  meta: string
+  priceLabel: string
+  image: string
+  alt?: string
+}
+
+const defaults = {
+  crumbHome: 'Главная',
+  crumbHomeHref: '/',
+  crumbCatalog: 'Каталог',
+  crumbCatalogHref: '/katalog',
+  crumbBrand: 'HiSUN',
+  crumbBrandHref: '/katalog?brands=HiSUN',
+  crumbCurrent: 'Tactic 550',
+  categoryLabel: 'Квадроциклы',
+  brandLabel: 'HiSUN',
+  title: 'Tactic 550',
+  stockLabel: 'По запросу',
+  inStock: false,
+  priceLabel: '760 000 ₽',
+  lead: 'Двухместный квадроцикл для поездок по лесным дорогам и работы за городом.',
+  requestLabel: 'Уточнить наличие',
+  requestId: 'tactic550',
+  callLabel: 'Позвонить',
+  phoneHref: 'tel:+78123369888',
+  aboutTitle: 'О модели',
+  aboutParagraphs: [
+    'На укатанной грунтовке достаточно заднего привода. Для сложных участков предусмотрены подключаемый полный привод и блокировка переднего дифференциала.',
+    'Для пассажира предусмотрена спинка. На переднем и заднем багажниках удобно закрепить инструменты и снаряжение, оставив сиденье свободным для двоих.',
+  ],
+  specsTitle: 'Характеристики',
+  similarTitle: 'Похожие модели',
+  moreLabel: 'Другие квадроциклы',
+  moreHref: '/katalog?category=atv',
+  gallery: [
+    { src: 'images/models/tactic550/01.jpg', alt: 'Tactic 550 — общий вид' },
+    { src: 'images/models/tactic550/02.jpg', alt: 'Tactic 550 — ракурс 2' },
+    { src: 'images/models/tactic550/03.jpg', alt: 'Tactic 550 — ракурс 3' },
+    { src: 'images/models/tactic550/04.jpg', alt: 'Tactic 550 — ракурс 4' },
+  ] as GalleryItem[],
+  quickSpecs: [
+    { label: 'Объём', value: '546', unit: 'см³' },
+    { label: 'Мощность', value: '38', unit: 'л. с.' },
+    { label: 'Привод', value: '4×4' },
+    { label: 'Места', value: '2' },
+  ] as QuickSpec[],
+  specGroups: [
+    {
+      title: 'Двигатель',
+      rows: [
+        { label: 'Тип', value: '4-тактный, 1 цилиндр' },
+        { label: 'Рабочий объём', value: '546 см³' },
+        { label: 'Мощность', value: '38 л. с.' },
+        { label: 'Охлаждение', value: 'Жидкостное' },
+        { label: 'Впрыск топлива', value: 'EFI' },
+      ],
+    },
+    {
+      title: 'Ходовая',
+      rows: [
+        { label: 'Трансмиссия', value: 'Вариатор' },
+        { label: 'Привод', value: '2WD / 4WD / Lock' },
+        { label: 'Подвеска', value: 'Независимая' },
+        { label: 'Колёса', value: '26″' },
+      ],
+    },
+    {
+      title: 'Оснащение',
+      rows: [
+        { label: 'Запуск', value: 'Электростартер' },
+        { label: 'Лебёдка', value: 'Есть' },
+        { label: 'Багажники', value: 'Передний и задний' },
+        { label: 'Посадочные места', value: '2, со спинкой' },
+      ],
+    },
+  ] as SpecGroup[],
+  similar: [
+    {
+      href: '/katalog/hisun-guardian-750',
+      title: 'HiSUN Guardian 750',
+      meta: '735 см³ · 4×4',
+      priceLabel: '839 000 ₽',
+      image: 'images/models/guardian750/01.jpg',
+      alt: 'HiSUN Guardian 750',
+    },
+    {
+      href: '/katalog/rm-patrol-800-swt',
+      title: 'РМ Патруль 800 SWT',
+      meta: '794 см³ · 82 л. с.',
+      priceLabel: '1 100 000 ₽',
+      image: 'images/models/patrol800/01.jpg',
+      alt: 'РМ Патруль 800 SWT',
+    },
+  ] as Similar[],
+}
+
+const p = mergeProps(defaults, Astro.props.props)
+const gallery = list<GalleryItem>(p.gallery, defaults.gallery)
+const quickSpecs = list<QuickSpec>(p.quickSpecs, defaults.quickSpecs)
+const specGroups = list<SpecGroup>(p.specGroups, defaults.specGroups)
+const similar = list<Similar>(p.similar, defaults.similar)
+const aboutParagraphs = textList(p.aboutParagraphs, defaults.aboutParagraphs)
+const inStock = Boolean(p.inStock)
+const requestMode = inStock ? 'inspection' : 'availability'
+const requestLabel = String(
+  p.requestLabel || (inStock ? 'Договориться об осмотре' : 'Уточнить наличие'),
+)
+
+const img = (src: string) => resolveImage(src, assetBase) || asset(src)
+---
+
+<article data-block="model_page" id="model-page">
+  <Section class="model-page" tone="cream" pad="flush">
+    <Container>
+      <nav class="model-page__crumbs" aria-label="Хлебные крошки">
+        <a href={sitePath(String(p.crumbHomeHref))}>{String(p.crumbHome)}</a>
+        <span aria-hidden="true">/</span>
+        <a href={sitePath(String(p.crumbCatalogHref))}>{String(p.crumbCatalog)}</a>
+        <span aria-hidden="true">/</span>
+        <a href={sitePath(String(p.crumbBrandHref))}>{String(p.crumbBrand)}</a>
+        <span aria-hidden="true">/</span>
+        <strong aria-current="page">{String(p.crumbCurrent)}</strong>
+      </nav>
+
+      <div class="model-page__hero" aria-labelledby="model-page-title">
+        <div class="model-page__gallery" role="region" aria-label="Галерея модели" data-model-gallery>
+          <div class="model-page__stage">
+            {
+              gallery.map((item, index) => (
+                <img
+                  src={img(item.src)}
+                  alt={item.alt}
+                  hidden={index !== 0}
+                  width="960"
+                  height="630"
+                  decoding={index === 0 ? 'async' : 'async'}
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                />
+              ))
+            }
+          </div>
+          <div class="model-page__strip">
+            <div class="model-page__thumbs" data-model-thumbs></div>
+            <div class="model-page__controls">
+              <button class="model-page__arrow" type="button" data-model-prev aria-label="Предыдущий кадр">
+                ←
+              </button>
+              <span class="model-page__num" aria-live="polite" aria-atomic="true">
+                <b data-model-index>01</b><i>/</i><span data-model-total>{String(gallery.length).padStart(2, '0')}</span>
+              </span>
+              <button class="model-page__arrow" type="button" data-model-next aria-label="Следующий кадр">
+                →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="model-page__buy">
+          <p class="model-page__tag">
+            {String(p.categoryLabel)} <b>{String(p.brandLabel)}</b>
+          </p>
+          <h1 class="model-page__title" id="model-page-title">{String(p.title)}</h1>
+          <p class:list={['model-page__stock', { 'model-page__stock--wait': !inStock }]}>
+            {String(p.stockLabel)}
+          </p>
+          <p class="model-page__price">{String(p.priceLabel)}</p>
+          <p class="model-page__lead">{String(p.lead)}</p>
+          <div class="model-page__actions">
+            <button
+              class="km-btn km-btn--solid model-page__cta"
+              type="button"
+              data-request={String(p.requestId)}
+              data-mode={requestMode}
+            >
+              {requestLabel} <span aria-hidden="true">→</span>
+            </button>
+            <a class="km-btn km-btn--ghost model-page__call" href={String(p.phoneHref)}>
+              {String(p.callLabel)}
+            </a>
+          </div>
+          <dl class="model-page__quick">
+            {
+              quickSpecs.map((spec) => (
+                <div>
+                  <dt>{spec.label}</dt>
+                  <dd>
+                    {spec.value}
+                    {spec.unit ? <small>{spec.unit}</small> : null}
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+
+      <section class="model-page__block model-page__about" aria-labelledby="model-about-title">
+        <h2 id="model-about-title">{String(p.aboutTitle)}</h2>
+        {aboutParagraphs.map((para) => <p>{para}</p>)}
+      </section>
+
+      <section class="model-page__block" aria-labelledby="model-specs-title">
+        <h2 id="model-specs-title">{String(p.specsTitle)}</h2>
+        <div class="model-page__groups">
+          {
+            specGroups.map((group) => {
+              const rows = Array.isArray(group.rows) ? group.rows : []
+              return (
+                <section>
+                  <h3>{group.title}</h3>
+                  <dl>
+                    {rows.map((row) => (
+                      <div>
+                        <dt>{row.label}</dt>
+                        <dd>{row.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
+              )
+            })
+          }
+        </div>
+      </section>
+
+      {
+        similar.length > 0 ? (
+          <section class="model-page__block" aria-labelledby="model-similar-title">
+            <h2 id="model-similar-title">{String(p.similarTitle)}</h2>
+            <div class="model-page__cards">
+              {similar.map((item) => (
+                <a class="model-page__card" href={sitePath(item.href)}>
+                  <img src={img(item.image)} alt={item.alt || ''} width="480" height="286" loading="lazy" decoding="async" />
+                  <h3>{item.title}</h3>
+                  <span>{item.meta}</span>
+                  <div class="model-page__cost">
+                    {item.priceLabel} <span aria-hidden="true">→</span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </section>
+        ) : null
+      }
+    </Container>
+  </Section>
+</article>

@@ -1,0 +1,57 @@
+---
+import { mergeProps } from '../../lib/props'
+
+type Props = { type: string; props?: Record<string, unknown>; assetBaseUrl?: string; floors?: unknown[] }
+
+const defaults = {
+  closeLabel: 'Закрыть',
+  phoneLabel: 'Телефон',
+  phonePlaceholder: '+7 (___) ___-__-__',
+  commentLabel: 'Комментарий (необязательно)',
+  commentPlaceholder: 'Ваш вопрос или пожелания',
+  policyLabel: 'Политика конфиденциальности',
+  policyHref: 'https://klassika-moto.ru/data/politika.pdf',
+  failText: 'Если форма не отправится, данные останутся на месте — повторите или',
+  callLabel: 'позвоните в салон',
+  phoneHref: 'tel:+78123369888',
+}
+
+const p = mergeProps(defaults, Astro.props.props)
+---
+
+<dialog class="dialog" id="request-dialog" aria-labelledby="dialog-title" data-block="site_chrome">
+  <form id="request-form" novalidate>
+    <div class="dialog-head">
+      <h2 id="dialog-title"></h2>
+      <button class="close" id="dialog-close" type="button" aria-label={String(p.closeLabel)}>×</button>
+    </div>
+    <p class="dialog-lead" id="dialog-lead"></p>
+    <p class="dialog-choice" id="dialog-choice"></p>
+    <div class="dialog-field">
+      <label for="dialog-phone">{String(p.phoneLabel)}</label>
+      <input
+        id="dialog-phone"
+        name="phone"
+        type="tel"
+        autocomplete="tel"
+        placeholder={String(p.phonePlaceholder)}
+        required
+      />
+      <p class="field-error" id="dialog-phone-error" hidden></p>
+    </div>
+    <div class="dialog-field">
+      <label for="dialog-comment" id="dialog-comment-label">{String(p.commentLabel)}</label>
+      <textarea
+        id="dialog-comment"
+        name="comment"
+        rows="3"
+        placeholder={String(p.commentPlaceholder)}></textarea>
+    </div>
+    <button class="cta" id="dialog-submit" type="submit"></button>
+    <p class="form-status" id="dialog-status" role="status"></p>
+    <p class="fine">
+      <a href={String(p.policyHref)}>{String(p.policyLabel)}</a>. {String(p.failText)}
+      <a href={String(p.phoneHref)}>{String(p.callLabel)}</a>.
+    </p>
+  </form>
+</dialog>

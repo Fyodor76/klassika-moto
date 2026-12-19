@@ -1,0 +1,200 @@
+{
+  "themeId": "klassika-moto",
+  "site": {
+    "id": "local",
+    "clientId": "local-client",
+    "domain": "localhost"
+  },
+  "page": {
+    "id": "katalog-qjmotor-srk-400",
+    "uri": "/katalog/qjmotor-srk-400"
+  },
+  "seo": {
+    "title": "QJMOTOR SRK 400 — Классика Мото",
+    "description": "QJMOTOR SRK 400 в «Классика Мото»: спорт-нейкед для города и загородных выездов."
+  },
+  "assetBaseUrl": "/",
+  "floors": [
+    {
+      "id": "nav",
+      "type": "site_nav",
+      "props": {}
+    },
+    {
+      "id": "model",
+      "type": "model_page",
+      "props": {
+        "crumbHome": "Главная",
+        "crumbHomeHref": "/",
+        "crumbCatalog": "Каталог",
+        "crumbCatalogHref": "/katalog",
+        "crumbBrand": "QJMOTOR",
+        "crumbBrandHref": "/katalog?brands=QJMOTOR",
+        "crumbCurrent": "SRK 400",
+        "categoryLabel": "Мотоциклы",
+        "brandLabel": "QJMOTOR",
+        "title": "SRK 400",
+        "stockLabel": "По запросу",
+        "inStock": false,
+        "priceLabel": "499 000 ₽",
+        "lead": "Нейкед с живым откликом и посадкой ближе к спортивной — для тех, кто хочет динамики без лишнего пластика.",
+        "requestLabel": "Уточнить наличие",
+        "requestId": "srk400",
+        "callLabel": "Позвонить",
+        "phoneHref": "tel:+78123369888",
+        "aboutTitle": "О модели",
+        "aboutParagraphs": [
+          {
+            "text": "SRK 400 сочетает компактную геометрию и мотор объёмом 400 см³: удобно в городе, при этом хватает запаса для трассы."
+          },
+          {
+            "text": "Перед визитом уточним комплектацию и сроки поставки. Можно оставить заявку — менеджер перезвонит с актуальным статусом."
+          }
+        ],
+        "specsTitle": "Характеристики",
+        "similarTitle": "Похожие модели",
+        "moreLabel": "Другие мотоциклы",
+        "moreHref": "/katalog?category=moto",
+        "gallery": [
+          {
+            "src": "images/models/srk400/01.jpg",
+            "alt": "QJMOTOR SRK 400 — ракурс 1"
+          },
+          {
+            "src": "images/models/srk400/02.jpg",
+            "alt": "QJMOTOR SRK 400 — ракурс 2"
+          },
+          {
+            "src": "images/models/srk400/03.jpg",
+            "alt": "QJMOTOR SRK 400 — ракурс 3"
+          },
+          {
+            "src": "images/models/srk400/04.jpg",
+            "alt": "QJMOTOR SRK 400 — ракурс 4"
+          },
+          {
+            "src": "images/models/srk400/05.jpg",
+            "alt": "QJMOTOR SRK 400 — ракурс 5"
+          }
+        ],
+        "quickSpecs": [
+          {
+            "label": "Объём",
+            "value": "400",
+            "unit": "см³"
+          },
+          {
+            "label": "Мощность",
+            "value": "41,4",
+            "unit": "л. с."
+          },
+          {
+            "label": "Привод",
+            "value": "Цепь"
+          },
+          {
+            "label": "Места",
+            "value": "2"
+          }
+        ],
+        "specGroups": [
+          {
+            "title": "Двигатель",
+            "rows": [
+              {
+                "label": "Тип",
+                "value": "4-тактный, 2 цилиндра"
+              },
+              {
+                "label": "Рабочий объём",
+                "value": "400 см³"
+              },
+              {
+                "label": "Мощность",
+                "value": "41,4 л. с."
+              },
+              {
+                "label": "Охлаждение",
+                "value": "Жидкостное"
+              },
+              {
+                "label": "Подача топлива",
+                "value": "Инжектор"
+              }
+            ]
+          },
+          {
+            "title": "Ходовая",
+            "rows": [
+              {
+                "label": "Коробка",
+                "value": "6 передач"
+              },
+              {
+                "label": "Привод",
+                "value": "Цепной"
+              },
+              {
+                "label": "Тормоза",
+                "value": "Дисковые, ABS"
+              },
+              {
+                "label": "Подвеска",
+                "value": "Перевёрнутая вилка"
+              }
+            ]
+          },
+          {
+            "title": "Оснащение",
+            "rows": [
+              {
+                "label": "Запуск",
+                "value": "Электростартер"
+              },
+              {
+                "label": "ABS",
+                "value": "Есть"
+              },
+              {
+                "label": "Приборка",
+                "value": "Цифровая"
+              },
+              {
+                "label": "Посадочные места",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "similar": [
+          {
+            "href": "/katalog/honda-nx200",
+            "title": "Honda NX200",
+            "meta": "184 см³ · 17,2 л. с.",
+            "priceLabel": "399 900 ₽",
+            "image": "images/models/nx200/01.jpg",
+            "alt": "Honda NX200"
+          },
+          {
+            "href": "/katalog/benelli-trk-702-x",
+            "title": "Benelli TRK 702 X",
+            "meta": "698 см³ · 76,8 л. с.",
+            "priceLabel": "789 000 ₽",
+            "image": "images/models/trk702x/01.jpg",
+            "alt": "Benelli TRK 702 X"
+          }
+        ]
+      }
+    },
+    {
+      "id": "footer",
+      "type": "site_footer",
+      "props": {}
+    },
+    {
+      "id": "chrome",
+      "type": "site_chrome",
+      "props": {}
+    }
+  ]
+}

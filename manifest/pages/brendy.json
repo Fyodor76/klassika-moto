@@ -1,0 +1,6 @@
+{
+  "order": 60,
+  "uri": "/brendy",
+  "title": "Бренды",
+  "blocks": ["site_nav", "brands_page", "site_footer", "site_chrome"]
+}

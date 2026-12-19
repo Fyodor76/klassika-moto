@@ -1,0 +1,53 @@
+{
+  "order": 60,
+  "type": "buyers",
+  "title": "Покупателям",
+  "component": "blocks/Buyers.astro",
+  "fields": [
+    {
+      "key": "title",
+      "type": "input",
+      "label": "Заголовок"
+    },
+    {
+      "key": "rows",
+      "type": "pack",
+      "label": "Разделы",
+      "itemFields": [
+        {
+          "key": "subtitle",
+          "type": "input",
+          "label": "Подзаголовок"
+        },
+        {
+          "key": "text",
+          "type": "textarea",
+          "label": "Текст"
+        },
+        {
+          "key": "linkLabel",
+          "type": "input",
+          "label": "Текст ссылки"
+        },
+        {
+          "key": "linkHref",
+          "type": "input",
+          "label": "Ссылка"
+        },
+        {
+          "key": "image",
+          "type": "image",
+          "label": "Фото"
+        },
+        {
+          "key": "alt",
+          "type": "input",
+          "label": "Alt"
+        }
+      ]
+    }
+  ],
+  "defaultProps": {
+    "title": "Покупателям"
+  }
+}

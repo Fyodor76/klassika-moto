@@ -1,0 +1,154 @@
+---
+import { themeAsset } from '../../lib/assets'
+import { brandsCountLabel, BRANDS_DIRECTORY } from '../../lib/brandsDirectory.mjs'
+import { list, mergeProps, resolveImage } from '../../lib/props'
+import { sitePath } from '../../lib/sitePath'
+import Button from '../ui/Button.astro'
+import Container from '../ui/Container.astro'
+import Eyebrow from '../ui/Eyebrow.astro'
+import Grid from '../ui/Grid.astro'
+import Lead from '../ui/Lead.astro'
+import PageTitle from '../ui/PageTitle.astro'
+import Section from '../ui/Section.astro'
+
+type Props = { type: string; props?: Record<string, unknown>; assetBaseUrl?: string; floors?: unknown[] }
+
+type Brand = {
+  name: string
+  categories: string[]
+  categoryLabel: string
+  logo?: string | null
+  logoContrast?: boolean
+  fallbackLabel?: string
+  desc: string
+  catalogHref: string
+}
+
+const defaults = {
+  eyebrow: 'Бренды / Классика Мото',
+  title: 'Бренды мототехники',
+  lead: 'Мотоциклы, квадроциклы и снегоходы. Выберите марку, чтобы перейти к её моделям в каталоге.',
+  ctaText: 'Ассортимент и наличие моделей уточняйте в каталоге или у консультанта.',
+  ctaLabel: 'Весь каталог техники',
+  ctaHref: '/katalog',
+  brands: BRANDS_DIRECTORY as Brand[],
+}
+
+function normalizeCategories(value: unknown): string[] {
+  if (typeof value === 'string') {
+    return value
+      .split(/[\s,]+/)
+      .map((item) => item.trim())
+      .filter(Boolean)
+  }
+  if (!Array.isArray(value)) return []
+  return value
+    .map((item) => {
+      if (typeof item === 'string') return item.trim()
+      if (item && typeof item === 'object') {
+        const row = item as Record<string, unknown>
+        return String(row.id ?? row.value ?? row.category ?? '').trim()
+      }
+      return ''
+    })
+    .filter(Boolean)
+}
+
+const p = mergeProps(defaults, Astro.props.props)
+const brands = list<Brand>(p.brands, defaults.brands as Brand[]).map((brand) => ({
+  ...brand,
+  categories: normalizeCategories(brand.categories),
+}))
+const assetBase = Astro.props.assetBaseUrl
+---
+
+<Section
+  class="brands-page"
+  ariaLabelledby="brands-title"
+  dataBlock="brands_page"
+  tone="cream"
+  pad="default"
+>
+  <div data-brands-directory>
+    <Container>
+      <Grid cols="split-lead" align="end" class="brands-page__top">
+        <div>
+          <Eyebrow variant="muted">{String(p.eyebrow)}</Eyebrow>
+          <PageTitle id="brands-title">{String(p.title)}</PageTitle>
+        </div>
+        <Lead>{String(p.lead)}</Lead>
+      </Grid>
+
+      <div class="brands-page__tools">
+        <div class="brands-page__tabs" role="group" aria-label="Показать бренды по категории">
+          <button type="button" class="brands-page__tab" aria-pressed="true" data-category="all">Все бренды</button>
+          <button type="button" class="brands-page__tab" aria-pressed="false" data-category="moto">Мотоциклы</button>
+          <button type="button" class="brands-page__tab" aria-pressed="false" data-category="atv">Квадроциклы</button>
+          <button type="button" class="brands-page__tab" aria-pressed="false" data-category="snow">Снегоходы</button>
+        </div>
+        <span class="brands-page__count" data-brands-count aria-live="polite">{brandsCountLabel(brands.length)}</span>
+      </div>
+
+      <div class="brands-page__list">
+        {
+          brands.map((brand, index) => {
+            const logoSrc = brand.logo
+              ? resolveImage(brand.logo, assetBase) || themeAsset(assetBase, brand.logo)
+              : ''
+            const fallback =
+              brand.fallbackLabel ||
+              (brand.name === 'Русская Механика' ? 'РМ' : brand.name === 'Loncin' ? 'LONCIN' : brand.name)
+            return (
+              <article class="brands-page__item" data-brand-categories={brand.categories.join(' ')}>
+                <span class="brands-page__num" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <div class="brands-page__identity">
+                  <div
+                    class:list={[
+                      'brands-page__logo',
+                      { 'brands-page__logo--contrast': Boolean(brand.logoContrast) },
+                      { 'brands-page__logo--fallback': !logoSrc },
+                    ]}
+                  >
+                    {logoSrc ? (
+                      <img
+                        src={logoSrc}
+                        alt={`Логотип ${brand.name}`}
+                        loading="lazy"
+                        decoding="async"
+                        data-brand-logo
+                        data-fallback={fallback}
+                      />
+                    ) : (
+                      <span class="brands-page__logo-fallback">{fallback}</span>
+                    )}
+                  </div>
+                  <div class="brands-page__namegroup">
+                    <div class="brands-page__name">{brand.name}</div>
+                    <div class="brands-page__cat">{brand.categoryLabel}</div>
+                  </div>
+                </div>
+                <p class="brands-page__desc">{brand.desc}</p>
+                <a
+                  class="brands-page__go"
+                  href={brand.catalogHref}
+                  aria-label={`Смотреть технику марки ${brand.name} в каталоге`}
+                >
+                  Каталог марки <span aria-hidden="true">↗</span>
+                </a>
+              </article>
+            )
+          })
+        }
+      </div>
+
+      <div class="brands-page__cta">
+        <p>{String(p.ctaText)}</p>
+        <Button href={sitePath(String(p.ctaHref))} variant="solid">
+          {String(p.ctaLabel)} <span aria-hidden="true">→</span>
+        </Button>
+      </div>
+    </Container>
+  </div>
+</Section>

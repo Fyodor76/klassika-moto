@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.astro/
+tmp/
+css/style.bundle.css
+
+*.monolith.bak
+js/islands/*.js
+!js/islands/.gitkeep
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+*.local

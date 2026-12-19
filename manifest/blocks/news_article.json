@@ -1,0 +1,49 @@
+{
+  "order": 140,
+  "type": "news_article",
+  "title": "Новость (деталка)",
+  "component": "blocks/NewsArticle.astro",
+  "fields": [
+    { "key": "crumbHome", "type": "input", "label": "Крошка: главная" },
+    { "key": "crumbHomeHref", "type": "input", "label": "Крошка: ссылка главной" },
+    { "key": "crumbNews", "type": "input", "label": "Крошка: новости" },
+    { "key": "crumbNewsHref", "type": "input", "label": "Крошка: ссылка новостей" },
+    { "key": "crumbCurrent", "type": "input", "label": "Крошка: текущая" },
+    { "key": "title", "type": "input", "label": "Заголовок" },
+    { "key": "dateLabel", "type": "input", "label": "Дата (отображение)" },
+    { "key": "datetime", "type": "input", "label": "Дата (YYYY-MM-DD)" },
+    { "key": "category", "type": "input", "label": "Тип новости" },
+    { "key": "image", "type": "image", "label": "Картинка" },
+    { "key": "imageAlt", "type": "input", "label": "Alt картинки" },
+    { "key": "lead", "type": "textarea", "label": "Лид" },
+    {
+      "key": "paragraphs",
+      "type": "pack",
+      "label": "Абзацы (HTML допустим)",
+      "itemFields": [{ "key": "html", "type": "textarea", "label": "Абзац" }]
+    },
+    { "key": "backLabel", "type": "input", "label": "Ссылка «Все новости»" },
+    { "key": "backHref", "type": "input", "label": "Адрес ленты" }
+  ],
+  "defaultProps": {
+    "crumbHome": "Главная",
+    "crumbHomeHref": "/",
+    "crumbNews": "Новости",
+    "crumbNewsHref": "/novosti",
+    "crumbCurrent": "Таврида",
+    "title": "Таврида — новый бренд в «Классика Мото»",
+    "dateLabel": "3 ноября 2026",
+    "datetime": "2026-11-03",
+    "category": "Новости салона",
+    "image": "images/news/tavrida.webp",
+    "imageAlt": "Эмблема бренда Таврида",
+    "lead": "Квадроциклы и снегоходы «Таврида» — в «Классика Мото».",
+    "paragraphs": [
+      {
+        "html": "Информацию о доступных моделях и наличии техники можно уточнить в салоне по телефону <a href=\"tel:+78123369888\">+7&nbsp;(812)&nbsp;336-98-88</a>."
+      }
+    ],
+    "backLabel": "Все новости",
+    "backHref": "/novosti"
+  }
+}

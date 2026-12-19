@@ -1,0 +1,24 @@
+{
+  "themeId": "klassika-moto",
+  "site": { "id": "local", "clientId": "local-client", "domain": "localhost" },
+  "page": { "id": "dostavka", "uri": "/dostavka" },
+  "seo": {
+    "title": "Доставка техники — Классика Мото",
+    "description": "Способы доставки мототехники, этапы отправки и справочные тарифы по России."
+  },
+  "assetBaseUrl": "/",
+  "floors": [
+    { "id": "nav", "type": "site_nav", "props": {} },
+    { "id": "delivery", "type": "delivery_page", "props": {} },
+    {
+      "id": "consult",
+      "type": "consult_form",
+      "props": {
+        "title": "Рассчитаем доставку",
+        "text": "Уточним стоимость с учётом габаритов техники, адреса и выбранного перевозчика."
+      }
+    },
+    { "id": "footer", "type": "site_footer", "props": {} },
+    { "id": "chrome", "type": "site_chrome", "props": {} }
+  ]
+}

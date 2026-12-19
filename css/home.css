@@ -1,0 +1,16 @@
+/* Home / chrome sections (nav → dialog + responsive) */
+@import "./home/base.css";
+@import "./home/nav.css";
+@import "./home/hero.css";
+@import "./home/catalog-tabs.css";
+@import "./home/forms.css";
+@import "./home/catalog.css";
+@import "./home/brands.css";
+@import "./home/journey.css";
+@import "./home/buyers.css";
+@import "./home/news.css";
+@import "./home/consult.css";
+@import "./home/salon.css";
+@import "./home/footer.css";
+@import "./home/dialog.css";
+@import "./home/responsive.css";

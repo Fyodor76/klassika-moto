@@ -1,0 +1,202 @@
+---
+/**
+ * Full HTML document for publish/preview (Astro Container entry).
+ * Структура как в эталонной вёрстке: header.nav → main.km → footer → dialog.
+ */
+import BlockList from './BlockList.astro'
+import { normalizeFloors } from '../render/blockMap.mjs'
+import { buildSiteRuntime } from '../render/siteRuntime.mjs'
+import { resolveBlock } from '../blocks/registry'
+import { THEME_VERSION } from '../lib/embeddedThemeData.mjs'
+import type { ThemeFloor, ThemePayload } from '../contract/types'
+
+type Props = {
+  payload?: ThemePayload
+  previewScope?: 'page' | 'block'
+  blockType?: string
+}
+
+const payload = Astro.props.payload ?? {}
+const previewScope = Astro.props.previewScope ?? 'page'
+const isBlock = previewScope === 'block'
+
+let floors = normalizeFloors(payload.floors) as ThemeFloor[]
+const assetBaseUrl = String(payload.assetBaseUrl ?? '/').trim() || '/'
+const runtime = buildSiteRuntime(payload)
+
+const block = payload.block && typeof payload.block === 'object' ? payload.block : null
+const effectiveBlockType = String(Astro.props.blockType ?? block?.type ?? '').trim()
+if (isBlock && effectiveBlockType) {
+  const bProps =
+    block?.props && typeof block.props === 'object' && !Array.isArray(block.props)
+      ? (block.props as Record<string, unknown>)
+      : {}
+  floors = [
+    { id: 'preview-block', type: effectiveBlockType, props: bProps },
+    ...floors.filter((f) => f.type !== effectiveBlockType),
+  ]
+}
+
+// SEO
+const seo = { ...(payload.seo ?? {}) }
+if (isBlock && !String(seo.robots || '').trim()) seo.robots = 'noindex, nofollow'
+
+const title = seo.title?.trim() || 'Классика Мото'
+const description = seo.description?.trim() || ''
+const keywords = seo.keywords?.trim() || ''
+const robots = seo.robots?.trim() || ''
+const canonical = seo.canonicalUrl?.trim() || ''
+const og = seo.openGraph && typeof seo.openGraph === 'object' ? seo.openGraph : {}
+const ogTitle = String(og.title ?? title).trim()
+const ogDescription = String(og.description ?? description).trim()
+const ogType = String(og.type ?? 'website').trim() || 'website'
+const ogUrl = String(og.url ?? canonical).trim()
+const ogImageId = String(og.imageId ?? '').trim()
+const ogImage =
+  String(og.imageUrl ?? '').trim() ||
+  (ogImageId ? `https://cdn.dealercms.ru/media/image/${ogImageId}` : '')
+const ogLocale = String(og.locale ?? 'ru_RU').trim() || 'ru_RU'
+const ogSiteName = String(og.siteName ?? '').trim()
+
+let schemaRaw = ''
+if (seo.schemaJson != null) {
+  try {
+    schemaRaw =
+      typeof seo.schemaJson === 'string' ? seo.schemaJson : JSON.stringify(seo.schemaJson)
+  } catch {
+    schemaRaw = ''
+  }
+}
+
+// Theme static
+const version = String(payload.themeVersion ?? '').trim() || THEME_VERSION || '0'
+const base = assetBaseUrl.endsWith('/') ? assetBaseUrl : `${assetBaseUrl}/`
+function assetUrl(rel: string) {
+  const pathRel = rel.replace(/^\//, '')
+  return version ? `${base}${pathRel}?v=${encodeURIComponent(version)}` : `${base}${pathRel}`
+}
+// Без ?v= — иначе URL не совпадёт с url('../fonts/…') из CSS и preload уйдёт впустую.
+const fontUrl = (rel: string) => `${base}${rel.replace(/^\//, '')}`
+const cssHref = assetUrl('css/style.css')
+const appHref = assetUrl('app.js')
+
+const siteId = String(runtime.siteId || '').trim()
+const checkSiteId = siteId.length >= 3 ? siteId.slice(-3) + siteId.slice(0, 3) : ''
+
+const SiteChrome = resolveBlock('site_chrome')
+const chromeFloor = floors.find((f) => f.type === 'site_chrome')
+const showChrome = !isBlock
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111315" />
+    {checkSiteId ? <meta name="check_site_id" content={checkSiteId} /> : null}
+    {robots ? <meta name="robots" content={robots} /> : null}
+    {description ? <meta name="description" content={description} /> : null}
+    {keywords ? <meta name="keywords" content={keywords} /> : null}
+    {canonical ? <link rel="canonical" href={canonical} /> : null}
+    <title>{title}</title>
+    {ogTitle ? <meta property="og:title" content={ogTitle} /> : null}
+    {ogDescription ? <meta property="og:description" content={ogDescription} /> : null}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content={ogLocale} />
+    {ogUrl ? <meta property="og:url" content={ogUrl} /> : null}
+    {ogSiteName ? <meta property="og:site_name" content={ogSiteName} /> : null}
+    {ogImage ? <meta property="og:image" content={ogImage} /> : null}
+    {
+      schemaRaw ? (
+        <script type="application/ld+json" set:html={schemaRaw.replace(/</g, '\\u003c')} />
+      ) : null
+    }
+    <link
+      rel="preload"
+      href={fontUrl('fonts/manrope-cyrillic.woff2')}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href={fontUrl('fonts/manrope-latin.woff2')}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href={fontUrl('fonts/oswald-cyrillic.woff2')}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href={fontUrl('fonts/oswald-latin.woff2')}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href={fontUrl('fonts/oswald-latin-ext.woff2')}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link rel="preload" href={cssHref} as="style" />
+    <link rel="stylesheet" href={cssHref} />
+    {
+      isBlock ? (
+        <style id="theme-block-preview-chrome">
+          {`html,body{min-height:0!important;height:auto!important;overflow-x:hidden!important}`}
+        </style>
+      ) : null
+    }
+    <script
+      type="application/json"
+      id="dcms-runtime"
+      set:html={JSON.stringify(runtime).replace(/</g, '\\u003c')}
+    />
+  </head>
+  <body
+    data-site-id={runtime.siteId || ''}
+    data-client-id={runtime.clientId || ''}
+    data-page-id={runtime.pageId || ''}
+    data-page-uri={runtime.pageUri || '/'}
+  >
+    {
+      isBlock ? (
+        <div class="km km--block-preview" data-preview-scope="block" data-block={effectiveBlockType || 'unknown'}>
+          <BlockList floors={floors} assetBaseUrl={assetBaseUrl} onlyType={effectiveBlockType} />
+        </div>
+      ) : (
+        <>
+          <BlockList floors={floors} assetBaseUrl={assetBaseUrl} include={['site_nav']} />
+          <main class="km" aria-label={title}>
+            <BlockList
+              floors={floors}
+              assetBaseUrl={assetBaseUrl}
+              exclude={['site_nav', 'site_footer']}
+            />
+          </main>
+          <BlockList floors={floors} assetBaseUrl={assetBaseUrl} include={['site_footer']} />
+        </>
+      )
+    }
+    {
+      showChrome ? (
+        <SiteChrome
+          type="site_chrome"
+          props={chromeFloor?.props ?? {}}
+          assetBaseUrl={assetBaseUrl}
+          floors={floors}
+        />
+      ) : null
+    }
+    <script type="module" src={appHref}></script>
+  </body>
+</html>

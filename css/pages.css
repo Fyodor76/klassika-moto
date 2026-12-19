@@ -1,0 +1,12 @@
+/* Page-specific styles. Shared layout/typography/buttons → ui.css */
+@import "./pages/about.css";
+@import "./pages/contacts.css";
+@import "./pages/credit.css";
+@import "./pages/delivery.css";
+@import "./pages/brands.css";
+@import "./pages/not-found.css";
+@import "./pages/news.css";
+@import "./pages/news-article.css";
+@import "./pages/catalog.css";
+@import "./pages/model.css";
+

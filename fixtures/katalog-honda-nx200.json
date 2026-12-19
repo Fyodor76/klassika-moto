@@ -1,0 +1,200 @@
+{
+  "themeId": "klassika-moto",
+  "site": {
+    "id": "local",
+    "clientId": "local-client",
+    "domain": "localhost"
+  },
+  "page": {
+    "id": "katalog-honda-nx200",
+    "uri": "/katalog/honda-nx200"
+  },
+  "seo": {
+    "title": "Honda NX200 — Классика Мото",
+    "description": "Honda NX200 в салоне «Классика Мото»: цена, характеристики, наличие. Город и лёгкие поездки."
+  },
+  "assetBaseUrl": "/",
+  "floors": [
+    {
+      "id": "nav",
+      "type": "site_nav",
+      "props": {}
+    },
+    {
+      "id": "model",
+      "type": "model_page",
+      "props": {
+        "crumbHome": "Главная",
+        "crumbHomeHref": "/",
+        "crumbCatalog": "Каталог",
+        "crumbCatalogHref": "/katalog",
+        "crumbBrand": "Honda",
+        "crumbBrandHref": "/katalog?brands=Honda",
+        "crumbCurrent": "NX200",
+        "categoryLabel": "Мотоциклы",
+        "brandLabel": "Honda",
+        "title": "NX200",
+        "stockLabel": "В салоне",
+        "inStock": true,
+        "priceLabel": "399 900 ₽",
+        "lead": "Лёгкий и понятный мотоцикл для города: спокойная посадка, экономичный мотор и запас хода для ежедневных поездок.",
+        "requestLabel": "Договориться об осмотре",
+        "requestId": "nx200",
+        "callLabel": "Позвонить",
+        "phoneHref": "tel:+78123369888",
+        "aboutTitle": "О модели",
+        "aboutParagraphs": [
+          {
+            "text": "NX200 ориентирован на городской ритм: узкий руль, предсказуемая реакция на газ и умеренный вес помогают уверенно чувствовать себя в потоке."
+          },
+          {
+            "text": "В салоне можно оценить посадку и комплектацию вживую. Перед покупкой уточним наличие цвета и сроки подготовки к выдаче."
+          }
+        ],
+        "specsTitle": "Характеристики",
+        "similarTitle": "Похожие модели",
+        "moreLabel": "Другие мотоциклы",
+        "moreHref": "/katalog?category=moto",
+        "gallery": [
+          {
+            "src": "images/models/nx200/01.jpg",
+            "alt": "Honda NX200 — ракурс 1"
+          },
+          {
+            "src": "images/models/nx200/02.jpg",
+            "alt": "Honda NX200 — ракурс 2"
+          },
+          {
+            "src": "images/models/nx200/03.jpg",
+            "alt": "Honda NX200 — ракурс 3"
+          },
+          {
+            "src": "images/models/nx200/04.jpg",
+            "alt": "Honda NX200 — ракурс 4"
+          },
+          {
+            "src": "images/models/nx200/05.jpg",
+            "alt": "Honda NX200 — ракурс 5"
+          }
+        ],
+        "quickSpecs": [
+          {
+            "label": "Объём",
+            "value": "184",
+            "unit": "см³"
+          },
+          {
+            "label": "Мощность",
+            "value": "17,2",
+            "unit": "л. с."
+          },
+          {
+            "label": "Привод",
+            "value": "Цепь"
+          },
+          {
+            "label": "Места",
+            "value": "2"
+          }
+        ],
+        "specGroups": [
+          {
+            "title": "Двигатель",
+            "rows": [
+              {
+                "label": "Тип",
+                "value": "4-тактный, 1 цилиндр"
+              },
+              {
+                "label": "Рабочий объём",
+                "value": "184 см³"
+              },
+              {
+                "label": "Мощность",
+                "value": "17,2 л. с."
+              },
+              {
+                "label": "Охлаждение",
+                "value": "Воздушное"
+              },
+              {
+                "label": "Подача топлива",
+                "value": "Инжектор"
+              }
+            ]
+          },
+          {
+            "title": "Ходовая",
+            "rows": [
+              {
+                "label": "Коробка",
+                "value": "6 передач"
+              },
+              {
+                "label": "Привод",
+                "value": "Цепной"
+              },
+              {
+                "label": "Тормоза",
+                "value": "Дисковые"
+              },
+              {
+                "label": "Подвеска",
+                "value": "Телескоп / маятник"
+              }
+            ]
+          },
+          {
+            "title": "Оснащение",
+            "rows": [
+              {
+                "label": "Запуск",
+                "value": "Электростартер"
+              },
+              {
+                "label": "ABS",
+                "value": "Есть"
+              },
+              {
+                "label": "Приборка",
+                "value": "Цифровая"
+              },
+              {
+                "label": "Посадочные места",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "similar": [
+          {
+            "href": "/katalog/qjmotor-srk-400",
+            "title": "QJMOTOR SRK 400",
+            "meta": "400 см³ · 41,4 л. с.",
+            "priceLabel": "499 000 ₽",
+            "image": "images/models/srk400/01.jpg",
+            "alt": "QJMOTOR SRK 400"
+          },
+          {
+            "href": "/katalog/benelli-trk-702-x",
+            "title": "Benelli TRK 702 X",
+            "meta": "698 см³ · 76,8 л. с.",
+            "priceLabel": "789 000 ₽",
+            "image": "images/models/trk702x/01.jpg",
+            "alt": "Benelli TRK 702 X"
+          }
+        ]
+      }
+    },
+    {
+      "id": "footer",
+      "type": "site_footer",
+      "props": {}
+    },
+    {
+      "id": "chrome",
+      "type": "site_chrome",
+      "props": {}
+    }
+  ]
+}

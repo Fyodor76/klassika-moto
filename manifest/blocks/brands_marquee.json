@@ -1,0 +1,22 @@
+{
+  "order": 50,
+  "type": "brands_marquee",
+  "title": "Бренды (бегущая лента)",
+  "component": "blocks/BrandsMarquee.astro",
+  "fields": [
+    {
+      "key": "eyebrow",
+      "type": "input",
+      "label": "Надпись (eyebrow)"
+    },
+    {
+      "key": "title",
+      "type": "input",
+      "label": "Заголовок"
+    }
+  ],
+  "defaultProps": {
+    "eyebrow": "Марки в подборке",
+    "title": "Бренды в витрине"
+  }
+}

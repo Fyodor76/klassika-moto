@@ -1,0 +1,6 @@
+{
+  "order": 90,
+  "uri": "@404",
+  "title": "404",
+  "blocks": ["site_nav", "not_found", "site_footer", "site_chrome"]
+}

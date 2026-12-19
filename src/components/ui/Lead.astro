@@ -1,0 +1,12 @@
+---
+type Props = {
+  class?: string
+  muted?: boolean
+  as?: 'p' | 'div'
+}
+
+const Tag = Astro.props.as || 'p'
+const className = ['km-lead', Astro.props.class].filter(Boolean).join(' ')
+---
+
+<Tag class={className}><slot /></Tag>

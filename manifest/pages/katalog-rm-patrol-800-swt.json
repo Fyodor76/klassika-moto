@@ -1,0 +1,11 @@
+{
+  "order": 21,
+  "uri": "/katalog/rm-patrol-800-swt",
+  "title": "РМ Патруль 800 SWT",
+  "blocks": [
+    "site_nav",
+    "model_page",
+    "site_footer",
+    "site_chrome"
+  ]
+}

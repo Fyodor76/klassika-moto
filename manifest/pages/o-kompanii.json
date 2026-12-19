@@ -1,0 +1,6 @@
+{
+  "order": 20,
+  "uri": "/o-kompanii",
+  "title": "О компании",
+  "blocks": ["site_nav", "about_page", "consult_form", "site_footer", "site_chrome"]
+}

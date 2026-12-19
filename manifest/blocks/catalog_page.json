@@ -1,0 +1,68 @@
+{
+  "order": 150,
+  "type": "catalog_page",
+  "title": "Каталог (витрина)",
+  "component": "blocks/CatalogPage.astro",
+  "fields": [
+    { "key": "eyebrow", "type": "input", "label": "Надпись (eyebrow)" },
+    { "key": "title", "type": "input", "label": "Заголовок" },
+    { "key": "lead", "type": "textarea", "label": "Лид" },
+    { "key": "tabsLabel", "type": "input", "label": "aria-label вкладок" },
+    {
+      "key": "tabs",
+      "type": "pack",
+      "label": "Вкладки категорий",
+      "itemFields": [
+        { "key": "category", "type": "input", "label": "Код (moto / atv / snow)" },
+        { "key": "label", "type": "input", "label": "Подпись" }
+      ]
+    },
+    { "key": "filtersLabel", "type": "input", "label": "Кнопка фильтров" },
+    { "key": "filtersTitle", "type": "input", "label": "Заголовок drawer" },
+    { "key": "closeFiltersLabel", "type": "input", "label": "aria-label закрытия" },
+    { "key": "brandLegend", "type": "input", "label": "Легенда марок" },
+    { "key": "priceLegend", "type": "input", "label": "Легенда цены" },
+    { "key": "priceFromPlaceholder", "type": "input", "label": "Placeholder «от»" },
+    { "key": "priceToPlaceholder", "type": "input", "label": "Placeholder «до»" },
+    { "key": "stockLabel", "type": "input", "label": "Чекбокс «в наличии»" },
+    { "key": "resetLabel", "type": "input", "label": "Сбросить" },
+    { "key": "applyLabel", "type": "input", "label": "Применить" },
+    { "key": "sortLabel", "type": "input", "label": "Подпись сортировки" },
+    { "key": "sortDefault", "type": "input", "label": "Сортировка: по умолчанию" },
+    { "key": "sortAsc", "type": "input", "label": "Сортировка: дешевле" },
+    { "key": "sortDesc", "type": "input", "label": "Сортировка: дороже" },
+    { "key": "loadMoreLabel", "type": "input", "label": "Показать ещё" },
+    { "key": "emptyTitle", "type": "input", "label": "Пустой результат: заголовок" },
+    { "key": "emptyText", "type": "textarea", "label": "Пустой результат: текст" },
+    { "key": "emptyResetLabel", "type": "input", "label": "Пустой результат: сброс" }
+  ],
+  "defaultProps": {
+    "eyebrow": "Каталог техники",
+    "title": "Выбери технику",
+    "lead": "Мотоциклы, квадроциклы и снегоходы. Сравни модели и подбери технику для своего маршрута.",
+    "tabsLabel": "Категории",
+    "tabs": [
+      { "category": "moto", "label": "Мотоциклы" },
+      { "category": "atv", "label": "Квадроциклы" },
+      { "category": "snow", "label": "Снегоходы" }
+    ],
+    "filtersLabel": "Фильтры",
+    "filtersTitle": "Фильтры",
+    "closeFiltersLabel": "Закрыть фильтры",
+    "brandLegend": "Марка",
+    "priceLegend": "Цена, ₽",
+    "priceFromPlaceholder": "100 000",
+    "priceToPlaceholder": "1 500 000",
+    "stockLabel": "Только в наличии",
+    "resetLabel": "Сбросить",
+    "applyLabel": "Показать модели",
+    "sortLabel": "Сортировка:",
+    "sortDefault": "По умолчанию",
+    "sortAsc": "Сначала дешевле",
+    "sortDesc": "Сначала дороже",
+    "loadMoreLabel": "Показать ещё ↓",
+    "emptyTitle": "Подходящей техники нет",
+    "emptyText": "Попробуйте изменить параметры фильтра.",
+    "emptyResetLabel": "Сбросить фильтры"
+  }
+}

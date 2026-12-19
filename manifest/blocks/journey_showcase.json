@@ -1,0 +1,58 @@
+{
+  "order": 30,
+  "type": "journey_showcase",
+  "title": "Форматы движения (квадроциклы / снегоходы / мотоциклы)",
+  "component": "blocks/JourneyShowcase.astro",
+  "fields": [
+    {
+      "key": "eyebrow",
+      "type": "input",
+      "label": "Надпись (eyebrow)"
+    },
+    {
+      "key": "slides",
+      "type": "pack",
+      "label": "Слайды",
+      "itemFields": [
+        {
+          "key": "kicker",
+          "type": "input",
+          "label": "Метка"
+        },
+        {
+          "key": "title",
+          "type": "input",
+          "label": "Заголовок"
+        },
+        {
+          "key": "text",
+          "type": "textarea",
+          "label": "Описание"
+        },
+        {
+          "key": "linkLabel",
+          "type": "input",
+          "label": "Текст ссылки"
+        },
+        {
+          "key": "category",
+          "type": "input",
+          "label": "Категория каталога (moto / atv / snow)"
+        },
+        {
+          "key": "image",
+          "type": "image",
+          "label": "Картинка"
+        },
+        {
+          "key": "alt",
+          "type": "input",
+          "label": "Alt"
+        }
+      ]
+    }
+  ],
+  "defaultProps": {
+    "eyebrow": "Найди свой формат движения"
+  }
+}

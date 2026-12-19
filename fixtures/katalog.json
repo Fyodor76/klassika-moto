@@ -1,0 +1,16 @@
+{
+  "themeId": "klassika-moto",
+  "site": { "id": "local", "clientId": "local-client", "domain": "localhost" },
+  "page": { "id": "katalog", "uri": "/katalog" },
+  "seo": {
+    "title": "Каталог техники — Классика Мото",
+    "description": "Каталог мотоциклов, квадроциклов и снегоходов в салоне «Классика Мото»: цены, наличие, фильтры по марке."
+  },
+  "assetBaseUrl": "/",
+  "floors": [
+    { "id": "nav", "type": "site_nav", "props": {} },
+    { "id": "catalog", "type": "catalog_page", "props": {} },
+    { "id": "footer", "type": "site_footer", "props": {} },
+    { "id": "chrome", "type": "site_chrome", "props": {} }
+  ]
+}

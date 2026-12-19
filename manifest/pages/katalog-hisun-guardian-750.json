@@ -1,0 +1,11 @@
+{
+  "order": 20,
+  "uri": "/katalog/hisun-guardian-750",
+  "title": "HiSUN Guardian 750",
+  "blocks": [
+    "site_nav",
+    "model_page",
+    "site_footer",
+    "site_chrome"
+  ]
+}

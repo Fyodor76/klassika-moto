@@ -1,0 +1,12 @@
+---
+import PageDocument from '../../../components/PageDocument.astro'
+import payloadJson from '../../../../fixtures/katalog-benelli-trk-702-x.json'
+import type { ThemePayload } from '../../../contract/types'
+
+const payload: ThemePayload = {
+  ...(payloadJson as ThemePayload),
+  seo: { ...(payloadJson as ThemePayload).seo, robots: 'noindex, nofollow' },
+}
+---
+
+<PageDocument payload={payload} />

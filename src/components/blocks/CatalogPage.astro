@@ -1,0 +1,129 @@
+---
+import { mergeProps } from '../../lib/props'
+import { PRODUCTS } from '../../../js/data/products.js'
+
+type Props = { type: string; props?: Record<string, unknown>; assetBaseUrl?: string; floors?: unknown[] }
+
+const defaults = {
+  eyebrow: 'Каталог техники',
+  title: 'Выбери технику',
+  lead: 'Мотоциклы, квадроциклы и снегоходы. Сравни модели и подбери технику для своего маршрута.',
+  tabsLabel: 'Категории',
+  tabs: [
+    { category: 'moto', label: 'Мотоциклы' },
+    { category: 'atv', label: 'Квадроциклы' },
+    { category: 'snow', label: 'Снегоходы' },
+  ],
+  filtersLabel: 'Фильтры',
+  filtersTitle: 'Фильтры',
+  closeFiltersLabel: 'Закрыть фильтры',
+  brandLegend: 'Марка',
+  priceLegend: 'Цена, ₽',
+  priceFromPlaceholder: '100 000',
+  priceToPlaceholder: '1 500 000',
+  stockLabel: 'Только в наличии',
+  resetLabel: 'Сбросить',
+  applyLabel: 'Показать модели',
+  sortLabel: 'Сортировка:',
+  sortDefault: 'По умолчанию',
+  sortAsc: 'Сначала дешевле',
+  sortDesc: 'Сначала дороже',
+  loadMoreLabel: 'Показать ещё ↓',
+  emptyTitle: 'Подходящей техники нет',
+  emptyText: 'Попробуйте изменить параметры фильтра.',
+  emptyResetLabel: 'Сбросить фильтры',
+}
+
+const p = mergeProps(defaults, Astro.props.props)
+const tabs = Array.isArray(p.tabs) && p.tabs.length ? p.tabs : defaults.tabs
+const assetBaseUrl = String(Astro.props.assetBaseUrl || '/')
+
+const islandProps = {
+  assetBaseUrl,
+  labels: {
+    eyebrow: String(p.eyebrow),
+    title: String(p.title),
+    lead: String(p.lead),
+    tabsLabel: String(p.tabsLabel),
+    tabs,
+    filtersLabel: String(p.filtersLabel),
+    filtersTitle: String(p.filtersTitle),
+    closeFiltersLabel: String(p.closeFiltersLabel),
+    brandLegend: String(p.brandLegend),
+    priceLegend: String(p.priceLegend),
+    priceFromPlaceholder: String(p.priceFromPlaceholder),
+    priceToPlaceholder: String(p.priceToPlaceholder),
+    stockLabel: String(p.stockLabel),
+    resetLabel: String(p.resetLabel),
+    applyLabel: String(p.applyLabel),
+    sortLabel: String(p.sortLabel),
+    sortDefault: String(p.sortDefault),
+    sortAsc: String(p.sortAsc),
+    sortDesc: String(p.sortDesc),
+    loadMoreLabel: String(p.loadMoreLabel),
+    emptyTitle: String(p.emptyTitle),
+    emptyText: String(p.emptyText),
+    emptyResetLabel: String(p.emptyResetLabel),
+  },
+  products: PRODUCTS,
+}
+
+const skeletonCards = Array.from({ length: 6 }, (_, i) => i)
+---
+
+<div
+  id="catalog-react-root"
+  data-catalog-react-root
+  aria-busy="true"
+  aria-live="polite"
+  aria-label="Загрузка каталога"
+>
+  <div class="catalog-skel" aria-hidden="true">
+    <section class="km-section km-section--flush km-section--cream catalog-page">
+      <div class="km-container catalog-page__shell">
+        <header class="catalog-page__intro">
+          <p class="km-eyebrow km-eyebrow--muted">{String(p.eyebrow)}</p>
+          <h1 class="km-title catalog-page__title" id="catalog-page-title">{String(p.title)}</h1>
+          <p class="km-lead catalog-page__lead">{String(p.lead)}</p>
+        </header>
+
+        <div class="catalog-skel__tabs">
+          <span class="catalog-skel__tab catalog-skel__pulse"></span>
+          <span class="catalog-skel__tab catalog-skel__pulse"></span>
+          <span class="catalog-skel__tab catalog-skel__pulse"></span>
+        </div>
+
+        <div class="catalog-skel__toolbar">
+          <span class="catalog-skel__chip catalog-skel__pulse"></span>
+          <span class="catalog-skel__chip catalog-skel__chip--wide catalog-skel__pulse"></span>
+        </div>
+
+        <div class="catalog-skel__grid">
+          {
+            skeletonCards.map(() => (
+              <article class="catalog-skel__card">
+                <div class="catalog-skel__media catalog-skel__pulse"></div>
+                <div class="catalog-skel__lines">
+                  <span class="catalog-skel__line catalog-skel__line--sm catalog-skel__pulse"></span>
+                  <span class="catalog-skel__line catalog-skel__line--lg catalog-skel__pulse"></span>
+                  <span class="catalog-skel__line catalog-skel__line--md catalog-skel__pulse"></span>
+                  <span class="catalog-skel__line catalog-skel__line--price catalog-skel__pulse"></span>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script
+  type="application/json"
+  id="catalog-react-props"
+  set:html={JSON.stringify(islandProps).replace(/</g, '\\u003c')}
+/>
+<noscript>
+  <p class="km-container" style="padding: 2rem 0">
+    Для просмотра каталога включите JavaScript.
+  </p>
+</noscript>

@@ -1,0 +1,17 @@
+{
+  "themeId": "klassika-moto",
+  "site": { "id": "local", "clientId": "local-client", "domain": "localhost" },
+  "page": { "id": "404", "uri": "@404" },
+  "seo": {
+    "title": "Страница не найдена — Классика Мото",
+    "description": "Страница не найдена. Вернитесь на главную страницу мотосалона «Классика Мото» или перейдите в каталог техники.",
+    "robots": "noindex, follow"
+  },
+  "assetBaseUrl": "/",
+  "floors": [
+    { "id": "nav", "type": "site_nav", "props": {} },
+    { "id": "not-found", "type": "not_found", "props": {} },
+    { "id": "footer", "type": "site_footer", "props": {} },
+    { "id": "chrome", "type": "site_chrome", "props": {} }
+  ]
+}

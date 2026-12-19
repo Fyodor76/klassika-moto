@@ -1,0 +1,742 @@
+/* home/consult.css — A/B: 2 panel · 3 compact · dark */
+.consult {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 56px 0;
+  background: var(--cream);
+  color: var(--night);
+}
+
+/* A/B-табы временно скрыты: на сайте только вариант 2 без гор */
+.consult-variant-bar {
+  display: none;
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.consult-variant-bar > .km-container,
+.consult-variant-bar > .container {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.consult-variant-switch {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid #d7d5cf;
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 2px 10px rgba(17, 19, 21, 0.06);
+  pointer-events: auto;
+}
+
+.consult-variant-btn {
+  margin: 0;
+  padding: 7px 11px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--night);
+  font: 700 11px/1 Manrope, system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.consult-variant-btn:hover {
+  background: color-mix(in srgb, var(--cream) 70%, #fff);
+}
+
+.consult-variant-btn.is-active {
+  background: var(--night);
+  color: #fff;
+}
+
+.consult-variant-btn:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+.consult-mountains {
+  display: none;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  width: min(55vw, 900px);
+  height: 260px;
+  object-fit: cover;
+  object-position: center bottom;
+  pointer-events: none;
+}
+
+.consult-panel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  column-gap: clamp(36px, 5vw, 72px);
+  align-items: start;
+}
+
+.consult-media {
+  position: relative;
+  min-width: 0;
+}
+
+.consult-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.consult-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 0 0 16px;
+  color: var(--night);
+  font: 800 12px/1.2 Manrope, system-ui, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.consult-eyebrow::after {
+  content: "";
+  width: 65px;
+  height: 2px;
+  background: var(--red);
+}
+
+.consult-title {
+  margin: 0 0 16px;
+  max-width: 570px;
+  color: inherit;
+  font-size: clamp(40px, 4vw, 58px);
+  font-weight: 600;
+  line-height: 1.13;
+  letter-spacing: -0.025em;
+}
+
+.consult-lead {
+  margin: 0;
+  max-width: 510px;
+  color: #373b3a;
+  font: 400 clamp(15px, 1.12vw, 18px)/1.85 Manrope, system-ui, sans-serif;
+}
+
+.consult-form-col {
+  min-width: 0;
+}
+
+.consult-form {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  align-content: start;
+}
+
+.consult-form-title {
+  margin: 0 0 4px;
+  color: var(--night);
+  font: 800 16px/1.3 Manrope, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.consult-fields {
+  display: grid;
+  gap: 12px;
+  align-items: start;
+}
+
+.consult-field {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  min-width: 0;
+}
+
+.consult input,
+.consult textarea {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 16px 18px;
+  border: 1px solid #d7d5cf;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--night);
+  font: 500 15px/1.5 Manrope, system-ui, sans-serif;
+  transition: border-color 0.15s, background 0.15s, outline-color 0.15s;
+}
+
+.consult input {
+  height: 56px;
+  min-height: 56px;
+  padding: 0 18px;
+}
+
+.consult textarea {
+  display: block;
+  min-height: 100px;
+  resize: vertical;
+}
+
+.consult input::placeholder,
+.consult textarea::placeholder {
+  color: #8a8e8c;
+  opacity: 1;
+}
+
+.consult input:hover,
+.consult textarea:hover {
+  border-color: #b8b6b0;
+}
+
+.consult input:focus,
+.consult textarea:focus {
+  border-color: var(--red);
+  outline: 2px solid rgba(186, 7, 29, 0.14);
+  outline-offset: 0;
+}
+
+.consult-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  height: 56px;
+  min-height: 56px;
+  margin-top: 2px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 0;
+  background: var(--red);
+  color: #fff;
+  font: 800 15px/1 Manrope, system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.consult-submit svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.consult-submit:hover {
+  background: #9e0619;
+  transform: translateY(-1px);
+}
+
+.consult-submit:focus-visible {
+  outline: 3px solid #e24c5c;
+  outline-offset: 3px;
+}
+
+.consult-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+  transform: none;
+}
+
+.consult-legal {
+  margin: 7px 0 0;
+  color: #666b69;
+  font: 400 11.5px/1.8 Manrope, system-ui, sans-serif;
+}
+
+.consult-legal a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.consult .field-error {
+  margin: 0;
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.consult .form-status {
+  min-height: 0;
+  margin: 0;
+  font-weight: 600;
+}
+
+.consult .form-status:not(:empty) {
+  border-left: 3px solid var(--red);
+  padding: 11px 15px;
+  background: #eae6df;
+  color: var(--night);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.consult input[aria-invalid="true"],
+.consult textarea[aria-invalid="true"] {
+  border-color: var(--red) !important;
+  box-shadow: 0 0 0 1px var(--red);
+  outline: none;
+}
+
+.consult input[aria-invalid="true"]:focus,
+.consult textarea[aria-invalid="true"]:focus {
+  border-color: var(--red) !important;
+  box-shadow: 0 0 0 1px var(--red);
+  outline: none;
+}
+
+.consult input:-moz-ui-invalid,
+.consult textarea:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/* —— Variant 2: light, no card, phone+name in a row —— */
+.consult[data-consult-variant="2"] {
+  padding: 56px 0 36px;
+}
+
+.consult[data-consult-variant="2"] .consult-mountains {
+  left: auto;
+  right: 0;
+  width: min(48vw, 640px);
+  height: 200px;
+  opacity: 0.16;
+  -webkit-mask-image: linear-gradient(to top, #000 35%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 35%, transparent 100%);
+}
+
+.consult[data-consult-variant="2"] .consult-copy {
+  background: linear-gradient(
+    90deg,
+    var(--cream) 0%,
+    var(--cream) 72%,
+    color-mix(in srgb, var(--cream) 70%, transparent) 100%
+  );
+}
+
+.consult[data-consult-variant="2"] .consult-form {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.consult[data-consult-variant="2"] .consult-form-title,
+.consult[data-consult-variant="3"] .consult-form-title,
+.consult[data-consult-variant="credit"] .consult-form-title,
+.consult[data-consult-variant="light"] .consult-form-title,
+.consult[data-consult-variant="dark"] .consult-form-title {
+  display: none;
+}
+
+.consult[data-consult-variant="2"] .consult-fields {
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.consult[data-consult-variant="2"] input,
+.consult[data-consult-variant="2"] textarea {
+  background: color-mix(in srgb, var(--cream) 88%, #e8e5df);
+}
+
+.consult[data-consult-variant="2"] input:focus,
+.consult[data-consult-variant="2"] textarea:focus {
+  background: color-mix(in srgb, var(--cream) 55%, #fff);
+}
+
+.consult[data-consult-variant="2"] textarea {
+  width: 100%;
+  min-height: 100px;
+}
+
+.consult[data-consult-variant="2"] .consult-submit {
+  width: 100%;
+  height: 56px;
+  min-height: 56px;
+}
+
+/* —— Variant 4 / light: red divider, stacked fields, italic title —— */
+.consult[data-consult-variant="light"] {
+  padding: 56px 0 36px;
+}
+
+.consult[data-consult-variant="light"] .consult-mountains {
+  left: 0;
+  right: auto;
+  width: min(50vw, 720px);
+  height: 220px;
+  opacity: 0.28;
+  -webkit-mask-image: linear-gradient(to top, #000 30%, transparent 92%);
+  mask-image: linear-gradient(to top, #000 30%, transparent 92%);
+}
+
+.consult[data-consult-variant="light"] .consult-panel {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 0;
+  align-items: center;
+}
+
+.consult[data-consult-variant="light"] .consult-media {
+  padding-right: clamp(32px, 4vw, 52px);
+}
+
+.consult[data-consult-variant="light"] .consult-copy {
+  max-width: 520px;
+  background: linear-gradient(
+    180deg,
+    var(--cream) 0%,
+    var(--cream) 58%,
+    color-mix(in srgb, var(--cream) 82%, transparent) 100%
+  );
+}
+
+.consult[data-consult-variant="light"] .consult-title {
+  font-family: Oswald, Manrope, system-ui, sans-serif;
+  font-size: clamp(40px, 4vw, 56px);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+.consult[data-consult-variant="light"] .consult-lead {
+  max-width: 40ch;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.consult[data-consult-variant="light"] .consult-form-col {
+  padding-left: clamp(32px, 4vw, 52px);
+  border-left: 1px solid var(--red);
+}
+
+.consult[data-consult-variant="light"] .consult-form {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  gap: 12px;
+}
+
+.consult[data-consult-variant="light"] .consult-fields {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.consult[data-consult-variant="light"] input,
+.consult[data-consult-variant="light"] textarea {
+  background: color-mix(in srgb, var(--cream) 88%, #e8e5df);
+}
+
+.consult[data-consult-variant="light"] input:focus,
+.consult[data-consult-variant="light"] textarea:focus {
+  background: color-mix(in srgb, var(--cream) 55%, #fff);
+}
+
+.consult[data-consult-variant="light"] textarea {
+  width: 100%;
+  min-height: 110px;
+}
+
+.consult[data-consult-variant="light"] .consult-submit {
+  width: 100%;
+  justify-content: space-between;
+  height: 56px;
+  min-height: 56px;
+}
+
+/* —— Variant 3: compact —— */
+.consult[data-consult-variant="3"] .consult-mountains {
+  opacity: 0.22;
+}
+
+.consult[data-consult-variant="3"] .consult-form {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.consult[data-consult-variant="3"] .consult-fields {
+  grid-template-columns: 1fr 1fr;
+}
+
+.consult[data-consult-variant="3"] input,
+.consult[data-consult-variant="3"] textarea {
+  background: color-mix(in srgb, var(--cream) 88%, #e8e5df);
+}
+
+.consult[data-consult-variant="3"] input:focus,
+.consult[data-consult-variant="3"] textarea:focus {
+  background: color-mix(in srgb, var(--cream) 55%, #fff);
+}
+
+.consult[data-consult-variant="3"] textarea {
+  min-height: 88px;
+}
+
+.consult[data-consult-variant="3"] .consult-submit {
+  height: 56px;
+  min-height: 56px;
+}
+
+/* —— Credit: вариант 3 без гор, компакт 300–340px, тексты про кредит —— */
+.consult[data-consult-variant="credit"] {
+  padding: 36px 0;
+}
+
+.consult[data-consult-variant="credit"] .consult-mountains {
+  display: none;
+}
+
+.consult[data-consult-variant="credit"] .consult-panel {
+  align-items: center;
+  min-height: 228px;
+}
+
+.consult[data-consult-variant="credit"] .consult-eyebrow {
+  margin-bottom: 12px;
+}
+
+.consult[data-consult-variant="credit"] .consult-title {
+  margin-bottom: 10px;
+  max-width: 16ch;
+  font-size: clamp(34px, 3.4vw, 44px);
+  line-height: 1.12;
+}
+
+.consult[data-consult-variant="credit"] .consult-lead {
+  max-width: 38ch;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.consult[data-consult-variant="credit"] .consult-form {
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.consult[data-consult-variant="credit"] .consult-fields {
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.consult[data-consult-variant="credit"] input,
+.consult[data-consult-variant="credit"] textarea {
+  padding: 0 14px;
+  background: color-mix(in srgb, var(--cream) 88%, #e8e5df);
+  font-size: 14px;
+}
+
+.consult[data-consult-variant="credit"] input {
+  height: 48px;
+  min-height: 48px;
+}
+
+.consult[data-consult-variant="credit"] textarea {
+  min-height: 72px;
+  height: 72px;
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+.consult[data-consult-variant="credit"] input:focus,
+.consult[data-consult-variant="credit"] textarea:focus {
+  background: color-mix(in srgb, var(--cream) 55%, #fff);
+}
+
+.consult[data-consult-variant="credit"] .consult-submit {
+  width: 100%;
+  height: 50px;
+  min-height: 50px;
+  margin-top: 2px;
+  justify-content: space-between;
+}
+
+.consult[data-consult-variant="credit"] .consult-legal {
+  margin-top: 4px;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* —— Dark: HTML + photo without baked text —— */
+.consult[data-consult-variant="dark"] {
+  color: #fff;
+}
+
+.consult[data-consult-variant="dark"] .consult-mountains {
+  display: none;
+}
+
+.consult[data-consult-variant="dark"] .consult-variant-switch {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(17, 19, 21, 0.94);
+}
+
+.consult[data-consult-variant="dark"] .consult-variant-btn {
+  color: #fff;
+}
+
+.consult[data-consult-variant="dark"] .consult-variant-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.consult[data-consult-variant="dark"] .consult-variant-btn.is-active {
+  background: #fff;
+  color: var(--night);
+}
+
+.consult[data-consult-variant="dark"] .consult-panel {
+  grid-template-columns: 1fr 1fr;
+  column-gap: 0;
+  align-items: stretch;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #111315;
+  min-height: 460px;
+}
+
+.consult[data-consult-variant="dark"] .consult-media {
+  display: flex;
+  align-items: center;
+  min-height: 460px;
+  padding: 40px;
+  background-color: #111315;
+  background-image: var(--consult-photo);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.consult[data-consult-variant="dark"] .consult-media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(17, 19, 21, 0.85), rgba(17, 19, 21, 0.3));
+}
+
+.consult[data-consult-variant="dark"] .consult-copy {
+  max-width: 420px;
+}
+
+.consult[data-consult-variant="dark"] .consult-eyebrow {
+  color: #fff;
+  margin-bottom: 18px;
+  gap: 16px;
+}
+
+.consult[data-consult-variant="dark"] .consult-eyebrow::after {
+  width: 56px;
+  background: #ba071d;
+}
+
+.consult[data-consult-variant="dark"] .consult-title {
+  max-width: none;
+  margin-bottom: 16px;
+  color: #fff;
+  font-family: Oswald, Manrope, system-ui, sans-serif;
+  font-size: 48px;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.consult[data-consult-variant="dark"] .consult-lead {
+  max-width: 34ch;
+  color: rgba(255, 255, 255, 0.88);
+  font: 400 16px/1.6 Manrope, system-ui, sans-serif;
+}
+
+.consult[data-consult-variant="dark"] .consult-form-col {
+  display: flex;
+  align-items: center;
+  padding: 40px;
+  background: #111315;
+}
+
+.consult[data-consult-variant="dark"] .consult-form {
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.consult[data-consult-variant="dark"] .consult-fields {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.consult[data-consult-variant="dark"] input,
+.consult[data-consult-variant="dark"] textarea {
+  border: 1px solid #696d70;
+  background: #111315;
+  color: #fff;
+}
+
+.consult[data-consult-variant="dark"] input {
+  height: 54px;
+  min-height: 54px;
+  padding: 0 16px;
+}
+
+.consult[data-consult-variant="dark"] textarea {
+  height: 90px;
+  min-height: 90px;
+  padding: 14px 16px;
+}
+
+.consult[data-consult-variant="dark"] input::placeholder,
+.consult[data-consult-variant="dark"] textarea::placeholder {
+  color: #aab0b0;
+}
+
+.consult[data-consult-variant="dark"] input:hover,
+.consult[data-consult-variant="dark"] textarea:hover {
+  border-color: #8a8f92;
+}
+
+.consult[data-consult-variant="dark"] input:focus,
+.consult[data-consult-variant="dark"] textarea:focus {
+  border-color: #ba071d;
+  background: #111315;
+  outline: none;
+}
+
+.consult[data-consult-variant="dark"] .consult-submit {
+  justify-content: space-between;
+  height: 56px;
+  min-height: 56px;
+  margin-top: 4px;
+  background: #ba071d;
+}
+
+.consult[data-consult-variant="dark"] .consult-legal,
+.consult[data-consult-variant="dark"] .consult-legal a {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.consult[data-consult-variant="dark"] .field-error {
+  color: #ff8a96;
+}
+
+.consult[data-consult-variant="dark"] .form-status:not(:empty) {
+  border-left-color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+@media (hover: none) {
+  .consult-submit:hover {
+    transform: none;
+  }
+}

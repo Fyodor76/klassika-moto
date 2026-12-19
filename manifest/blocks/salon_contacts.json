@@ -1,0 +1,67 @@
+{
+  "order": 90,
+  "type": "salon_contacts",
+  "title": "Салон и контакты",
+  "component": "blocks/SalonContacts.astro",
+  "fields": [
+    {
+      "key": "image",
+      "type": "image",
+      "label": "Фото салона"
+    },
+    {
+      "key": "imageAlt",
+      "type": "input",
+      "label": "Alt фото"
+    },
+    {
+      "key": "title",
+      "type": "input",
+      "label": "Заголовок"
+    },
+    {
+      "key": "address",
+      "type": "input",
+      "label": "Адрес"
+    },
+    {
+      "key": "hours",
+      "type": "input",
+      "label": "Часы работы"
+    },
+    {
+      "key": "phone",
+      "type": "input",
+      "label": "Телефон"
+    },
+    {
+      "key": "phoneHref",
+      "type": "input",
+      "label": "tel: ссылка"
+    },
+    {
+      "key": "note",
+      "type": "textarea",
+      "label": "Примечание"
+    },
+    {
+      "key": "routeLabel",
+      "type": "input",
+      "label": "Кнопка маршрута"
+    },
+    {
+      "key": "routeHref",
+      "type": "input",
+      "label": "Ссылка маршрута"
+    }
+  ],
+  "defaultProps": {
+    "title": "Мотосалон на Руставели",
+    "address": "Санкт-Петербург, ул. Руставели, 29. Метро «Академическая».",
+    "hours": "Самовывоз ежедневно с 09:00 до 21:00.",
+    "phone": "+7 (812) 336-98-88",
+    "phoneHref": "tel:+78123369888",
+    "note": "Перед визитом позвоните, чтобы уточнить наличие модели в зале.",
+    "routeLabel": "Построить маршрут"
+  }
+}

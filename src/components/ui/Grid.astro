@@ -1,0 +1,32 @@
+---
+type Cols = 2 | 3 | 'split' | 'split-wide' | 'split-lead' | 'split-faq' | 'split-benefits'
+
+type Props = {
+  class?: string
+  cols?: Cols
+  gap?: 'default' | 'lg'
+  align?: 'start' | 'center' | 'end'
+  as?: 'div' | 'section' | 'ul' | 'ol'
+  ariaLabel?: string
+}
+
+const Tag = Astro.props.as || 'div'
+const cols = Astro.props.cols ?? 2
+const colsClass =
+  typeof cols === 'number' ? `km-grid--${cols}` : `km-grid--${cols}`
+
+const className = [
+  'km-grid',
+  colsClass,
+  Astro.props.gap === 'lg' ? 'km-grid--gap-lg' : '',
+  Astro.props.align === 'center' ? 'km-grid--align-center' : '',
+  Astro.props.align === 'end' ? 'km-grid--align-end' : '',
+  Astro.props.class,
+]
+  .filter(Boolean)
+  .join(' ')
+---
+
+<Tag class={className} aria-label={Astro.props.ariaLabel}>
+  <slot />
+</Tag>

@@ -1,0 +1,163 @@
+/* home/forms.css — extracted from style.css */
+.footer-subscribe-field label:not(.visually-hidden),
+.dialog label {
+  display: grid;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.footer-subscribe input[type="email"],
+.dialog input,
+.dialog textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid #cfcbc3;
+  background: var(--cream);
+  border-radius: 0;
+  color: var(--night);
+}
+
+.footer-subscribe input[type="email"]::placeholder,
+.dialog input::placeholder,
+.dialog textarea::placeholder {
+  color: #9a958f;
+  opacity: 1;
+}
+
+.check {
+  display: flex !important;
+  align-items: center;
+  gap: 7px;
+  min-height: 30px;
+  font-size: 13px !important;
+  font-weight: 600;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  cursor: pointer;
+}
+
+.check input { width: 17px; height: 17px; accent-color: var(--red); }
+
+/* Экран успешной отправки (мок) */
+form.is-sent > :not(.form-success):not(.dialog-head) {
+  display: none !important;
+}
+
+form.is-sent .dialog-head {
+  justify-content: flex-end;
+  height: 0;
+  margin: 0;
+}
+
+form.is-sent .dialog-head h2 {
+  display: none;
+}
+
+.dialog form.is-sent .form-success {
+  padding: 8px 40px 4px 0;
+}
+
+.form-success {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px 16px;
+  align-items: start;
+  padding: 4px 0;
+  animation: form-success-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.form-success__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+}
+
+.form-success__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.form-success__body {
+  min-width: 0;
+}
+
+.form-success .form-success__title {
+  margin: 0 0 6px;
+  font-family: Oswald, Impact, "Arial Narrow", sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.form-success .form-success__text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 0.82;
+  overflow-wrap: anywhere;
+}
+
+.form-success .form-success__demo {
+  margin: 8px 0 0;
+  font-size: 11px;
+  opacity: 0.55;
+}
+
+.form-success__action {
+  grid-column: 2;
+  justify-self: start;
+  padding: 0 0 3px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  color: inherit;
+  font: 800 13px/1.2 Manrope, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.form-success__action:hover {
+  color: var(--red);
+}
+.footer .form-success .form-success__title,
+.footer .form-success .form-success__text,
+.footer .form-success .form-success__demo {
+  color: #fff;
+}
+
+.footer-subscribe .form-success__action:hover {
+  color: #fff;
+  border-color: var(--red);
+}
+
+.cta.is-loading,
+.km-btn.is-loading,
+.footer-subscribe-submit.is-loading {
+  opacity: 0.75;
+  cursor: progress;
+}
+
+@keyframes form-success-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (max-width: 600px) {
+  .form-success {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-success__action {
+    grid-column: 1;
+  }
+}

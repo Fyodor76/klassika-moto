@@ -1,0 +1,59 @@
+---
+import { mergeProps, resolveImage } from '../../lib/props'
+import Button from '../ui/Button.astro'
+import Container from '../ui/Container.astro'
+import Section from '../ui/Section.astro'
+
+type Props = { type: string; props?: Record<string, unknown>; assetBaseUrl?: string; floors?: unknown[] }
+
+const defaults = {
+  image: 'https://klassika-moto.ru/img/about.jpeg',
+  imageAlt: 'Салон Классика Мото',
+  imageWidth: 800,
+  imageHeight: 560,
+  title: 'Мотосалон на Руставели',
+  address: 'Санкт-Петербург, ул. Руставели, 29. Метро «Академическая».',
+  hours: 'Самовывоз ежедневно с 09:00 до 21:00.',
+  phone: '+7 (812) 336-98-88',
+  phoneHref: 'tel:+78123369888',
+  note: 'Перед визитом позвоните, чтобы уточнить наличие модели в зале.',
+  routeLabel: 'Построить маршрут',
+  routeHref:
+    'https://yandex.ru/maps/?rtext=~%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3,+%D1%83%D0%BB%D0%B8%D1%86%D0%B0+%D0%A0%D1%83%D1%81%D1%82%D0%B0%D0%B2%D0%B5%D0%BB%D0%B8,+29&rtt=auto',
+}
+
+const p = mergeProps(defaults, Astro.props.props)
+const image = resolveImage(p.image, Astro.props.assetBaseUrl) || defaults.image
+---
+
+<Section class="salon" id="salon" dataBlock="salon_contacts" pad="flush">
+  <Container class="salon-inner">
+    <div class="photo-zoom salon-photo-wrap">
+      <img
+        class="salon-photo"
+        src={image}
+        alt={String(p.imageAlt)}
+        width={Number(p.imageWidth) || 800}
+        height={Number(p.imageHeight) || 560}
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <div class="salon-copy">
+      <h2>{String(p.title)}</h2>
+      <p class="salon-address">{String(p.address)}</p>
+      <p class="salon-hours">{String(p.hours)}</p>
+      <a class="salon-phone" href={String(p.phoneHref)}>{String(p.phone)}</a>
+      <p class="salon-note">{String(p.note)}</p>
+      <Button
+        class="cta salon-route"
+        href={String(p.routeHref)}
+        variant="solid"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {String(p.routeLabel)}
+      </Button>
+    </div>
+  </Container>
+</Section>

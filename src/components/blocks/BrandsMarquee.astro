@@ -1,0 +1,32 @@
+---
+import { mergeProps } from '../../lib/props'
+import Container from '../ui/Container.astro'
+import Eyebrow from '../ui/Eyebrow.astro'
+import Section from '../ui/Section.astro'
+
+type Props = { type: string; props?: Record<string, unknown>; assetBaseUrl?: string; floors?: unknown[] }
+
+const defaults = {
+  eyebrow: 'Марки в подборке',
+  title: 'Бренды в витрине',
+  marqueeLabel: 'Лента логотипов брендов',
+}
+
+const p = mergeProps(defaults, Astro.props.props)
+---
+
+<Section class="brands" id="brands" dataBlock="brands_marquee" pad="flush">
+  <Container>
+    <div class="section-head brands-head">
+      <div>
+        <Eyebrow class="eyebrow">{String(p.eyebrow)}</Eyebrow>
+        <h2>{String(p.title)}</h2>
+      </div>
+    </div>
+    <div class="brands-marquee" aria-label={String(p.marqueeLabel)}>
+      <div class="brands-marquee__viewport">
+        <div class="brands-marquee__track" id="brand-track"></div>
+      </div>
+    </div>
+  </Container>
+</Section>

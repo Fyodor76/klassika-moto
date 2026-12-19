@@ -1,0 +1,24 @@
+{
+  "themeId": "klassika-moto",
+  "site": { "id": "local", "clientId": "local-client", "domain": "localhost" },
+  "page": { "id": "o-kompanii", "uri": "/o-kompanii" },
+  "seo": {
+    "title": "О компании — Классика Мото",
+    "description": "О компании «Классика Мото»: мотосалон в Санкт-Петербурге, оригинальная мототехника, доставка и поддержка после покупки."
+  },
+  "assetBaseUrl": "/",
+  "floors": [
+    { "id": "nav", "type": "site_nav", "props": {} },
+    { "id": "about", "type": "about_page", "props": {} },
+    {
+      "id": "consult",
+      "type": "consult_form",
+      "props": {
+        "title": "Поможем выбрать технику",
+        "text": "Расскажите, что ищете. Поможем сравнить модели и уточнить, что можно посмотреть в салоне."
+      }
+    },
+    { "id": "footer", "type": "site_footer", "props": {} },
+    { "id": "chrome", "type": "site_chrome", "props": {} }
+  ]
+}

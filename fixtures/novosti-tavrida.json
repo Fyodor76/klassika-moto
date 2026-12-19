@@ -1,0 +1,19 @@
+{
+  "themeId": "klassika-moto",
+  "site": { "id": "local", "clientId": "local-client", "domain": "localhost" },
+  "page": {
+    "id": "novosti-tavrida",
+    "uri": "/novosti/tavrida-novyj-brend-v-klassika-moto"
+  },
+  "seo": {
+    "title": "Таврида — новый бренд в Классика Мото | Новости",
+    "description": "Таврида — новый бренд в Классика Мото. Квадроциклы и снегоходы Таврида в мотосалоне Санкт-Петербурга."
+  },
+  "assetBaseUrl": "/",
+  "floors": [
+    { "id": "nav", "type": "site_nav", "props": {} },
+    { "id": "article", "type": "news_article", "props": {} },
+    { "id": "footer", "type": "site_footer", "props": {} },
+    { "id": "chrome", "type": "site_chrome", "props": {} }
+  ]
+}

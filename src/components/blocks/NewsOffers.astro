@@ -1,0 +1,139 @@
+---
+import { themeAsset } from '../../lib/assets'
+import { list, mergeProps, resolveImage } from '../../lib/props'
+import { sitePath } from '../../lib/sitePath'
+import Container from '../ui/Container.astro'
+import Section from '../ui/Section.astro'
+
+type Props = { type: string; props?: Record<string, unknown>; assetBaseUrl?: string; floors?: unknown[] }
+
+const asset = (rel: string) => themeAsset(Astro.props.assetBaseUrl, rel)
+
+type NewsItem = {
+  kind?: 'news' | 'offer'
+  href: string
+  image: string
+  imageWidth?: number
+  imageHeight?: number
+  alt: string
+  badge: string
+  datetime?: string
+  title: string
+  text: string
+  price?: string
+  action: string
+}
+
+const defaults = {
+  title: 'Новости и спецпредложения',
+  archiveLabel: 'Все новости и предложения',
+  archiveHref: '/novosti',
+  items: [
+    {
+      kind: 'news',
+      href: '/novosti/tavrida-novyj-brend-v-klassika-moto',
+      image: 'images/news/tavrida.webp',
+      imageWidth: 1024,
+      imageHeight: 682,
+      alt: 'Квадроцикл «Таврида»',
+      badge: '3 ноября 2026',
+      datetime: '2026-11-03',
+      title: '«Таврида» в «Классика Мото»',
+      text: 'Квадроциклы и снегоходы российской марки появились в салоне.',
+      action: 'Читать новость',
+    },
+    {
+      kind: 'news',
+      href: 'https://klassika-moto.ru/novosti/qj.html',
+      image: 'images/news/qjmotor.webp',
+      imageWidth: 600,
+      imageHeight: 400,
+      alt: 'Мотоциклы QJMOTOR',
+      badge: '17 сентября 2026',
+      datetime: '2026-09-17',
+      title: '«Классика Мото» — дилер QJMOTOR',
+      text: 'Знакомьтесь с дорожными мотоциклами марки.',
+      action: 'Читать новость',
+    },
+    {
+      kind: 'offer',
+      href: 'https://klassika-moto.ru/katalog/Hisun%20550.html',
+      image: 'images/news/hisun-tactic-550.webp',
+      imageWidth: 640,
+      imageHeight: 426,
+      alt: 'Квадроцикл HISUN Tactic 550',
+      badge: 'Специальная цена',
+      title: 'HISUN Tactic 550',
+      text: 'Двухместный квадроцикл с лебёдкой и электроусилителем руля.',
+      price: '760\u00a0000\u00a0₽',
+      action: 'Смотреть модель',
+    },
+  ] as NewsItem[],
+}
+
+const p = mergeProps(defaults, Astro.props.props)
+const items = list<NewsItem>(p.items, defaults.items)
+---
+
+<Section
+  class="moto-news"
+  id="news"
+  dataBlock="news_offers"
+  pad="flush"
+  ariaLabelledby="moto-news-title"
+>
+  <Container class="moto-news__inner">
+    <div class="moto-news__heading">
+      <h2 class="moto-news__title" id="moto-news-title">{String(p.title)}</h2>
+      <a class="moto-news__archive" href={sitePath(String(p.archiveHref))}>
+        {String(p.archiveLabel)} <span aria-hidden="true">→</span>
+      </a>
+    </div>
+    <div class="moto-news__grid">
+      {
+        items.map((item, index) => {
+          const offer = item.kind === 'offer'
+          return (
+            <article>
+              <a
+                class:list={['moto-news__link', { 'moto-news__link--offer': offer }]}
+                id={offer ? 'promo-card' : undefined}
+                data-model-link={offer ? '' : undefined}
+                href={sitePath(item.href)}
+              >
+                <div class="moto-news__media">
+                  <img
+                    class="moto-news__photo"
+                    src={resolveImage(item.image, Astro.props.assetBaseUrl) || asset(defaults.items[index % 3].image)}
+                    width={item.imageWidth ?? 640}
+                    height={item.imageHeight ?? 426}
+                    alt={item.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  {offer ? (
+                    <span class="moto-news__badge moto-news__badge--offer">{item.badge}</span>
+                  ) : (
+                    <time class="moto-news__badge" datetime={item.datetime || undefined}>
+                      {item.badge}
+                    </time>
+                  )}
+                </div>
+                <div class="moto-news__copy">
+                  <h3 class="moto-news__name">{item.title}</h3>
+                  <p class="moto-news__description">{item.text}</p>
+                </div>
+                <div class="moto-news__footer">
+                  {offer && item.price ? <strong class="moto-news__price">{item.price}</strong> : null}
+                  <span class="moto-news__action">
+                    {item.action} <span aria-hidden="true">→</span>
+                  </span>
+                </div>
+              </a>
+            </article>
+          )
+        })
+      }
+    </div>
+  </Container>
+</Section>

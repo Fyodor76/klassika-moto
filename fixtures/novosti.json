@@ -1,0 +1,16 @@
+{
+  "themeId": "klassika-moto",
+  "site": { "id": "local", "clientId": "local-client", "domain": "localhost" },
+  "page": { "id": "novosti", "uri": "/novosti" },
+  "seo": {
+    "title": "Новости — Классика Мото",
+    "description": "Новости мотосалона «Классика Мото»: поступления техники, новые марки и события салона в Санкт-Петербурге."
+  },
+  "assetBaseUrl": "/",
+  "floors": [
+    { "id": "nav", "type": "site_nav", "props": {} },
+    { "id": "news", "type": "news_page", "props": {} },
+    { "id": "footer", "type": "site_footer", "props": {} },
+    { "id": "chrome", "type": "site_chrome", "props": {} }
+  ]
+}

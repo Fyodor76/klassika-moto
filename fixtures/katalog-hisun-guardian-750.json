@@ -1,0 +1,192 @@
+{
+  "themeId": "klassika-moto",
+  "site": {
+    "id": "local",
+    "clientId": "local-client",
+    "domain": "localhost"
+  },
+  "page": {
+    "id": "katalog-hisun-guardian-750",
+    "uri": "/katalog/hisun-guardian-750"
+  },
+  "seo": {
+    "title": "HiSUN Guardian 750 — Классика Мото",
+    "description": "HiSUN Guardian 750 в «Классика Мото»: утилитарный квадроцикл с запасом тяги."
+  },
+  "assetBaseUrl": "/",
+  "floors": [
+    {
+      "id": "nav",
+      "type": "site_nav",
+      "props": {}
+    },
+    {
+      "id": "model",
+      "type": "model_page",
+      "props": {
+        "crumbHome": "Главная",
+        "crumbHomeHref": "/",
+        "crumbCatalog": "Каталог",
+        "crumbCatalogHref": "/katalog",
+        "crumbBrand": "HiSUN",
+        "crumbBrandHref": "/katalog?brands=HiSUN",
+        "crumbCurrent": "Guardian 750",
+        "categoryLabel": "Квадроциклы",
+        "brandLabel": "HiSUN",
+        "title": "Guardian 750",
+        "stockLabel": "По запросу",
+        "inStock": false,
+        "priceLabel": "839 000 ₽",
+        "lead": "Более объёмный утилитарный квадроцикл для перевозки грузов, лесных дорог и работы на участке.",
+        "requestLabel": "Уточнить наличие",
+        "requestId": "guardian750",
+        "callLabel": "Позвонить",
+        "phoneHref": "tel:+78123369888",
+        "aboutTitle": "О модели",
+        "aboutParagraphs": [
+          {
+            "text": "Guardian 750 рассчитан на нагрузку: полный привод, тяговитый мотор и багажные площадки помогают возить инструмент и снаряжение."
+          },
+          {
+            "text": "Сравните с Tactic 550 в салоне — подскажем, какая модель лучше подойдёт под ваши маршруты и задачи."
+          }
+        ],
+        "specsTitle": "Характеристики",
+        "similarTitle": "Похожие модели",
+        "moreLabel": "Другие квадроциклы",
+        "moreHref": "/katalog?category=atv",
+        "gallery": [
+          {
+            "src": "images/models/guardian750/01.jpg",
+            "alt": "HiSUN Guardian 750 — ракурс 1"
+          },
+          {
+            "src": "images/models/guardian750/02.jpg",
+            "alt": "HiSUN Guardian 750 — ракурс 2"
+          },
+          {
+            "src": "images/models/guardian750/03.jpg",
+            "alt": "HiSUN Guardian 750 — ракурс 3"
+          }
+        ],
+        "quickSpecs": [
+          {
+            "label": "Объём",
+            "value": "735",
+            "unit": "см³"
+          },
+          {
+            "label": "Мощность",
+            "value": "44",
+            "unit": "л. с."
+          },
+          {
+            "label": "Привод",
+            "value": "4×4"
+          },
+          {
+            "label": "Места",
+            "value": "2"
+          }
+        ],
+        "specGroups": [
+          {
+            "title": "Двигатель",
+            "rows": [
+              {
+                "label": "Тип",
+                "value": "4-тактный, 1 цилиндр"
+              },
+              {
+                "label": "Рабочий объём",
+                "value": "735 см³"
+              },
+              {
+                "label": "Мощность",
+                "value": "44 л. с."
+              },
+              {
+                "label": "Охлаждение",
+                "value": "Жидкостное"
+              },
+              {
+                "label": "Впрыск топлива",
+                "value": "EFI"
+              }
+            ]
+          },
+          {
+            "title": "Ходовая",
+            "rows": [
+              {
+                "label": "Трансмиссия",
+                "value": "Вариатор"
+              },
+              {
+                "label": "Привод",
+                "value": "2WD / 4WD / Lock"
+              },
+              {
+                "label": "Подвеска",
+                "value": "Независимая"
+              },
+              {
+                "label": "Колёса",
+                "value": "26″"
+              }
+            ]
+          },
+          {
+            "title": "Оснащение",
+            "rows": [
+              {
+                "label": "Запуск",
+                "value": "Электростартер"
+              },
+              {
+                "label": "Лебёдка",
+                "value": "Есть"
+              },
+              {
+                "label": "Багажники",
+                "value": "Передний и задний"
+              },
+              {
+                "label": "Посадочные места",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "similar": [
+          {
+            "href": "/katalog/hisun-tactic-550",
+            "title": "HiSUN Tactic 550",
+            "meta": "546 см³ · 4×4",
+            "priceLabel": "760 000 ₽",
+            "image": "images/models/tactic550/01.jpg",
+            "alt": "HiSUN Tactic 550"
+          },
+          {
+            "href": "/katalog/rm-patrol-800-swt",
+            "title": "РМ Патруль 800 SWT",
+            "meta": "794 см³ · 82 л. с.",
+            "priceLabel": "1 100 000 ₽",
+            "image": "images/models/patrol800/01.jpg",
+            "alt": "РМ Патруль 800 SWT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "footer",
+      "type": "site_footer",
+      "props": {}
+    },
+    {
+      "id": "chrome",
+      "type": "site_chrome",
+      "props": {}
+    }
+  ]
+}

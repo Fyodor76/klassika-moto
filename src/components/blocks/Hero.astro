@@ -1,0 +1,87 @@
+---
+import { themeAsset } from '../../lib/assets'
+import { list, mergeProps, resolveImage } from '../../lib/props'
+import Button from '../ui/Button.astro'
+import Container from '../ui/Container.astro'
+import Eyebrow from '../ui/Eyebrow.astro'
+import Section from '../ui/Section.astro'
+
+type Props = { type: string; props?: Record<string, unknown>; assetBaseUrl?: string; floors?: unknown[] }
+
+const asset = (rel: string) => themeAsset(Astro.props.assetBaseUrl, rel)
+
+type Slide = { image: string; alt: string }
+
+const defaults = {
+  ariaLabel: 'Главный экран',
+  eyebrow: 'Свой маршрут',
+  title: 'Мотоциклы в Санкт-Петербурге',
+  subtitle:
+    'Выберите мотоцикл для города, дальних поездок или грунтовых дорог. Сравните цены и характеристики, а посадку оцените в салоне на Руставели.',
+  primaryLabel: 'Выбрать мотоцикл',
+  primaryHref: '#catalog',
+  primaryCategory: 'moto',
+  secondaryLabel: 'Как добраться',
+  secondaryHref: '#salon',
+  scrollText: 'Дальше — модели, которые можно посмотреть в салоне',
+  prevLabel: 'Предыдущее изображение',
+  nextLabel: 'Следующее изображение',
+  slides: [
+    { image: 'images/hero-01.webp', alt: 'Мотоцикл на обложке салона' },
+    { image: 'images/hero-02.webp', alt: 'Чёрный дорожный мотоцикл' },
+    { image: 'images/hero-03.webp', alt: 'Белый эндуро-мотоцикл' },
+  ] as Slide[],
+}
+
+const p = mergeProps(defaults, Astro.props.props)
+const slides = list<Slide>(p.slides, defaults.slides)
+const first = slides[0] ?? defaults.slides[0]
+const heroImg = resolveImage(first.image, Astro.props.assetBaseUrl) || asset(defaults.slides[0].image)
+const pad = (n: number) => String(n).padStart(2, '0')
+---
+
+<Section class="hero" id="top" dataBlock="hero" pad="flush" ariaLabel={String(p.ariaLabel)}>
+  <Container class="hero-inner">
+    <div class="hero-copy">
+      <Eyebrow class="eyebrow">{String(p.eyebrow)}</Eyebrow>
+      <h1>{String(p.title)}</h1>
+      <p class="hero-sub">{String(p.subtitle)}</p>
+      <div class="hero-actions">
+        <Button
+          class="cta"
+          href={String(p.primaryHref)}
+          variant="solid"
+          dataShowCategory={String(p.primaryCategory) || undefined}
+        >
+          {String(p.primaryLabel)}
+        </Button>
+        <a class="ghost-link" href={String(p.secondaryHref)}>{String(p.secondaryLabel)}</a>
+      </div>
+    </div>
+    <div class="hero-stage">
+      <div class="halo" aria-hidden="true"></div>
+      <span class="number" id="hero-num" aria-hidden="true">01</span>
+      <img
+        id="hero-img"
+        src={heroImg}
+        alt={first.alt || String(defaults.slides[0].alt)}
+        width="920"
+        height="690"
+        decoding="async"
+        fetchpriority="high"
+      />
+    </div>
+  </Container>
+  <div class="hero-bottom">
+    <div class="hero-meter">
+      <span id="hero-count">01</span>
+      <div class="metertrack" aria-hidden="true"><div class="meterfill" id="hero-meterfill"></div></div>
+      <span>{pad(slides.length)}</span>
+    </div>
+    <p class="hero-scroll">{String(p.scrollText)}</p>
+    <div class="hero-switch">
+      <button class="arrow" id="hero-prev" type="button" aria-label={String(p.prevLabel)}>←</button>
+      <button class="arrow" id="hero-next" type="button" aria-label={String(p.nextLabel)}>→</button>
+    </div>
+  </div>
+</Section>

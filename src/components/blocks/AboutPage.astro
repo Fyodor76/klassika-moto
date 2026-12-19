@@ -1,0 +1,112 @@
+---
+import { themeAsset } from '../../lib/assets'
+import { list, mergeProps, resolveImage } from '../../lib/props'
+import { sitePath } from '../../lib/sitePath'
+import Button from '../ui/Button.astro'
+import Container from '../ui/Container.astro'
+import Eyebrow from '../ui/Eyebrow.astro'
+import Grid from '../ui/Grid.astro'
+import Lead from '../ui/Lead.astro'
+import PageTitle from '../ui/PageTitle.astro'
+import Section from '../ui/Section.astro'
+
+type Props = { type: string; props?: Record<string, unknown>; assetBaseUrl?: string; floors?: unknown[] }
+
+const asset = (rel: string) => themeAsset(Astro.props.assetBaseUrl, rel)
+
+type Benefit = { number: string; title: string; text: string }
+
+const defaults = {
+  eyebrow: 'О КОМПАНИИ / САНКТ-ПЕТЕРБУРГ',
+  brandMain: 'КЛАССИКА',
+  brandSub: 'МОТО',
+  slogan: 'Знаем толк в движении',
+  lead: '«Классика Мото» — официальный дилер Loncin, HND, Hisun, «Русская Механика», Progasi, Honda и «Вектор».',
+  body: 'Объединяем надёжных поставщиков квадроциклов, мотоциклов, снегоходов, багги и прицепов в одном месте. Помогаем выбрать технику без навязывания, организуем поставку и поддержку после покупки.',
+  primaryLabel: 'Смотреть технику в салоне',
+  primaryHref: '/katalog',
+  secondaryLabel: 'Как нас найти',
+  secondaryHref: '/kontakty',
+  image: 'https://klassika-moto.ru/img/about.jpeg',
+  imageAlt: 'Фасад мотосалона «Классика Мото» в Санкт-Петербурге с квадроциклами перед входом',
+  imageCaption: 'САНКТ-ПЕТЕРБУРГ · УЛ. РУСТАВЕЛИ, 29',
+  benefitsEyebrow: 'ПОЧЕМУ К НАМ ОБРАЩАЮТСЯ',
+  benefitsTitle: 'Помогаем не только с выбором',
+
+  benefits: [
+    {
+      number: '01 /',
+      title: 'Доставка по России',
+      text: 'Работаем с транспортными компаниями и доставляем технику в любой регион.',
+    },
+    {
+      number: '02 /',
+      title: 'Оригинальная техника',
+      text: 'Прямые поставки от брендов — без посредников и сомнительных схем.',
+    },
+    {
+      number: '03 /',
+      title: 'Поддержка и запчасти',
+      text: 'Помогаем с сервисом и подбором запчастей после покупки.',
+    },
+  ] as Benefit[],
+}
+
+const p = mergeProps(defaults, Astro.props.props)
+const benefits = list<Benefit>(p.benefits, defaults.benefits)
+const image = resolveImage(p.image, Astro.props.assetBaseUrl) || String(p.image) || asset('images/hero-01.webp')
+---
+
+<div data-block="about_page">
+  <Section class="about-page" ariaLabelledby="about-title" pad="default" tone="cream">
+    <Container>
+      <Grid cols="split" align="center" gap="lg" class="about-page__hero">
+        <div>
+          <Eyebrow variant="muted">{String(p.eyebrow)}</Eyebrow>
+          <PageTitle id="about-title" variant="brand">
+            <span class="about-page__brand-main">{String(p.brandMain)}</span>
+            <span class="about-page__brand-sub">{String(p.brandSub)}</span>
+          </PageTitle>
+          <p class="about-page__slogan">{String(p.slogan)}</p>
+          <Lead class="about-page__lead">{String(p.lead)}</Lead>
+          <p class="km-body about-page__body">{String(p.body)}</p>
+          <div class="km-actions about-page__actions">
+            <Button href={sitePath(String(p.primaryHref))} variant="solid">
+              {String(p.primaryLabel)} <span aria-hidden="true">↗</span>
+            </Button>
+            <Button href={sitePath(String(p.secondaryHref))} variant="text-muted">
+              {String(p.secondaryLabel)} ↗
+            </Button>
+          </div>
+        </div>
+        <div>
+          <figure class="about-page__photo">
+            <img src={image} alt={String(p.imageAlt)} width="1000" height="750" decoding="async" />
+          </figure>
+          <div class="about-page__caption">
+            <span>{String(p.imageCaption)}</span>
+            <span class="about-page__redline" aria-hidden="true"></span>
+          </div>
+        </div>
+      </Grid>
+    </Container>
+  </Section>
+
+  <Section class="about-page__benefits" tone="night" pad="default">
+    <Container>
+      <Eyebrow variant="light">{String(p.benefitsEyebrow)}</Eyebrow>
+      <PageTitle as="h2" class="about-page__benefits-title">{String(p.benefitsTitle)}</PageTitle>
+      <div class="about-page__benefit-grid">
+        {
+          benefits.map((item) => (
+            <article class="about-page__benefit">
+              <span class="about-page__benefit-num">{item.number}</span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </Container>
+  </Section>
+</div>

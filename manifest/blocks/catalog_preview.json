@@ -1,0 +1,52 @@
+{
+  "order": 40,
+  "type": "catalog_preview",
+  "title": "Каталог (оболочка, наполняет app.js)",
+  "component": "blocks/CatalogPreview.astro",
+  "fields": [
+    {
+      "key": "kicker",
+      "type": "input",
+      "label": "Надпись (eyebrow)"
+    },
+    {
+      "key": "title",
+      "type": "input",
+      "label": "Заголовок"
+    },
+    {
+      "key": "filtersLabel",
+      "type": "input",
+      "label": "Кнопка «Фильтры»"
+    },
+    {
+      "key": "emptyTitle",
+      "type": "input",
+      "label": "Пустая подборка: заголовок"
+    },
+    {
+      "key": "emptyText",
+      "type": "textarea",
+      "label": "Пустая подборка: текст"
+    },
+    {
+      "key": "moreLabel",
+      "type": "input",
+      "label": "Ссылка «Полный каталог»"
+    },
+    {
+      "key": "moreHref",
+      "type": "input",
+      "label": "Адрес полного каталога"
+    }
+  ],
+  "defaultProps": {
+    "kicker": "Каталог",
+    "title": "Выберите технику",
+    "filtersLabel": "Фильтры",
+    "emptyTitle": "Модели не найдены",
+    "emptyText": "В этой подборке пока нет моделей. Выберите другой тип техники или сбросьте марку.",
+    "moreLabel": "Полный каталог салона",
+    "moreHref": "https://klassika-moto.ru/katalog.html"
+  }
+}

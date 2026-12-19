@@ -1,0 +1,18 @@
+{
+  "order": 10,
+  "uri": "/",
+  "title": "Главная",
+  "blocks": [
+    "site_nav",
+    "hero",
+    "journey_showcase",
+    "catalog_preview",
+    "brands_marquee",
+    "buyers",
+    "news_offers",
+    "consult_form",
+    "salon_contacts",
+    "site_footer",
+    "site_chrome"
+  ]
+}

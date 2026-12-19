@@ -1,0 +1,155 @@
+---
+import { themeAsset } from '../../lib/assets'
+import { list, mergeProps, resolveImage } from '../../lib/props'
+import { sitePath } from '../../lib/sitePath'
+import Button from '../ui/Button.astro'
+import Container from '../ui/Container.astro'
+import Eyebrow from '../ui/Eyebrow.astro'
+import Section from '../ui/Section.astro'
+
+type Props = { type: string; props?: Record<string, unknown>; assetBaseUrl?: string; floors?: unknown[] }
+
+const asset = (rel: string) => themeAsset(Astro.props.assetBaseUrl, rel)
+
+type TypeTab = { category: string; label: string; icon: string; iconWidth?: number }
+
+const defaults = {
+  kicker: 'Каталог',
+  title: 'Выберите технику',
+  typeFiltersLabel: 'Тип техники',
+  tabs: [
+    { category: 'moto', label: 'Мотоциклы', icon: 'images/icons/icon-moto.png', iconWidth: 36 },
+    { category: 'atv', label: 'Квадроциклы', icon: 'images/icons/icon-atv.png', iconWidth: 36 },
+    { category: 'snow', label: 'Снегоходы', icon: 'images/icons/icon-snow.png', iconWidth: 40 },
+  ] as TypeTab[],
+  filtersLabel: 'Фильтры',
+  brandLegend: 'Марка',
+  priceFromLabel: 'От',
+  priceToLabel: 'До',
+  priceCurrency: '₽',
+  stockLabel: 'Только в наличии',
+  applyLabel: 'Показать',
+  resetLabel: 'Сбросить',
+  emptyTitle: 'Модели не найдены',
+  emptyText:
+    'В этой подборке пока нет моделей. Выберите другой тип техники или сбросьте марку.',
+  emptyButton: 'Показать все',
+  moreLabel: 'Полный каталог салона',
+  moreHref: '/katalog',
+}
+
+const p = mergeProps(defaults, Astro.props.props)
+const tabs = list<TypeTab>(p.tabs, defaults.tabs)
+---
+
+<Section class="catalog" id="catalog" dataBlock="catalog_preview" pad="flush" ariaLabelledby="catalog-title">
+  <Container>
+    <div class="catalog-top">
+      <header class="catalog-header">
+        <Eyebrow class="eyebrow" id="catalog-kicker">{String(p.kicker)}</Eyebrow>
+        <h2 id="catalog-title" tabindex="-1">{String(p.title)}</h2>
+      </header>
+      <div class="catalog-controls">
+        <div class="type-filters" id="type-filters" role="group" aria-label={String(p.typeFiltersLabel)}>
+          {
+            tabs.map((tab, index) => (
+              <button
+                class="type-tab"
+                type="button"
+                data-category={tab.category}
+                aria-pressed={index === 0 ? 'true' : 'false'}
+              >
+                <img
+                  class="type-icon"
+                  src={resolveImage(tab.icon, Astro.props.assetBaseUrl) || asset(defaults.tabs[index % 3].icon)}
+                  alt=""
+                  width={tab.iconWidth ?? 36}
+                  height="24"
+                />
+                <span>{tab.label}</span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="catalog-filters" id="catalog-filters" hidden>
+      <button
+        class="filters-toggle"
+        id="filters-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="filters-panel"
+      >
+        <svg class="filters-toggle-ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M3 5h18v2.2H3V5zm2.8 5.9h12.4v2.2H5.8v-2.2zM8 16.8h8v2.2H8v-2.2z"></path>
+        </svg>
+        <span>{String(p.filtersLabel)}</span>
+        <span class="filters-toggle-count" id="filters-toggle-count" hidden></span>
+      </button>
+
+      <div class="filters-panel" id="filters-panel" hidden>
+        <form class="filters-form" id="filters-form" novalidate>
+          <fieldset class="filters-brands">
+            <legend>{String(p.brandLegend)}</legend>
+            <div
+              class="filters-brand-tiles"
+              id="filter-brands"
+              role="group"
+              aria-label={String(p.brandLegend)}
+            >
+            </div>
+          </fieldset>
+          <div class="filters-price-row">
+            <label class="filters-field" for="filter-price-from">
+              <span>{String(p.priceFromLabel)}</span>
+              <input
+                id="filter-price-from"
+                name="priceFrom"
+                type="number"
+                inputmode="numeric"
+                min="0"
+                step="1000"
+                placeholder={String(p.priceCurrency)}
+              />
+            </label>
+            <label class="filters-field" for="filter-price-to">
+              <span>{String(p.priceToLabel)}</span>
+              <input
+                id="filter-price-to"
+                name="priceTo"
+                type="number"
+                inputmode="numeric"
+                min="0"
+                step="1000"
+                placeholder={String(p.priceCurrency)}
+              />
+            </label>
+          </div>
+          <label class="check filters-stock" for="filter-stock">
+            <input id="filter-stock" type="checkbox" name="inStockOnly" />
+            {String(p.stockLabel)}
+          </label>
+          <p class="field-error filters-error" id="filter-price-error" hidden></p>
+          <div class="filters-actions">
+            <Button class="cta filters-apply" type="submit" variant="solid">{String(p.applyLabel)}</Button>
+            <button class="filters-reset" id="filters-reset" type="button">{String(p.resetLabel)}</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="product-grid" id="product-grid"></div>
+    <div class="empty" id="catalog-empty" hidden>
+      <h3 id="catalog-empty-title">{String(p.emptyTitle)}</h3>
+      <p id="catalog-empty-text">{String(p.emptyText)}</p>
+      <Button class="cta" id="empty-reset" type="button" variant="solid">{String(p.emptyButton)}</Button>
+    </div>
+    <p class="catalog-more">
+      <a href={sitePath(String(p.moreHref))}
+        >{String(p.moreLabel)} <span aria-hidden="true">→</span></a
+      >
+    </p>
+  </Container>
+</Section>

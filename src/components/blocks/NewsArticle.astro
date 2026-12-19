@@ -1,0 +1,123 @@
+---
+import { themeAsset } from '../../lib/assets'
+import { mergeProps, resolveImage, textList } from '../../lib/props'
+import { sitePath } from '../../lib/sitePath'
+import Container from '../ui/Container.astro'
+import Section from '../ui/Section.astro'
+
+type Props = { type: string; props?: Record<string, unknown>; assetBaseUrl?: string; floors?: unknown[] }
+
+const asset = (rel: string) => themeAsset(Astro.props.assetBaseUrl, rel)
+
+const defaults = {
+  crumbHome: 'Главная',
+  crumbHomeHref: '/',
+  crumbNews: 'Новости',
+  crumbNewsHref: '/novosti',
+  crumbCurrent: 'Таврида',
+  title: 'Таврида — новый бренд в «Классика Мото»',
+  dateLabel: '3 ноября 2026',
+  datetime: '2026-11-03',
+  category: 'Новости салона',
+  image: 'images/news/tavrida.webp',
+  imageAlt: 'Эмблема бренда Таврида',
+  lead: 'Квадроциклы и снегоходы «Таврида» — в «Классика Мото».',
+  paragraphs: [
+    'Информацию о доступных моделях и наличии техники можно уточнить в салоне по телефону <a href="tel:+78123369888">+7&nbsp;(812)&nbsp;336-98-88</a>.',
+  ] as string[],
+  backLabel: 'Все новости',
+  backHref: '/novosti',
+}
+
+const p = mergeProps(defaults, Astro.props.props)
+const paragraphs = textList(p.paragraphs, defaults.paragraphs)
+const image =
+  resolveImage(p.image, Astro.props.assetBaseUrl) ||
+  (p.image ? asset(String(p.image)) : '')
+const crumbCurrent = String(p.crumbCurrent || p.title || '')
+const dateLabel = String(p.dateLabel || '')
+const datetime = String(p.datetime || '')
+const category = String(p.category || '')
+const title = String(p.title || '')
+const lead = String(p.lead || '')
+const imageAlt = String(p.imageAlt || title)
+---
+
+<article data-block="news_article" itemscope itemtype="https://schema.org/NewsArticle">
+  <Section class="news-article" tone="cream" pad="flush" ariaLabelledby="news-article-title">
+    <Container class="news-article__container">
+      <nav class="news-article__crumbs" aria-label="Хлебные крошки">
+        <a href={sitePath(String(p.crumbHomeHref))}>{String(p.crumbHome)}</a>
+        <span class="news-article__slash" aria-hidden="true">/</span>
+        <a href={sitePath(String(p.crumbNewsHref))}>{String(p.crumbNews)}</a>
+        {
+          crumbCurrent ? (
+            <>
+              <span class="news-article__slash" aria-hidden="true">/</span>
+              <span aria-current="page">{crumbCurrent}</span>
+            </>
+          ) : null
+        }
+      </nav>
+
+      <div class="news-article__story">
+        <header class="news-article__header">
+          {
+            dateLabel || category ? (
+              <p class="news-article__eyebrow">
+                {
+                  dateLabel && datetime ? (
+                    <time datetime={datetime} itemprop="datePublished" content={datetime}>
+                      {dateLabel}
+                    </time>
+                  ) : dateLabel ? (
+                    <span>{dateLabel}</span>
+                  ) : null
+                }
+                {dateLabel && category ? <span class="news-article__dot" aria-hidden="true">·</span> : null}
+                {category ? <span itemprop="articleSection">{category}</span> : null}
+              </p>
+            ) : null
+          }
+
+          <h1 class="news-article__title" id="news-article-title" itemprop="headline">
+            {title}
+          </h1>
+
+          {lead ? <p class="news-article__lead">{lead}</p> : null}
+        </header>
+
+        {
+          image ? (
+            <figure class="news-article__media">
+              <img
+                src={image}
+                alt={imageAlt}
+                itemprop="image"
+                width="860"
+                height="430"
+                decoding="async"
+              />
+            </figure>
+          ) : null
+        }
+
+        {
+          paragraphs.length > 0 ? (
+            <div class="news-article__prose" itemprop="articleBody">
+              {paragraphs.map((para) => (
+                <p set:html={para} />
+              ))}
+            </div>
+          ) : null
+        }
+
+        <footer class="news-article__footer">
+          <a class="news-article__back" href={sitePath(String(p.backHref))}>
+            ← {String(p.backLabel)}
+          </a>
+        </footer>
+      </div>
+    </Container>
+  </Section>
+</article>

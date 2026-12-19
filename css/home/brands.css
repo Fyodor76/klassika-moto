@@ -1,0 +1,65 @@
+/* home/brands.css — extracted from style.css */
+.brands {
+  background: var(--night);
+  color: #fff;
+}
+
+.brands-head {
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.brands-head .eyebrow {
+  color: #c5cbc9;
+}
+
+.brands-marquee {
+  overflow: hidden;
+}
+
+.brands-marquee__viewport {
+  overflow: hidden;
+  user-select: none;
+}
+
+.brands-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: brands-marquee 32s linear infinite;
+  will-change: transform;
+}
+
+@keyframes brands-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.brands-marquee__item {
+  position: relative;
+  display: flex;
+  flex: 0 0 clamp(220px, 24vw, 320px);
+  align-items: center;
+  justify-content: center;
+  height: 130px;
+  padding: 5px;
+}
+
+.brands-marquee__item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 1px;
+  height: 72px;
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateY(-50%);
+}
+
+.brands-marquee__logo {
+    display: block;
+  width: 280px;
+  height: 88px;
+  max-width: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}

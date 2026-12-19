@@ -1,0 +1,10 @@
+---
+/** Локальный dev: главная из fixtures/home.json (на проде HTML отдаёт render.sites). */
+import PageDocument from '../components/PageDocument.astro'
+import homePayload from '../../fixtures/home.json'
+import type { ThemePayload } from '../contract/types'
+
+const payload = homePayload as ThemePayload
+---
+
+<PageDocument payload={payload} />

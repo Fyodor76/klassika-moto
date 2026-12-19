@@ -1,0 +1,12 @@
+---
+import PageDocument from '../../components/PageDocument.astro'
+import payloadJson from '../../../fixtures/novosti.json'
+import type { ThemePayload } from '../../contract/types'
+
+const payload: ThemePayload = {
+  ...(payloadJson as ThemePayload),
+  seo: { ...(payloadJson as ThemePayload).seo, robots: 'noindex, nofollow' },
+}
+---
+
+<PageDocument payload={payload} />

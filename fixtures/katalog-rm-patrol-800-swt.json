@@ -1,0 +1,200 @@
+{
+  "themeId": "klassika-moto",
+  "site": {
+    "id": "local",
+    "clientId": "local-client",
+    "domain": "localhost"
+  },
+  "page": {
+    "id": "katalog-rm-patrol-800-swt",
+    "uri": "/katalog/rm-patrol-800-swt"
+  },
+  "seo": {
+    "title": "РМ Патруль 800 SWT — Классика Мото",
+    "description": "Снегоход РМ Патруль 800 SWT в «Классика Мото»: утилитарная техника для зимы."
+  },
+  "assetBaseUrl": "/",
+  "floors": [
+    {
+      "id": "nav",
+      "type": "site_nav",
+      "props": {}
+    },
+    {
+      "id": "model",
+      "type": "model_page",
+      "props": {
+        "crumbHome": "Главная",
+        "crumbHomeHref": "/",
+        "crumbCatalog": "Каталог",
+        "crumbCatalogHref": "/katalog",
+        "crumbBrand": "Русская Механика",
+        "crumbBrandHref": "/katalog?brands=%D0%A0%D0%9C",
+        "crumbCurrent": "Патруль 800 SWT",
+        "categoryLabel": "Снегоходы",
+        "brandLabel": "РМ",
+        "title": "Патруль 800 SWT",
+        "stockLabel": "По запросу",
+        "inStock": false,
+        "priceLabel": "1 100 000 ₽",
+        "lead": "Утилитарный снегоход для лесных дорог, перевозки грузов и работы зимой — с акцентом на тягу и проходимость.",
+        "requestLabel": "Уточнить наличие",
+        "requestId": "patrol800",
+        "callLabel": "Позвонить",
+        "phoneHref": "tel:+78123369888",
+        "aboutTitle": "О модели",
+        "aboutParagraphs": [
+          {
+            "text": "Патруль 800 SWT создан для практической езды: широкий гусеничный ход, запас мощности и платформа под снаряжение."
+          },
+          {
+            "text": "Перед сезоном уточним наличие и комплектацию. Можно записаться на осмотр в салоне на Руставели."
+          }
+        ],
+        "specsTitle": "Характеристики",
+        "similarTitle": "Похожие модели",
+        "moreLabel": "Другие снегоходы",
+        "moreHref": "/katalog?category=snow",
+        "gallery": [
+          {
+            "src": "images/models/patrol800/01.jpg",
+            "alt": "РМ Патруль 800 SWT — ракурс 1"
+          },
+          {
+            "src": "images/models/patrol800/02.jpg",
+            "alt": "РМ Патруль 800 SWT — ракурс 2"
+          },
+          {
+            "src": "images/models/patrol800/03.jpg",
+            "alt": "РМ Патруль 800 SWT — ракурс 3"
+          },
+          {
+            "src": "images/models/patrol800/04.jpg",
+            "alt": "РМ Патруль 800 SWT — ракурс 4"
+          },
+          {
+            "src": "images/models/patrol800/05.jpg",
+            "alt": "РМ Патруль 800 SWT — ракурс 5"
+          }
+        ],
+        "quickSpecs": [
+          {
+            "label": "Объём",
+            "value": "794",
+            "unit": "см³"
+          },
+          {
+            "label": "Мощность",
+            "value": "82",
+            "unit": "л. с."
+          },
+          {
+            "label": "Привод",
+            "value": "Гусеница"
+          },
+          {
+            "label": "Места",
+            "value": "2"
+          }
+        ],
+        "specGroups": [
+          {
+            "title": "Двигатель",
+            "rows": [
+              {
+                "label": "Тип",
+                "value": "4-тактный"
+              },
+              {
+                "label": "Рабочий объём",
+                "value": "794 см³"
+              },
+              {
+                "label": "Мощность",
+                "value": "82 л. с."
+              },
+              {
+                "label": "Охлаждение",
+                "value": "Жидкостное"
+              },
+              {
+                "label": "Запуск",
+                "value": "Электростартер"
+              }
+            ]
+          },
+          {
+            "title": "Ходовая",
+            "rows": [
+              {
+                "label": "Трансмиссия",
+                "value": "Вариатор"
+              },
+              {
+                "label": "Гусеница",
+                "value": "Утилитарная, широкая"
+              },
+              {
+                "label": "Подвеска",
+                "value": "С балансиром"
+              },
+              {
+                "label": "Тормоза",
+                "value": "Гидравлические"
+              }
+            ]
+          },
+          {
+            "title": "Оснащение",
+            "rows": [
+              {
+                "label": "Подогрев рукояток",
+                "value": "Есть"
+              },
+              {
+                "label": "Багажник",
+                "value": "Задний"
+              },
+              {
+                "label": "Фара",
+                "value": "LED"
+              },
+              {
+                "label": "Посадочные места",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "similar": [
+          {
+            "href": "/katalog/hisun-tactic-550",
+            "title": "HiSUN Tactic 550",
+            "meta": "546 см³ · 4×4",
+            "priceLabel": "760 000 ₽",
+            "image": "images/models/tactic550/01.jpg",
+            "alt": "HiSUN Tactic 550"
+          },
+          {
+            "href": "/katalog/hisun-guardian-750",
+            "title": "HiSUN Guardian 750",
+            "meta": "735 см³ · 4×4",
+            "priceLabel": "839 000 ₽",
+            "image": "images/models/guardian750/01.jpg",
+            "alt": "HiSUN Guardian 750"
+          }
+        ]
+      }
+    },
+    {
+      "id": "footer",
+      "type": "site_footer",
+      "props": {}
+    },
+    {
+      "id": "chrome",
+      "type": "site_chrome",
+      "props": {}
+    }
+  ]
+}

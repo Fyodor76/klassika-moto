@@ -1,0 +1,16 @@
+{
+  "themeId": "klassika-moto",
+  "site": { "id": "local", "clientId": "local-client", "domain": "localhost" },
+  "page": { "id": "kontakty", "uri": "/kontakty" },
+  "seo": {
+    "title": "Контакты — Классика Мото",
+    "description": "Контакты мотосалона «Классика Мото»: адрес на Руставели, телефон, карта и маршрут."
+  },
+  "assetBaseUrl": "/",
+  "floors": [
+    { "id": "nav", "type": "site_nav", "props": {} },
+    { "id": "contacts", "type": "contacts_page", "props": {} },
+    { "id": "footer", "type": "site_footer", "props": {} },
+    { "id": "chrome", "type": "site_chrome", "props": {} }
+  ]
+}

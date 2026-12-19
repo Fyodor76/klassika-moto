@@ -1,0 +1,43 @@
+---
+import { normalizeFloors } from '../render/blockMap.mjs'
+import { resolveBlock } from '../blocks/registry'
+import type { ThemeFloor } from '../contract/types'
+
+type Props = {
+  floors?: ThemeFloor[]
+  assetBaseUrl?: string
+  /** Если задан — рендерится только этот тип (превью блока). */
+  onlyType?: string
+  /** Рендерить только перечисленные типы. */
+  include?: string[]
+  /** Пропустить перечисленные типы (site_chrome пропускается всегда). */
+  exclude?: string[]
+}
+
+const floors = normalizeFloors(Astro.props.floors) as ThemeFloor[]
+const assetBaseUrl = Astro.props.assetBaseUrl ?? '/'
+const onlyType = String(Astro.props.onlyType ?? '').trim()
+const include = Astro.props.include
+const exclude = new Set(Astro.props.exclude ?? [])
+
+const visible = floors.filter((floor) => {
+  if (onlyType) return floor.type === onlyType
+  if (floor.type === 'site_chrome' || exclude.has(floor.type)) return false
+  return include ? include.includes(floor.type) : true
+})
+
+const items = visible.map((floor) => ({
+  Comp: resolveBlock(floor.type),
+  type: floor.type,
+  props:
+    floor.props && typeof floor.props === 'object' && !Array.isArray(floor.props)
+      ? (floor.props as Record<string, unknown>)
+      : {},
+}))
+---
+
+{
+  items.map(({ Comp, type, props }) => (
+    <Comp type={type} props={props} assetBaseUrl={assetBaseUrl} floors={floors} />
+  ))
+}

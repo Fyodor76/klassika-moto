@@ -1,0 +1,223 @@
+/* home/base.css — extracted from style.css */
+
+:root {
+  --red: #ba071d;
+  --night: #111315;
+  --cream: #f3f1ed;
+  --paper: var(--cream);
+  --muted: #5c6160;
+  --line: #d9d8d3;
+  --soft: #e7e5e0;
+  --nav: 102px;
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+html {
+  height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--cream);
+  color: var(--night);
+  font-family: Manrope, Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Короткие страницы: футер у нижнего края вьюпорта, а не «висит» над пустотой */
+main.km {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+img { max-width: 100%; }
+
+.photo-zoom {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.product-media img.is-active,
+.showcase-visual img,
+.moto-buyers__photo,
+.moto-news__photo,
+.salon-photo {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.product-media:hover img.is-active {
+  transform: scale(calc(var(--photo-scale) * 1.05));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .showcase-visual:hover img {
+    transform: scale(1.04);
+  }
+}
+
+.photo-zoom:hover .moto-buyers__photo,
+.moto-news__link:hover .moto-news__photo,
+.photo-zoom:hover .salon-photo {
+  transform: scale(1.04);
+}
+
+a { color: inherit; text-decoration: none; }
+
+button, input, textarea, select { font: inherit; color: inherit; }
+
+button { cursor: pointer; }
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+section, .footer { scroll-margin-top: calc(var(--nav) + 12px); }
+
+/* .container alias — defined in ui.css as .km-container / .container */
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 22px;
+  height: 2px;
+  background: var(--red);
+}
+
+h1, h2, h3,
+.moto-buyers__title,
+.moto-buyers__subtitle,
+.moto-news__title,
+.moto-news__name,
+.moto-news__price,
+.price {
+  font-family: Oswald, Arial, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+h1, h2,
+.moto-buyers__title,
+.moto-news__title {
+  font-style: italic;
+  padding-right: 0.16em; /* italic glyphs hang outside the box */
+}
+
+h1 {
+  margin: 0 0 18px;
+  font-size: clamp(42px, 5vw, 68px);
+  line-height: 0.96;
+}
+
+h2,
+.moto-buyers__title,
+.moto-news__title,
+.catalog-header h2 {
+  margin: 0;
+  font-size: clamp(34px, 3.6vw, 48px);
+  line-height: 1.05;
+}
+
+h3,
+.moto-buyers__subtitle,
+.moto-news__name,
+.product h3 {
+  margin: 0;
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.12;
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 28px;
+}
+
+.section-head p {
+  max-width: 380px;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.cta, .text-button, .chip, .arrow {
+  border: 0;
+  border-radius: 0;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 20px;
+  background: var(--red);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.cta:hover { background: color-mix(in srgb, var(--red) 86%, #000); }
+
+.cta:disabled { opacity: 0.65; cursor: wait; }
+
+.ghost-link {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+  padding-bottom: 6px;
+}
+
+.ghost-link.dark {
+  color: var(--night);
+  border-bottom-color: var(--night);
+}
+
+.text-button {
+  background: transparent;
+  padding: 0;
+  color: var(--red);
+  font-weight: 800;
+}

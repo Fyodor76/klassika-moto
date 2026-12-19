@@ -1,0 +1,122 @@
+/* home/buyers.css — extracted from style.css */
+.moto-buyers {
+  background: var(--cream);
+  color: #444;
+  font: 400 17px / 1.5 Manrope, Arial, sans-serif;
+}
+
+.moto-buyers__inner {
+  padding-block: clamp(40px, 4vw, 64px);
+}
+
+.moto-buyers__title {
+  margin: 0 0 28px;
+  color: var(--night);
+}
+
+.moto-buyers__row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
+  gap: 28px 40px;
+  align-items: start;
+}
+
+.moto-buyers__row--delivery {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid #d8d3cd;
+}
+
+.moto-buyers__copy {
+  min-width: 0;
+  padding-inline: 0;
+}
+
+.moto-buyers__row--delivery .moto-buyers__copy {
+  grid-column: 2;
+  grid-row: 1;
+  padding-inline: 0;
+}
+
+.moto-buyers__row > .photo-zoom {
+  min-width: 0;
+}
+
+.moto-buyers__row--delivery > .photo-zoom {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.moto-buyers__copy::before {
+  display: block;
+  width: 36px;
+  height: 3px;
+  margin-bottom: 14px;
+  border-radius: 0;
+  background: var(--red);
+  content: "";
+}
+
+.moto-buyers__subtitle {
+  margin: 0;
+  color: var(--night);
+  font-size: clamp(36px, 2.6vw, 40px);
+  line-height: 1.1;
+}
+
+.moto-buyers__description {
+  max-width: 38ch;
+  margin: 14px 0 0;
+  color: #444;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.moto-buyers__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--red);
+  color: var(--red);
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.moto-buyers__link:hover {
+  color: var(--red);
+  border-bottom-color: var(--red);
+}
+
+.moto-buyers__link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+
+.moto-buyers__link span {
+  font-size: 1.15em;
+  line-height: 1;
+}
+
+.moto-buyers__photo {
+  display: block;
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0;
+}
+
+.moto-buyers__row--delivery .moto-buyers__photo {
+  object-position: center 62%;
+}
+
+.tag {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

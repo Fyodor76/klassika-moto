@@ -1,0 +1,38 @@
+---
+type Tone = 'cream' | 'night' | 'surface' | 'red' | 'none'
+type Pad = 'default' | 'tight' | 'flush'
+
+type Props = {
+  class?: string
+  tone?: Tone
+  pad?: Pad
+  id?: string
+  ariaLabel?: string
+  ariaLabelledby?: string
+  dataBlock?: string
+  dataConsultVariant?: string
+}
+
+const tone = Astro.props.tone || 'none'
+const pad = Astro.props.pad || 'default'
+const className = [
+  'km-section',
+  pad === 'tight' ? 'km-section--tight' : '',
+  pad === 'flush' ? 'km-section--flush' : '',
+  tone !== 'none' ? `km-section--${tone}` : '',
+  Astro.props.class,
+]
+  .filter(Boolean)
+  .join(' ')
+---
+
+<section
+  class={className}
+  id={Astro.props.id}
+  aria-label={Astro.props.ariaLabel}
+  aria-labelledby={Astro.props.ariaLabelledby}
+  data-block={Astro.props.dataBlock}
+  data-consult-variant={Astro.props.dataConsultVariant}
+>
+  <slot />
+</section>

@@ -1,0 +1,196 @@
+{
+  "themeId": "klassika-moto",
+  "site": {
+    "id": "local",
+    "clientId": "local-client",
+    "domain": "localhost"
+  },
+  "page": {
+    "id": "katalog-hisun-tactic-550",
+    "uri": "/katalog/hisun-tactic-550"
+  },
+  "seo": {
+    "title": "HiSUN Tactic 550 — Классика Мото",
+    "description": "Квадроцикл HiSUN Tactic 550 в салоне «Классика Мото»: цена, характеристики, наличие."
+  },
+  "assetBaseUrl": "/",
+  "floors": [
+    {
+      "id": "nav",
+      "type": "site_nav",
+      "props": {}
+    },
+    {
+      "id": "model",
+      "type": "model_page",
+      "props": {
+        "crumbHome": "Главная",
+        "crumbHomeHref": "/",
+        "crumbCatalog": "Каталог",
+        "crumbCatalogHref": "/katalog",
+        "crumbBrand": "HiSUN",
+        "crumbBrandHref": "/katalog?brands=HiSUN",
+        "crumbCurrent": "Tactic 550",
+        "categoryLabel": "Квадроциклы",
+        "brandLabel": "HiSUN",
+        "title": "Tactic 550",
+        "stockLabel": "По запросу",
+        "inStock": false,
+        "priceLabel": "760 000 ₽",
+        "lead": "Двухместный квадроцикл для поездок по лесным дорогам и работы за городом.",
+        "requestLabel": "Уточнить наличие",
+        "requestId": "tactic550",
+        "callLabel": "Позвонить",
+        "phoneHref": "tel:+78123369888",
+        "aboutTitle": "О модели",
+        "aboutParagraphs": [
+          {
+            "text": "На укатанной грунтовке достаточно заднего привода. Для сложных участков предусмотрены подключаемый полный привод и блокировка переднего дифференциала."
+          },
+          {
+            "text": "Для пассажира предусмотрена спинка. На переднем и заднем багажниках удобно закрепить инструменты и снаряжение, оставив сиденье свободным для двоих."
+          }
+        ],
+        "specsTitle": "Характеристики",
+        "similarTitle": "Похожие модели",
+        "moreLabel": "Другие квадроциклы",
+        "moreHref": "/katalog?category=atv",
+        "gallery": [
+          {
+            "src": "images/models/tactic550/01.jpg",
+            "alt": "Tactic 550 — ракурс 1"
+          },
+          {
+            "src": "images/models/tactic550/02.jpg",
+            "alt": "Tactic 550 — ракурс 2"
+          },
+          {
+            "src": "images/models/tactic550/03.jpg",
+            "alt": "Tactic 550 — ракурс 3"
+          },
+          {
+            "src": "images/models/tactic550/04.jpg",
+            "alt": "Tactic 550 — ракурс 4"
+          }
+        ],
+        "quickSpecs": [
+          {
+            "label": "Объём",
+            "value": "546",
+            "unit": "см³"
+          },
+          {
+            "label": "Мощность",
+            "value": "38",
+            "unit": "л. с."
+          },
+          {
+            "label": "Привод",
+            "value": "4×4"
+          },
+          {
+            "label": "Места",
+            "value": "2"
+          }
+        ],
+        "specGroups": [
+          {
+            "title": "Двигатель",
+            "rows": [
+              {
+                "label": "Тип",
+                "value": "4-тактный, 1 цилиндр"
+              },
+              {
+                "label": "Рабочий объём",
+                "value": "546 см³"
+              },
+              {
+                "label": "Мощность",
+                "value": "38 л. с."
+              },
+              {
+                "label": "Охлаждение",
+                "value": "Жидкостное"
+              },
+              {
+                "label": "Впрыск топлива",
+                "value": "EFI"
+              }
+            ]
+          },
+          {
+            "title": "Ходовая",
+            "rows": [
+              {
+                "label": "Трансмиссия",
+                "value": "Вариатор"
+              },
+              {
+                "label": "Привод",
+                "value": "2WD / 4WD / Lock"
+              },
+              {
+                "label": "Подвеска",
+                "value": "Независимая"
+              },
+              {
+                "label": "Колёса",
+                "value": "26″"
+              }
+            ]
+          },
+          {
+            "title": "Оснащение",
+            "rows": [
+              {
+                "label": "Запуск",
+                "value": "Электростартер"
+              },
+              {
+                "label": "Лебёдка",
+                "value": "Есть"
+              },
+              {
+                "label": "Багажники",
+                "value": "Передний и задний"
+              },
+              {
+                "label": "Посадочные места",
+                "value": "2, со спинкой"
+              }
+            ]
+          }
+        ],
+        "similar": [
+          {
+            "href": "/katalog/hisun-guardian-750",
+            "title": "HiSUN Guardian 750",
+            "meta": "735 см³ · 4×4",
+            "priceLabel": "839 000 ₽",
+            "image": "images/models/guardian750/01.jpg",
+            "alt": "HiSUN Guardian 750"
+          },
+          {
+            "href": "/katalog/rm-patrol-800-swt",
+            "title": "РМ Патруль 800 SWT",
+            "meta": "794 см³ · 82 л. с.",
+            "priceLabel": "1 100 000 ₽",
+            "image": "images/models/patrol800/01.jpg",
+            "alt": "РМ Патруль 800 SWT"
+          }
+        ]
+      }
+    },
+    {
+      "id": "footer",
+      "type": "site_footer",
+      "props": {}
+    },
+    {
+      "id": "chrome",
+      "type": "site_chrome",
+      "props": {}
+    }
+  ]
+}

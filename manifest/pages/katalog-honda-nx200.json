@@ -1,0 +1,11 @@
+{
+  "order": 16,
+  "uri": "/katalog/honda-nx200",
+  "title": "Honda NX200",
+  "blocks": [
+    "site_nav",
+    "model_page",
+    "site_footer",
+    "site_chrome"
+  ]
+}

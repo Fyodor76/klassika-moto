@@ -1,0 +1,22 @@
+---
+type Variant = 'default' | 'muted' | 'light' | 'plain'
+
+type Props = {
+  class?: string
+  variant?: Variant
+  id?: string
+  as?: 'p' | 'div' | 'span'
+}
+
+const Tag = Astro.props.as || 'p'
+const variant = Astro.props.variant || 'default'
+const className = [
+  'km-eyebrow',
+  variant !== 'default' ? `km-eyebrow--${variant}` : '',
+  Astro.props.class,
+]
+  .filter(Boolean)
+  .join(' ')
+---
+
+<Tag class={className} id={Astro.props.id}><slot /></Tag>

@@ -1,0 +1,89 @@
+---
+import { themeAsset } from '../../lib/assets'
+import { list, mergeProps, resolveImage } from '../../lib/props'
+import { sitePath } from '../../lib/sitePath'
+import Container from '../ui/Container.astro'
+import Section from '../ui/Section.astro'
+
+type Props = { type: string; props?: Record<string, unknown>; assetBaseUrl?: string; floors?: unknown[] }
+
+const asset = (rel: string) => themeAsset(Astro.props.assetBaseUrl, rel)
+
+type BuyerRow = {
+  subtitle: string
+  text: string
+  linkLabel: string
+  linkHref: string
+  image: string
+  imageWidth?: number
+  imageHeight?: number
+  alt: string
+  delivery?: boolean
+}
+
+const defaults = {
+  title: 'Покупателям',
+  rows: [
+    {
+      subtitle: 'Кредит и лизинг',
+      text: 'Выберите модель и узнайте условия покупки в кредит. Для лизинга менеджер подскажет, какие данные нужны для расчёта.',
+      linkLabel: 'Посмотреть условия',
+      linkHref: '/kredit-i-lizing',
+      image: 'images/buyers/credit.webp',
+      imageWidth: 883,
+      imageHeight: 339,
+      alt: 'Чёрный мотоцикл Honda в мотосалоне',
+      delivery: false,
+    },
+    {
+      subtitle: 'Доставка и самовывоз',
+      text: 'Заберите технику в салоне на Руставели или закажите доставку по Петербургу и области. В другие регионы отправляем транспортной компанией.',
+      linkLabel: 'Как получить технику',
+      linkHref: '/dostavka',
+      image: 'images/buyers/delivery.webp',
+      imageWidth: 837,
+      imageHeight: 380,
+      alt: 'Мотоцикл, закреплённый ремнями в кузове фургона',
+      delivery: true,
+    },
+  ] as BuyerRow[],
+}
+
+const p = mergeProps(defaults, Astro.props.props)
+const rows = list<BuyerRow>(p.rows, defaults.rows)
+---
+
+<Section
+  class="moto-buyers"
+  id="buyers"
+  dataBlock="buyers"
+  pad="flush"
+  ariaLabel={String(p.title)}
+>
+  <Container class="moto-buyers__inner">
+    {
+      rows.map((row, index) => (
+        <div class:list={['moto-buyers__row', { 'moto-buyers__row--delivery': Boolean(row.delivery) }]}>
+          <div class="moto-buyers__copy">
+            <h3 class="moto-buyers__subtitle">{row.subtitle}</h3>
+            <p class="moto-buyers__description">{row.text}</p>
+            <a class="moto-buyers__link" href={sitePath(row.linkHref)}>
+              {row.linkLabel} <span aria-hidden="true">⟶</span>
+            </a>
+          </div>
+          <div class="photo-zoom">
+            <img
+              class="moto-buyers__photo"
+              src={resolveImage(row.image, Astro.props.assetBaseUrl) || asset(defaults.rows[index % 2].image)}
+              width={row.imageWidth ?? 883}
+              height={row.imageHeight ?? 339}
+              alt={row.alt}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+      ))
+    }
+  </Container>
+</Section>

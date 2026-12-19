@@ -1,0 +1,81 @@
+{
+  "order": 20,
+  "type": "hero",
+  "title": "Главный экран",
+  "component": "blocks/Hero.astro",
+  "fields": [
+    {
+      "key": "eyebrow",
+      "type": "input",
+      "label": "Надпись (eyebrow)"
+    },
+    {
+      "key": "title",
+      "type": "input",
+      "label": "Заголовок"
+    },
+    {
+      "key": "subtitle",
+      "type": "textarea",
+      "label": "Подзаголовок"
+    },
+    {
+      "key": "primaryLabel",
+      "type": "input",
+      "label": "Основная кнопка"
+    },
+    {
+      "key": "primaryHref",
+      "type": "input",
+      "label": "Ссылка основной кнопки"
+    },
+    {
+      "key": "primaryCategory",
+      "type": "input",
+      "label": "Категория каталога (moto / atv / snow)"
+    },
+    {
+      "key": "secondaryLabel",
+      "type": "input",
+      "label": "Вторая ссылка"
+    },
+    {
+      "key": "secondaryHref",
+      "type": "input",
+      "label": "Адрес второй ссылки"
+    },
+    {
+      "key": "scrollText",
+      "type": "input",
+      "label": "Подпись внизу"
+    },
+    {
+      "key": "slides",
+      "type": "pack",
+      "label": "Картинки",
+      "itemFields": [
+        {
+          "key": "image",
+          "type": "image",
+          "label": "Картинка"
+        },
+        {
+          "key": "alt",
+          "type": "input",
+          "label": "Alt"
+        }
+      ]
+    }
+  ],
+  "defaultProps": {
+    "eyebrow": "Свой маршрут",
+    "title": "Мотоциклы в Санкт-Петербурге",
+    "subtitle": "Выберите мотоцикл для города, дальних поездок или грунтовых дорог. Сравните цены и характеристики, а посадку оцените в салоне на Руставели.",
+    "primaryLabel": "Выбрать мотоцикл",
+    "primaryHref": "#catalog",
+    "primaryCategory": "moto",
+    "secondaryLabel": "Как добраться",
+    "secondaryHref": "#salon",
+    "scrollText": "Дальше — модели, которые можно посмотреть в салоне"
+  }
+}

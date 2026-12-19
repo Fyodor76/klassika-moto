@@ -1,0 +1,85 @@
+{
+  "order": 70,
+  "type": "news_offers",
+  "title": "Новости и спецпредложения",
+  "component": "blocks/NewsOffers.astro",
+  "fields": [
+    {
+      "key": "title",
+      "type": "input",
+      "label": "Заголовок"
+    },
+    {
+      "key": "archiveLabel",
+      "type": "input",
+      "label": "Ссылка на архив"
+    },
+    {
+      "key": "archiveHref",
+      "type": "input",
+      "label": "Адрес архива"
+    },
+    {
+      "key": "items",
+      "type": "pack",
+      "label": "Карточки",
+      "itemFields": [
+        {
+          "key": "kind",
+          "type": "input",
+          "label": "Тип (news / offer)"
+        },
+        {
+          "key": "href",
+          "type": "input",
+          "label": "Ссылка"
+        },
+        {
+          "key": "image",
+          "type": "image",
+          "label": "Картинка"
+        },
+        {
+          "key": "alt",
+          "type": "input",
+          "label": "Alt"
+        },
+        {
+          "key": "badge",
+          "type": "input",
+          "label": "Бейдж (дата / «Специальная цена»)"
+        },
+        {
+          "key": "datetime",
+          "type": "input",
+          "label": "Дата для news (YYYY-MM-DD)"
+        },
+        {
+          "key": "title",
+          "type": "input",
+          "label": "Заголовок"
+        },
+        {
+          "key": "text",
+          "type": "textarea",
+          "label": "Описание"
+        },
+        {
+          "key": "price",
+          "type": "input",
+          "label": "Цена (для offer)"
+        },
+        {
+          "key": "action",
+          "type": "input",
+          "label": "Текст действия"
+        }
+      ]
+    }
+  ],
+  "defaultProps": {
+    "title": "Новости и спецпредложения",
+    "archiveLabel": "Все новости и предложения",
+    "archiveHref": "/novosti"
+  }
+}

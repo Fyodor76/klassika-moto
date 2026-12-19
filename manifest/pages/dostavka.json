@@ -1,0 +1,6 @@
+{
+  "order": 50,
+  "uri": "/dostavka",
+  "title": "Доставка",
+  "blocks": ["site_nav", "delivery_page", "consult_form", "site_footer", "site_chrome"]
+}

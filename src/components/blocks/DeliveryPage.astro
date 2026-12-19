@@ -1,0 +1,164 @@
+---
+import { list, mergeProps } from '../../lib/props'
+import Button from '../ui/Button.astro'
+import Container from '../ui/Container.astro'
+import Eyebrow from '../ui/Eyebrow.astro'
+import Grid from '../ui/Grid.astro'
+import Lead from '../ui/Lead.astro'
+import PageTitle from '../ui/PageTitle.astro'
+import Section from '../ui/Section.astro'
+
+type Props = { type: string; props?: Record<string, unknown>; assetBaseUrl?: string; floors?: unknown[] }
+
+type Method = { index: string; title: string; text: string }
+type Step = { index: string; title: string; text: string }
+type RateRow = { region: string; method: string; term: string; price: string }
+
+const defaults = {
+  eyebrow: 'Покупателям / Доставка',
+  title: 'Доставка техники',
+  lead: 'Организуем доставку купленной техники по России и в страны СНГ. Способ перевозки подберём с учётом габаритов техники и вашего региона.',
+  summary:
+    'Средний срок доставки по регионам — от 2 до 10 рабочих дней. Для отдельных направлений он может быть больше. Точные сроки и стоимость согласуются при заказе.',
+  processEyebrow: 'Как это работает',
+  processTitle: 'Три шага до получения',
+  ratesEyebrow: 'Ориентировочная стоимость',
+  ratesTitle: 'Сроки и тарифы',
+  ratesLead: 'Пример расчёта для квадроцикла 2300 × 1200 × 1400 мм по данным на 04.11.2025.',
+  disclaimer:
+    'Стоимость носит справочный характер и включает обязательную обрешётку при отправке ТК. Актуальный расчёт и сроки подтверждаются перевозчиком при оформлении.',
+  phoneLinkLabel: 'Уточнить стоимость по телефону ↗',
+  phoneHref: 'tel:+78123369888',
+  methods: [
+    {
+      index: '01',
+      title: 'До адреса',
+      text: 'Доставим технику на эвакуаторе или крытом прицепе по Санкт-Петербургу и Ленинградской области.',
+    },
+    {
+      index: '02',
+      title: 'Самовывоз',
+      text: 'Заберите технику из салона на ул. Руставели, 29. Ежедневно с 09:00 до 21:00.',
+    },
+    {
+      index: '03',
+      title: 'В регионы',
+      text: 'Отправим технику через транспортную компанию на ваш выбор. Срок и стоимость согласуем перед отправкой.',
+    },
+  ] as Method[],
+  steps: [
+    {
+      index: '01',
+      title: 'Выбор и оплата',
+      text: 'Вы выбираете технику и оплачиваете её полностью в салоне или дистанционно.',
+    },
+    {
+      index: '02',
+      title: 'Согласование доставки',
+      text: 'Подбираем способ доставки и транспортную компанию, уточняем сроки и стоимость.',
+    },
+    {
+      index: '03',
+      title: 'Отправка и отслеживание',
+      text: 'Передаём технику перевозчику или доставляем самостоятельно. При отправке ТК сообщаем трек-номер.',
+    },
+  ] as Step[],
+  rates: [
+    { region: 'Санкт-Петербург', method: 'Самовывоз', term: '1 день', price: 'Бесплатно' },
+    { region: 'Санкт-Петербург', method: 'До адреса', term: '1 день', price: '100 ₽/км, минимум 3 000 ₽' },
+    { region: 'Москва', method: 'ПЭК, до терминала', term: '2–3 дня', price: 'от 37 000 ₽' },
+    { region: 'Мурманск', method: 'ПЭК, до терминала', term: '4–6 дней', price: 'от 43 000 ₽' },
+    { region: 'Архангельск', method: 'ПЭК, до терминала', term: '5–6 дней', price: 'от 49 000 ₽' },
+    { region: 'Калининград', method: 'ПЭК, до терминала', term: '16–17 дней', price: 'от 65 000 ₽' },
+  ] as RateRow[],
+}
+
+const p = mergeProps(defaults, Astro.props.props)
+const methods = list<Method>(p.methods, defaults.methods)
+const steps = list<Step>(p.steps, defaults.steps)
+const rates = list<RateRow>(p.rates, defaults.rates)
+---
+
+<div class="delivery-page" data-block="delivery_page" aria-labelledby="delivery-title">
+  <Section pad="default" tone="cream">
+    <Container>
+      <Grid cols="split-lead" align="end" gap="lg" class="delivery-page__intro">
+        <div>
+          <Eyebrow>{String(p.eyebrow)}</Eyebrow>
+          <PageTitle id="delivery-title">{String(p.title)}</PageTitle>
+        </div>
+        <Lead>{String(p.lead)}</Lead>
+      </Grid>
+      <div class="delivery-page__methods">
+        {
+          methods.map((item) => (
+            <article class="delivery-page__method">
+              <span class="delivery-page__idx">{item.index}</span>
+              <h2>{item.title}</h2>
+              <p>{item.text}</p>
+            </article>
+          ))
+        }
+      </div>
+      <p class="delivery-page__summary">{String(p.summary)}</p>
+    </Container>
+  </Section>
+
+  <Section pad="default" tone="cream" class="delivery-page__process">
+    <Container>
+      <div class="delivery-page__sectionhead">
+        <Eyebrow>{String(p.processEyebrow)}</Eyebrow>
+        <PageTitle as="h2">{String(p.processTitle)}</PageTitle>
+      </div>
+      <ol class="delivery-page__steps">
+        {
+          steps.map((item) => (
+            <li>
+              <span>{item.index}</span>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </Container>
+  </Section>
+
+  <Section tone="surface" pad="default" class="delivery-page__rates">
+    <Container>
+      <Eyebrow variant="light">{String(p.ratesEyebrow)}</Eyebrow>
+      <div class="delivery-page__rateshead">
+        <PageTitle as="h2">{String(p.ratesTitle)}</PageTitle>
+        <p>{String(p.ratesLead)}</p>
+      </div>
+      <div class="delivery-page__tablewrap" role="region" aria-label="Тарифы доставки" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Регион</th>
+              <th scope="col">Способ доставки</th>
+              <th scope="col">Срок</th>
+              <th scope="col">Стоимость</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              rates.map((row) => (
+                <tr>
+                  <th scope="row">{row.region}</th>
+                  <td>{row.method}</td>
+                  <td>{row.term}</td>
+                  <td>{row.price}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="delivery-page__disclaimer">{String(p.disclaimer)}</p>
+      <Button href={String(p.phoneHref)} variant="text">{String(p.phoneLinkLabel)}</Button>
+    </Container>
+  </Section>
+</div>

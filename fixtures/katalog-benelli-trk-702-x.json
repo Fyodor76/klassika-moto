@@ -1,0 +1,200 @@
+{
+  "themeId": "klassika-moto",
+  "site": {
+    "id": "local",
+    "clientId": "local-client",
+    "domain": "localhost"
+  },
+  "page": {
+    "id": "katalog-benelli-trk-702-x",
+    "uri": "/katalog/benelli-trk-702-x"
+  },
+  "seo": {
+    "title": "Benelli TRK 702 X — Классика Мото",
+    "description": "Benelli TRK 702 X в «Классика Мото»: туристический эндуро для дальних маршрутов."
+  },
+  "assetBaseUrl": "/",
+  "floors": [
+    {
+      "id": "nav",
+      "type": "site_nav",
+      "props": {}
+    },
+    {
+      "id": "model",
+      "type": "model_page",
+      "props": {
+        "crumbHome": "Главная",
+        "crumbHomeHref": "/",
+        "crumbCatalog": "Каталог",
+        "crumbCatalogHref": "/katalog",
+        "crumbBrand": "Benelli",
+        "crumbBrandHref": "/katalog?brands=Benelli",
+        "crumbCurrent": "TRK 702 X",
+        "categoryLabel": "Мотоциклы",
+        "brandLabel": "Benelli",
+        "title": "TRK 702 X",
+        "stockLabel": "По запросу",
+        "inStock": false,
+        "priceLabel": "789 000 ₽",
+        "lead": "Туристический эндуро с ветрозащитой и запасом мощности — для асфальта, гравийки и дальних выездов на выходные.",
+        "requestLabel": "Уточнить наличие",
+        "requestId": "trk702x",
+        "callLabel": "Позвонить",
+        "phoneHref": "tel:+78123369888",
+        "aboutTitle": "О модели",
+        "aboutParagraphs": [
+          {
+            "text": "TRK 702 X рассчитан на длинные маршруты: удобная посадка, защита от ветра и ход подвески, достаточный для смешанных покрытий."
+          },
+          {
+            "text": "В салоне сравним с другими мотоциклами линейки и подскажем по опциям. Наличие конкретной комплектации подтвердим по телефону."
+          }
+        ],
+        "specsTitle": "Характеристики",
+        "similarTitle": "Похожие модели",
+        "moreLabel": "Другие мотоциклы",
+        "moreHref": "/katalog?category=moto",
+        "gallery": [
+          {
+            "src": "images/models/trk702x/01.jpg",
+            "alt": "Benelli TRK 702 X — ракурс 1"
+          },
+          {
+            "src": "images/models/trk702x/02.jpg",
+            "alt": "Benelli TRK 702 X — ракурс 2"
+          },
+          {
+            "src": "images/models/trk702x/03.jpg",
+            "alt": "Benelli TRK 702 X — ракурс 3"
+          },
+          {
+            "src": "images/models/trk702x/04.jpg",
+            "alt": "Benelli TRK 702 X — ракурс 4"
+          },
+          {
+            "src": "images/models/trk702x/05.jpg",
+            "alt": "Benelli TRK 702 X — ракурс 5"
+          }
+        ],
+        "quickSpecs": [
+          {
+            "label": "Объём",
+            "value": "698",
+            "unit": "см³"
+          },
+          {
+            "label": "Мощность",
+            "value": "76,8",
+            "unit": "л. с."
+          },
+          {
+            "label": "Привод",
+            "value": "Цепь"
+          },
+          {
+            "label": "Места",
+            "value": "2"
+          }
+        ],
+        "specGroups": [
+          {
+            "title": "Двигатель",
+            "rows": [
+              {
+                "label": "Тип",
+                "value": "4-тактный, 2 цилиндра"
+              },
+              {
+                "label": "Рабочий объём",
+                "value": "698 см³"
+              },
+              {
+                "label": "Мощность",
+                "value": "76,8 л. с."
+              },
+              {
+                "label": "Охлаждение",
+                "value": "Жидкостное"
+              },
+              {
+                "label": "Подача топлива",
+                "value": "Инжектор"
+              }
+            ]
+          },
+          {
+            "title": "Ходовая",
+            "rows": [
+              {
+                "label": "Коробка",
+                "value": "6 передач"
+              },
+              {
+                "label": "Привод",
+                "value": "Цепной"
+              },
+              {
+                "label": "Тормоза",
+                "value": "Дисковые, ABS"
+              },
+              {
+                "label": "Подвеска",
+                "value": "Длинноходная"
+              }
+            ]
+          },
+          {
+            "title": "Оснащение",
+            "rows": [
+              {
+                "label": "Запуск",
+                "value": "Электростартер"
+              },
+              {
+                "label": "ABS",
+                "value": "Есть"
+              },
+              {
+                "label": "Ветровое стекло",
+                "value": "Регулируемое"
+              },
+              {
+                "label": "Посадочные места",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "similar": [
+          {
+            "href": "/katalog/qjmotor-srk-400",
+            "title": "QJMOTOR SRK 400",
+            "meta": "400 см³ · 41,4 л. с.",
+            "priceLabel": "499 000 ₽",
+            "image": "images/models/srk400/01.jpg",
+            "alt": "QJMOTOR SRK 400"
+          },
+          {
+            "href": "/katalog/honda-nx200",
+            "title": "Honda NX200",
+            "meta": "184 см³ · 17,2 л. с.",
+            "priceLabel": "399 900 ₽",
+            "image": "images/models/nx200/01.jpg",
+            "alt": "Honda NX200"
+          }
+        ]
+      }
+    },
+    {
+      "id": "footer",
+      "type": "site_footer",
+      "props": {}
+    },
+    {
+      "id": "chrome",
+      "type": "site_chrome",
+      "props": {}
+    }
+  ]
+}

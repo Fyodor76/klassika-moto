@@ -1,0 +1,76 @@
+{
+  "order": 80,
+  "type": "consult_form",
+  "title": "Форма «Помочь выбрать»",
+  "component": "blocks/ConsultForm.astro",
+  "fields": [
+    {
+      "key": "variant",
+      "type": "input",
+      "label": "Вариант (dark / 2 / 3 / credit / light)"
+    },
+    {
+      "key": "eyebrow",
+      "type": "input",
+      "label": "Надзаголовок"
+    },
+    {
+      "key": "title",
+      "type": "input",
+      "label": "Заголовок"
+    },
+    {
+      "key": "text",
+      "type": "textarea",
+      "label": "Текст"
+    },
+    {
+      "key": "wishPlaceholder",
+      "type": "input",
+      "label": "Placeholder комментария"
+    },
+    {
+      "key": "formTitle",
+      "type": "input",
+      "label": "Заголовок над полями (пусто = скрыть)"
+    },
+    {
+      "key": "submitLabel",
+      "type": "input",
+      "label": "Кнопка"
+    },
+    {
+      "key": "photo",
+      "type": "input",
+      "label": "Фото слева (URL без надписей)"
+    },
+    {
+      "key": "phone",
+      "type": "input",
+      "label": "Телефон салона"
+    },
+    {
+      "key": "phoneHref",
+      "type": "input",
+      "label": "tel: ссылка"
+    },
+    {
+      "key": "policyHref",
+      "type": "input",
+      "label": "Ссылка на политику"
+    }
+  ],
+  "defaultProps": {
+    "variant": "2",
+    "eyebrow": "ПОДБОР ТЕХНИКИ",
+    "title": "Помочь выбрать технику?",
+    "text": "Расскажите, где планируете ездить и на какой бюджет рассчитываете. Подскажем подходящие модели и наличие в салоне.",
+    "wishPlaceholder": "Ваши пожелания (марка, тип техники, бюджет)",
+    "formTitle": "",
+    "submitLabel": "Получить консультацию",
+    "phone": "+7 (812) 336-98-88",
+    "phoneHref": "tel:+78123369888",
+    "policyHref": "https://klassika-moto.ru/data/politika.pdf",
+    "photo": "images/showcase-atv.webp"
+  }
+}

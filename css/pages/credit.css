@@ -1,0 +1,179 @@
+/* —— Кредит и лизинг —— */
+.credit-page__intro-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+}
+.credit-page__programs-wrap {
+  padding-bottom: 36px;
+}
+.credit-page__program-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--night);
+  color: var(--cream);
+  border: 1px solid var(--night);
+}
+.credit-page__program {
+  padding: 23px 30px 26px;
+}
+.credit-page__program + .credit-page__program {
+  border-left: 1px solid #ffffff35;
+}
+.credit-page__phead {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #d0d0cc;
+}
+.credit-page__phead small {
+  opacity: 0.35;
+}
+.credit-page__program strong {
+  font: 500 clamp(50px, 5vw, 71px) / 1 Oswald, Impact, sans-serif;
+  display: block;
+  margin: 14px 0 23px;
+}
+.credit-page__program--main strong {
+  color: #f04052;
+}
+.credit-page__meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid #ffffff28;
+  padding-top: 12px;
+  gap: 12px;
+}
+.credit-page__meta > div {
+  display: grid;
+  gap: 8px;
+}
+.credit-page__meta small {
+  font-size: 11px;
+  color: #babbb9;
+}
+.credit-page__meta b {
+  font-size: 13px;
+}
+.credit-page__legal-note {
+  font-size: 12px;
+  line-height: 1.65;
+  color: #555854;
+  margin: 16px 0 0;
+  padding-left: 13px;
+  border-left: 2px solid var(--red);
+}
+.credit-page__leasing {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #565956;
+  margin: 12px 0 0;
+}
+.credit-page__leasing strong {
+  color: var(--night);
+}
+.credit-page__benefits-wrap {
+  border-top: 1px solid #c9c7c1;
+}
+.credit-page__benefits-text {
+  max-width: 400px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #60615e;
+  margin: 0 0 15px;
+}
+.credit-page__benefits-list {
+  padding: 0;
+  margin: 0;
+  counter-reset: benefit;
+  list-style: none;
+}
+.credit-page__benefits-list li {
+  counter-increment: benefit;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  border-bottom: 1px solid #d5d2cb;
+  padding: 15px 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.credit-page__benefits-list li::before {
+  content: counter(benefit, decimal-leading-zero);
+  color: var(--red);
+  font: 500 25px/1 Oswald, sans-serif;
+  flex: none;
+  width: 1.4em;
+  font-variant-numeric: tabular-nums;
+}
+.credit-page__legal {
+  border-top: 1px solid #ccc9c3;
+  padding: 22px 0 36px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: #656562;
+}
+.credit-page__legal summary {
+  cursor: pointer;
+  font-weight: 800;
+  color: var(--night);
+}
+.credit-page__legal p {
+  max-width: 1000px;
+}
+.credit-page__faq.km-section {
+  padding-block: clamp(28px, 3.2vw, 40px);
+}
+.credit-page__faq-list details {
+  border-bottom: 1px solid #ffffff32;
+}
+.credit-page__faq-list summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 0;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+}
+.credit-page__faq-list summary::-webkit-details-marker {
+  display: none;
+}
+.credit-page__faq-list summary span {
+  font-size: 22px;
+  color: #eb6678;
+  font-weight: 400;
+  line-height: 1;
+}
+.credit-page__faq-list details[open] summary span {
+  transform: rotate(45deg);
+}
+.credit-page__faq-list details p {
+  color: #b6b7b4;
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0 0 12px;
+  max-width: 600px;
+}
+@media (max-width: 850px) {
+  .credit-page__intro-top {
+    display: block;
+  }
+  .credit-page__intro-top .km-btn {
+    margin-top: 24px;
+  }
+  .credit-page__program-strip {
+    grid-template-columns: 1fr;
+  }
+  .credit-page__program + .credit-page__program {
+    border-left: 0;
+    border-top: 1px solid #ffffff35;
+  }
+}

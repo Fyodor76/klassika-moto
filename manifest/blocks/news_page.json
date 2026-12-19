@@ -1,0 +1,116 @@
+{
+  "order": 130,
+  "type": "news_page",
+  "title": "Новости",
+  "component": "blocks/NewsPage.astro",
+  "fields": [
+    { "key": "eyebrow", "type": "input", "label": "Надпись (eyebrow)" },
+    { "key": "title", "type": "input", "label": "Заголовок" },
+    { "key": "lead", "type": "textarea", "label": "Лид" },
+    { "key": "catalogLabel", "type": "input", "label": "Ссылка на каталог" },
+    { "key": "catalogHref", "type": "input", "label": "Адрес каталога" },
+    {
+      "key": "items",
+      "type": "pack",
+      "label": "Карточки новостей",
+      "itemFields": [
+        { "key": "href", "type": "input", "label": "Ссылка" },
+        { "key": "title", "type": "input", "label": "Заголовок" },
+        { "key": "text", "type": "textarea", "label": "Описание" },
+        { "key": "dateLabel", "type": "input", "label": "Дата (отображение)" },
+        { "key": "datetime", "type": "input", "label": "Дата (YYYY-MM-DD)" },
+        { "key": "action", "type": "input", "label": "Текст действия" },
+        { "key": "image", "type": "image", "label": "Картинка" },
+        { "key": "alt", "type": "input", "label": "Alt" },
+        { "key": "visualWord", "type": "input", "label": "Слово на заглушке" },
+        { "key": "visualSub", "type": "input", "label": "Подпись на заглушке" },
+        {
+          "key": "visualTone",
+          "type": "input",
+          "label": "Тон заглушки (tavrida / qjmotor / honda / salon / atv / snow)"
+        }
+      ]
+    }
+  ],
+  "defaultProps": {
+    "eyebrow": "Новости / Классика Мото",
+    "title": "Новости",
+    "lead": "Поступления мототехники, новые марки и события нашего салона в Санкт-Петербурге.",
+    "catalogLabel": "Смотреть каталог",
+    "catalogHref": "/katalog",
+    "items": [
+      {
+        "href": "/novosti/tavrida-novyj-brend-v-klassika-moto",
+        "title": "«Таврида» в «Классика Мото»",
+        "text": "Рассказываем о новой марке мототехники, представленной в нашем салоне.",
+        "dateLabel": "03.11.2026",
+        "datetime": "2026-11-03",
+        "image": "images/news/tavrida.webp",
+        "alt": "Квадроцикл «Таврида»",
+        "visualWord": "ТАВРИДА",
+        "visualSub": "Новая марка",
+        "visualTone": "tavrida"
+      },
+      {
+        "href": "/novosti/qjmotor-skoro-v-klassika-moto",
+        "title": "«Классика Мото» — дилер QJMOTOR",
+        "text": "Знакомимся с модельным рядом марки и готовимся к новым поступлениям.",
+        "dateLabel": "17.09.2026",
+        "datetime": "2026-09-17",
+        "image": "images/news/qjmotor.webp",
+        "alt": "Мотоциклы QJMOTOR",
+        "visualWord": "QJMOTOR",
+        "visualSub": "Мотоциклы",
+        "visualTone": "qjmotor"
+      },
+      {
+        "href": "/novosti/motocikly-honda-v-nalichii",
+        "title": "Мотоциклы Honda в наличии",
+        "text": "Информация о моделях Honda, доступных для знакомства в мотосалоне.",
+        "dateLabel": "03.11.2025",
+        "datetime": "2025-11-03",
+        "image": "images/models/nx200/01.jpg",
+        "alt": "Мотоцикл Honda NX200",
+        "visualWord": "HONDA",
+        "visualSub": "В салоне",
+        "visualTone": "honda"
+      },
+      {
+        "href": "/novosti/obnovlenie-ekspozicii-salona",
+        "title": "Обновление экспозиции мотосалона",
+        "text": "Новая расстановка техники в шоуруме и возможность посмотреть модели вблизи.",
+        "dateLabel": "15.10.2025",
+        "datetime": "2025-10-15",
+        "image": "images/models/trk702x/01.jpg",
+        "alt": "Мотоцикл Benelli TRK 702 X",
+        "visualWord": "КЛАССИКА МОТО",
+        "visualSub": "Санкт-Петербург",
+        "visualTone": "salon"
+      },
+      {
+        "href": "/novosti/kvadrocikly-dlya-zagorodnyh-marshrutov",
+        "title": "Квадроциклы для загородных маршрутов",
+        "text": "На что обратить внимание при знакомстве с утилитарной техникой.",
+        "dateLabel": "25.09.2025",
+        "datetime": "2025-09-25",
+        "image": "images/models/guardian750/01.jpg",
+        "alt": "Квадроцикл Hisun Guardian 750",
+        "visualWord": "ATV",
+        "visualSub": "Квадроциклы",
+        "visualTone": "atv"
+      },
+      {
+        "href": "/novosti/podgotovka-k-zimnemu-sezonu",
+        "title": "Подготовка к зимнему сезону",
+        "text": "Коротко о подборе снегохода и вопросах, которые стоит обсудить перед покупкой.",
+        "dateLabel": "08.09.2025",
+        "datetime": "2025-09-08",
+        "image": "images/models/patrol800/01.jpg",
+        "alt": "Снегоход РМ Тайга Патруль 800 SWT",
+        "visualWord": "СНЕГОХОДЫ",
+        "visualSub": "Зимний сезон",
+        "visualTone": "snow"
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+---
+/** Dev-страница: та же главная из fixtures/home.json, без индексации. */
+import PageDocument from '../../components/PageDocument.astro'
+import homePayload from '../../../fixtures/home.json'
+import type { ThemePayload } from '../../contract/types'
+
+const payload: ThemePayload = {
+  ...(homePayload as ThemePayload),
+  seo: {
+    ...(homePayload as ThemePayload).seo,
+    robots: 'noindex, nofollow',
+  },
+}
+---
+
+<PageDocument payload={payload} />

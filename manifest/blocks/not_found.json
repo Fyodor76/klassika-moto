@@ -1,0 +1,48 @@
+{
+  "order": 120,
+  "type": "not_found",
+  "title": "Страница 404",
+  "component": "blocks/NotFound.astro",
+  "fields": [
+    { "key": "code", "type": "input", "label": "Код ошибки" },
+    { "key": "eyebrow", "type": "input", "label": "Надпись (eyebrow)" },
+    { "key": "title", "type": "input", "label": "Заголовок" },
+    { "key": "lead", "type": "textarea", "label": "Текст" },
+    { "key": "primaryLabel", "type": "input", "label": "Основная кнопка" },
+    { "key": "primaryHref", "type": "input", "label": "Ссылка основной кнопки" },
+    { "key": "secondaryLabel", "type": "input", "label": "Вторая кнопка" },
+    { "key": "secondaryHref", "type": "input", "label": "Ссылка второй кнопки" },
+    { "key": "supportLabel", "type": "input", "label": "Подпись полезных разделов" },
+    {
+      "key": "supportLinks",
+      "type": "pack",
+      "label": "Полезные разделы",
+      "itemFields": [
+        { "key": "label", "type": "input", "label": "Текст" },
+        { "key": "href", "type": "input", "label": "Ссылка" }
+      ]
+    },
+    { "key": "callNote", "type": "input", "label": "Текст перед телефоном" },
+    { "key": "phone", "type": "input", "label": "Телефон" },
+    { "key": "phoneHref", "type": "input", "label": "tel: ссылка" }
+  ],
+  "defaultProps": {
+    "code": "404",
+    "eyebrow": "Ошибка / 404",
+    "title": "Страница не найдена",
+    "lead": "Возможно, страница была удалена, переименована или ссылка на неё устарела. Вернитесь на главную или посмотрите технику в каталоге.",
+    "primaryLabel": "На главную",
+    "primaryHref": "/",
+    "secondaryLabel": "В каталог",
+    "secondaryHref": "/katalog",
+    "supportLabel": "Полезные разделы",
+    "supportLinks": [
+      { "label": "Бренды", "href": "/brendy" },
+      { "label": "Контакты", "href": "/kontakty" },
+      { "label": "Кредит и лизинг", "href": "/kredit-i-lizing" }
+    ],
+    "callNote": "Нужна помощь?",
+    "phone": "+7 (812) 336-98-88",
+    "phoneHref": "tel:+78123369888"
+  }
+}

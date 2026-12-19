@@ -1,0 +1,85 @@
+---
+import { list, mergeProps } from '../../lib/props'
+import { sitePath } from '../../lib/sitePath'
+import Button from '../ui/Button.astro'
+import Container from '../ui/Container.astro'
+import Eyebrow from '../ui/Eyebrow.astro'
+import Lead from '../ui/Lead.astro'
+import PageTitle from '../ui/PageTitle.astro'
+import Section from '../ui/Section.astro'
+
+type Props = { type: string; props?: Record<string, unknown>; assetBaseUrl?: string; floors?: unknown[] }
+
+type SupportLink = { label: string; href: string }
+
+const defaults = {
+  code: '404',
+  eyebrow: 'Ошибка / 404',
+  title: 'Страница не найдена',
+  lead: 'Возможно, страница была удалена, переименована или ссылка на неё устарела. Вернитесь на главную или посмотрите технику в каталоге.',
+  primaryLabel: 'На главную',
+  primaryHref: '/',
+  secondaryLabel: 'В каталог',
+  secondaryHref: '/katalog',
+  supportLabel: 'Полезные разделы',
+  supportLinks: [
+    { label: 'Бренды', href: '/brendy' },
+    { label: 'Контакты', href: '/kontakty' },
+    { label: 'Кредит и лизинг', href: '/kredit-i-lizing' },
+  ] as SupportLink[],
+  callNote: 'Нужна помощь?',
+  phone: '+7 (812) 336-98-88',
+  phoneHref: 'tel:+78123369888',
+}
+
+const p = mergeProps(defaults, Astro.props.props)
+const supportLinks = list<SupportLink>(p.supportLinks, defaults.supportLinks)
+---
+
+<Section
+  class="not-found"
+  ariaLabelledby="not-found-title"
+  dataBlock="not_found"
+  tone="cream"
+  pad="flush"
+>
+  <Container class="not-found__layout">
+    <div class="not-found__code" aria-hidden="true">
+      <p class="not-found__digits">{String(p.code)}</p>
+      <span class="not-found__mark"></span>
+    </div>
+    <div class="not-found__content">
+      <Eyebrow variant="muted">{String(p.eyebrow)}</Eyebrow>
+      <PageTitle id="not-found-title" class="not-found__title">{String(p.title)}</PageTitle>
+      <Lead class="not-found__lead">{String(p.lead)}</Lead>
+      <div class="km-actions not-found__actions" aria-label="Основные переходы">
+        <Button href={sitePath(String(p.primaryHref))} variant="solid" class="not-found__btn">
+          {String(p.primaryLabel)}
+          <svg viewBox="0 0 24 24" aria-hidden="true"
+            ><path d="M5 12h14M13 6l6 6-6 6"></path></svg
+          >
+        </Button>
+        <Button href={sitePath(String(p.secondaryHref))} variant="ghost" class="not-found__btn">
+          {String(p.secondaryLabel)}
+          <svg viewBox="0 0 24 24" aria-hidden="true"
+            ><path d="M5 12h14M13 6l6 6-6 6"></path></svg
+          >
+        </Button>
+      </div>
+      <div class="not-found__support">
+        <p class="not-found__support-label">{String(p.supportLabel)}</p>
+        <nav class="not-found__links" aria-label="Дополнительные разделы">
+          {
+            supportLinks.map((link) => (
+              <a href={sitePath(link.href)}>{link.label}</a>
+            ))
+          }
+        </nav>
+        <p class="not-found__call">
+          {String(p.callNote)}{' '}
+          <a href={String(p.phoneHref)}>{String(p.phone)}</a>
+        </p>
+      </div>
+    </div>
+  </Container>
+</Section>
