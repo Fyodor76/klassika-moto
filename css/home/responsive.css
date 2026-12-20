@@ -81,33 +81,29 @@
   }
 }
 
-@media (max-width: 430px) {
+@media (max-width: 1199px) {
   .footer-top {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--km-space-6) var(--km-space-4);
+    gap: var(--km-space-6) var(--km-space-7);
+    padding: 40px 0 var(--km-space-5);
   }
-  .footer-brand,
-  .footer-contacts {
-    grid-column: 1 / -1;
-  }
-  .footer-brand {
-    display: grid;
+}
+
+@media (max-width: 767px) {
+  .footer-top {
     grid-template-columns: minmax(0, 1fr);
-    justify-items: stretch;
-    gap: var(--km-space-4);
-    width: 100%;
+    gap: var(--km-space-6);
+  }
+  .footer-top a.footer-phone {
+    font-size: 22px;
   }
   .footer-brand__actions {
-    width: 100%;
-    grid-auto-flow: row;
+    width: max-content;
+    max-width: 100%;
   }
-  .footer-top .footer-consult,
-  .footer-top a.footer-avito {
-    width: 100%;
-  }
-  .footer .footer-brand .logo {
-    margin-bottom: 0;
-  }
+}
+
+@media (max-width: 430px) {
   .footer .footer-brand .logo img {
     max-height: 26px;
   }
@@ -259,31 +255,8 @@
   .hero-inner, .section-head, .salon-inner, .product-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .footer-top {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--km-space-6) var(--km-space-4);
-    padding: var(--km-space-5) 0 var(--km-space-4);
-  }
-  .footer-top a.footer-phone {
-    font-size: var(--fs-h4);
-  }
   .footer[data-subscribe-variant="horizontal"] .footer-subscribe {
     padding-top: var(--km-space-5);
-  }
-  .footer-top nav a {
-    min-height: 0;
-    padding: 2px 0 var(--km-space-1);
-    margin-bottom: 2px;
-    display: block;
-    line-height: var(--lh-tight);
-    font-size: var(--fs-sm);
-  }
-  .footer p {
-    font-size: var(--fs-sm);
-  }
-  .footer strong {
-    margin-bottom: var(--km-space-2);
-    font-size: var(--fs-h4);
   }
   .footer-subscribe {
     padding: var(--km-space-5) 0 var(--km-space-5);

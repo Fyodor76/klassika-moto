@@ -284,15 +284,16 @@
 
 .footer-main {
   padding: 0;
+  font-family: var(--font-body);
 }
 
 .footer-top {
   display: grid;
   grid-template-columns: repeat(4, auto);
   justify-content: space-between;
-  gap: var(--km-space-6) var(--km-space-7);
+  gap: var(--km-space-6) clamp(40px, 4vw, 64px);
   align-items: start;
-  padding: var(--km-space-6) 0 var(--km-space-4);
+  padding: 44px 0 var(--km-space-5);
 }
 
 .footer-brand,
@@ -317,27 +318,33 @@
 
 .footer-address {
   margin: 0;
-  color: #8d9491;
+  color: #a1a5a5;
+  font-family: var(--font-body);
   font-size: var(--fs-sm);
   font-style: normal;
+  font-weight: var(--fw-regular);
   line-height: var(--lh-body);
 }
 
 .footer-hours {
   display: block;
   margin-top: var(--km-space-2);
-  color: #d9ddda;
-  font-weight: var(--fw-label);
+  color: #fff;
+  font-weight: var(--fw-semibold);
 }
 
 .footer-top a.footer-email {
   width: fit-content;
   margin: 0 0 var(--km-space-4);
-  color: #d9ddda;
+  color: #d7d5cf;
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  line-height: 1.5;
 }
 
-.footer p,
-.footer a { color: #b7beb9; }
+.footer-main p,
+.footer-main a { color: #aeb2b2; }
 
 .footer-top {
   font-size: var(--fs-sm);
@@ -347,14 +354,14 @@
   display: block;
   margin-bottom: var(--km-space-1);
   font-size: var(--fs-sm);
-  line-height: var(--lh-tight);
+  line-height: 1.5;
 }
 
 .footer-top a:not(.logo):last-child {
   margin-bottom: 0;
 }
 
-.footer a:hover { color: #fff; }
+.footer-main a:hover { color: #fff; }
 
 /* Как в шапке: без «дыры» слева из whitespace перед <img> */
 .footer .logo {
@@ -381,44 +388,29 @@
   margin-bottom: var(--km-space-4);
 }
 
-.footer strong {
+.footer-main strong {
   display: block;
-  margin: 2px 0 var(--km-space-4);
+  margin: 0 0 var(--km-space-4);
   color: #fff;
-  font-family: var(--font-display);
-  font-size: var(--fs-h4);
-  font-weight: var(--fw-medium);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0;
+  line-height: var(--lh-tight);
+  text-transform: none;
 }
 
-.footer-top nav strong {
-  margin-bottom: var(--km-space-4);
-}
-
-/* Пункты меню — как в шапке (.navlinks > a). */
 .footer-top nav a:not(.logo) {
-  position: relative;
   width: fit-content;
-  margin-bottom: var(--km-space-3);
-  padding-bottom: var(--km-space-1);
-  color: #eee;
+  margin-bottom: 11px;
+  padding: 0;
+  color: #aeb2b2;
+  font-family: var(--font-body);
   font-size: var(--fs-sm);
-  font-weight: var(--fw-black);
-  transition: color 0.22s;
-}
-
-.footer-top nav a:not(.logo)::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--red);
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform 0.24s ease;
+  font-weight: var(--fw-medium);
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color 0.2s ease;
 }
 
 .footer-top nav a:not(.logo):hover,
@@ -426,27 +418,16 @@
   color: #fff;
 }
 
-.footer-top nav a:not(.logo):hover::after,
-.footer-top nav a:not(.logo)[aria-current="page"]::after {
-  transform: scaleX(1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .footer-top nav a:not(.logo)::after {
-    transition: none;
-  }
-}
-
 .footer-top a.footer-phone {
   width: fit-content;
   margin: 0 0 var(--km-space-2);
   white-space: nowrap;
   color: #fff;
-  font-family: var(--font-display);
-  font-size: var(--fs-h3);
-  font-weight: var(--fw-heading);
-  letter-spacing: var(--ls-heading);
-  line-height: var(--lh-title);
+  font-family: var(--font-body);
+  font-size: 24px;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0;
+  line-height: 1.25;
 }
 
 .footer-brand__actions {
@@ -459,19 +440,42 @@
 .footer-top a.footer-avito {
   display: inline-flex;
   width: 100%;
+  height: 42px;
+  min-height: 42px;
   margin: 0;
+  padding: 0 var(--km-space-4);
+  border-radius: 0;
+  box-shadow: none;
   color: #fff;
-  font-size: var(--km-btn-fs-sm);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
   line-height: 1;
+  transform: none;
+}
+
+.footer-top .footer-consult {
+  background: #ba071d;
+  font-weight: var(--fw-bold);
+}
+
+.footer-top .footer-consult:hover,
+.footer-top .footer-consult:focus-visible {
+  background: #ba071d;
+  transform: none;
 }
 
 .footer-top a.footer-avito {
-  border-color: #6d7471;
+  border: 1px solid #5c6160;
+  background: transparent;
+  font-weight: var(--fw-semibold);
 }
 
-.footer-top a.footer-avito:hover {
+.footer-top a.footer-avito:hover,
+.footer-top a.footer-avito:focus-visible {
   color: #fff;
-  border-color: #fff;
+  border-color: #8a908e;
+  background: rgba(255, 255, 255, 0.06);
+  transform: none;
 }
 
 .footer-bottom {
@@ -480,11 +484,21 @@
   justify-content: space-between;
   gap: var(--km-space-2) var(--km-space-5);
   margin-top: 0;
-  padding-top: var(--km-space-4);
-  padding-bottom: var(--km-space-4);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  color: #6f7673;
+  padding-top: 18px;
+  padding-bottom: 18px;
+  border-top: 1px solid #343638;
+  color: #8d9393;
+  font-family: var(--font-body);
   font-size: var(--fs-xs);
+  font-weight: var(--fw-regular);
+  line-height: 1.5;
 }
 
-.footer-bottom a { color: #8d9491; }
+.footer-bottom a {
+  color: #8d9393;
+  text-decoration: none;
+}
+
+.footer-bottom a:hover {
+  color: #fff;
+}
