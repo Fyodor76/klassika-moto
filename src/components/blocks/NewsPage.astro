@@ -1,6 +1,7 @@
 ---
+import Arrow from '../ui/Arrow.astro'
 import { themeAsset } from '../../lib/assets'
-import { list, mergeProps, resolveImage } from '../../lib/props'
+import { list, mergeProps, resolveImage, stripArrow } from '../../lib/props'
 import { sitePath } from '../../lib/sitePath'
 import Container from '../ui/Container.astro'
 import Eyebrow from '../ui/Eyebrow.astro'
@@ -18,6 +19,7 @@ type NewsCard = {
   text: string
   dateLabel: string
   datetime?: string
+  category?: string
   action?: string
   image?: string
   alt?: string
@@ -30,11 +32,10 @@ const defaults = {
   eyebrow: 'Новости / Классика Мото',
   title: 'Новости',
   lead: 'Поступления мототехники, новые марки и события нашего салона в Санкт-Петербурге.',
-  catalogLabel: 'Смотреть каталог',
-  catalogHref: '/katalog',
   items: [
     {
       href: '/novosti/tavrida-novyj-brend-v-klassika-moto',
+      category: 'Новый бренд',
       title: '«Таврида» в «Классика Мото»',
       text: 'Рассказываем о новой марке мототехники, представленной в нашем салоне.',
       dateLabel: '03.11.2026',
@@ -47,6 +48,7 @@ const defaults = {
     },
     {
       href: '/novosti/qjmotor-skoro-v-klassika-moto',
+      category: 'Новости салона',
       title: '«Классика Мото» — дилер QJMOTOR',
       text: 'Знакомимся с модельным рядом марки и готовимся к новым поступлениям.',
       dateLabel: '17.09.2026',
@@ -59,6 +61,7 @@ const defaults = {
     },
     {
       href: '/novosti/motocikly-honda-v-nalichii',
+      category: 'В наличии',
       title: 'Мотоциклы Honda в наличии',
       text: 'Информация о моделях Honda, доступных для знакомства в мотосалоне.',
       dateLabel: '03.11.2025',
@@ -71,6 +74,7 @@ const defaults = {
     },
     {
       href: '/novosti/obnovlenie-ekspozicii-salona',
+      category: 'Мотосалон',
       title: 'Обновление экспозиции мотосалона',
       text: 'Новая расстановка техники в шоуруме и возможность посмотреть модели вблизи.',
       dateLabel: '15.10.2025',
@@ -83,6 +87,7 @@ const defaults = {
     },
     {
       href: '/novosti/kvadrocikly-dlya-zagorodnyh-marshrutov',
+      category: 'Квадроциклы',
       title: 'Квадроциклы для загородных маршрутов',
       text: 'На что обратить внимание при знакомстве с утилитарной техникой.',
       dateLabel: '25.09.2025',
@@ -95,6 +100,7 @@ const defaults = {
     },
     {
       href: '/novosti/podgotovka-k-zimnemu-sezonu',
+      category: 'Снегоходы',
       title: 'Подготовка к зимнему сезону',
       text: 'Коротко о подборе снегохода и вопросах, которые стоит обсудить перед покупкой.',
       dateLabel: '08.09.2025',
@@ -163,16 +169,18 @@ const assetBase = Astro.props.assetBaseUrl
                         </div>
                       )
                     }
-                    <time class="news-page__date" datetime={item.datetime || undefined}>
-                      {item.dateLabel}
-                    </time>
                   </div>
                   <div class="news-page__copy">
+                    <div class="news-page__meta">
+                      <time class="news-page__date" datetime={item.datetime || undefined}>
+                        {item.dateLabel}
+                      </time>
+                    </div>
                     <h2 class="news-page__name">{item.title}</h2>
                     <p class="news-page__desc">{item.text}</p>
                     <div class="news-page__footer">
                       <span class="news-page__action">
-                        {item.action || 'Читать новость'} <span aria-hidden="true">→</span>
+                        {stripArrow(item.action || 'Читать новость')} <Arrow />
                       </span>
                     </div>
                   </div>
@@ -181,11 +189,6 @@ const assetBase = Astro.props.assetBaseUrl
             )
           })
         }
-      </div>
-      <div class="news-page__bottom">
-        <a class="news-page__catalog" href={sitePath(String(p.catalogHref))}>
-          {String(p.catalogLabel)} <span aria-hidden="true">→</span>
-        </a>
       </div>
     </Container>
   </Section>

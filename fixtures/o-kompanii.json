@@ -10,14 +10,6 @@
   "floors": [
     { "id": "nav", "type": "site_nav", "props": {} },
     { "id": "about", "type": "about_page", "props": {} },
-    {
-      "id": "consult",
-      "type": "consult_form",
-      "props": {
-        "title": "Поможем выбрать технику",
-        "text": "Расскажите, что ищете. Поможем сравнить модели и уточнить, что можно посмотреть в салоне."
-      }
-    },
     { "id": "footer", "type": "site_footer", "props": {} },
     { "id": "chrome", "type": "site_chrome", "props": {} }
   ]

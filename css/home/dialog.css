@@ -3,7 +3,7 @@
   width: min(92vw, 480px);
   max-height: min(90vh, 720px);
   margin: auto;
-  padding: 28px 28px 24px;
+  padding: var(--km-space-5);
   border: 0;
   background: var(--cream);
   color: var(--night);
@@ -85,45 +85,45 @@
 .dialog-head {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  margin: 0 0 12px;
+  gap: var(--km-space-3);
+  margin: 0 0 var(--km-space-3);
 }
 
 .dialog-head h2 {
   flex: 1;
   min-width: 0;
   margin: 0;
-  font-size: clamp(26px, 3.5vw, 34px);
-  line-height: 1.12;
+  font-size: var(--fs-h3);
+  line-height: var(--lh-title);
 }
 
 .dialog-lead {
-  margin: 0 0 10px;
+  margin: 0 0 var(--km-space-3);
   color: var(--muted);
-  font-size: 14px;
-  line-height: 1.55;
+  font-size: var(--t-text);
+  line-height: var(--lh-body);
 }
 
 .dialog-choice {
-  margin: 0 0 22px;
+  margin: 0 0 var(--km-space-5);
   color: var(--night);
-  font-size: 14px;
-  font-weight: 800;
-  line-height: 1.45;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-black);
+  line-height: var(--lh-snug);
 }
 
 .dialog-field {
   display: grid;
-  gap: 6px;
-  margin: 0 0 14px;
+  gap: var(--km-space-2);
+  margin: 0 0 var(--km-space-4);
 }
 
-.dialog label {
+.dialog label:not(.form-consent) {
   display: block;
   margin: 0;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  font-size: var(--t-label);
+  font-weight: var(--fw-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
 }
 
@@ -132,10 +132,14 @@
   width: 100%;
   min-height: 44px;
   margin: 0;
-  padding: 10px 12px;
+  padding: var(--km-space-3);
   border: 1px solid #cfcbc3;
   background: var(--cream);
   border-radius: 0;
+  font-family: var(--font-body);
+  font-size: var(--km-field-size);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-snug);
 }
 
 .dialog textarea {
@@ -149,21 +153,26 @@
   border-color: var(--night);
 }
 
+.dialog .form-consent {
+  display: flex;
+  margin: var(--km-space-2) 0 0;
+  font-size: var(--t-note);
+  font-weight: var(--fw-medium);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
 .dialog .cta {
   width: 100%;
-  margin-top: 4px;
+  margin-top: var(--km-form-actions);
 }
 
 .dialog .form-status {
   min-height: 0;
-  margin: 10px 0 0;
+  margin: var(--km-space-3) 0 0;
 }
 
 .dialog .form-status:empty { display: none; }
-
-.dialog .fine {
-  margin: 14px 0 0;
-}
 
 .close {
   flex: 0 0 auto;
@@ -176,7 +185,7 @@
   border: 0;
   background: transparent;
   color: var(--night);
-  font-size: 28px;
+  font-size: var(--fs-h3);
   line-height: 1;
 }
 

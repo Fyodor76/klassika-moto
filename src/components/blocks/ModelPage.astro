@@ -1,8 +1,10 @@
 ---
+import Arrow from '../ui/Arrow.astro'
 import { themeAsset } from '../../lib/assets'
-import { list, mergeProps, resolveImage, textList } from '../../lib/props'
+import { list, mergeProps, resolveImage, textList, stripArrow } from '../../lib/props'
 import { sitePath } from '../../lib/sitePath'
 import Container from '../ui/Container.astro'
+import Eyebrow from '../ui/Eyebrow.astro'
 import Section from '../ui/Section.astro'
 
 type Props = { type: string; props?: Record<string, unknown>; assetBaseUrl?: string; floors?: unknown[] }
@@ -191,7 +193,7 @@ const img = (src: string) => resolveImage(src, assetBase) || asset(src)
               data-request={String(p.requestId)}
               data-mode={requestMode}
             >
-              {requestLabel} <span aria-hidden="true">→</span>
+              {stripArrow(requestLabel)} <Arrow />
             </button>
             <a class="km-btn km-btn--ghost model-page__call" href={String(p.phoneHref)}>
               {String(p.callLabel)}
@@ -214,11 +216,13 @@ const img = (src: string) => resolveImage(src, assetBase) || asset(src)
       </div>
 
       <section class="model-page__block model-page__about" aria-labelledby="model-about-title">
+        <Eyebrow />
         <h2 id="model-about-title">{String(p.aboutTitle)}</h2>
         {aboutParagraphs.map((para) => <p>{para}</p>)}
       </section>
 
       <section class="model-page__block" aria-labelledby="model-specs-title">
+        <Eyebrow />
         <h2 id="model-specs-title">{String(p.specsTitle)}</h2>
         <div class="model-page__groups">
           {
@@ -245,6 +249,7 @@ const img = (src: string) => resolveImage(src, assetBase) || asset(src)
       {
         similar.length > 0 ? (
           <section class="model-page__block" aria-labelledby="model-similar-title">
+            <Eyebrow />
             <h2 id="model-similar-title">{String(p.similarTitle)}</h2>
             <div class="model-page__cards">
               {similar.map((item) => (
@@ -253,7 +258,7 @@ const img = (src: string) => resolveImage(src, assetBase) || asset(src)
                   <h3>{item.title}</h3>
                   <span>{item.meta}</span>
                   <div class="model-page__cost">
-                    {item.priceLabel} <span aria-hidden="true">→</span>
+                    {stripArrow(item.priceLabel)} <Arrow />
                   </div>
                 </a>
               ))}

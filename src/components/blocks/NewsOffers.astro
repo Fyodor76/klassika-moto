@@ -1,8 +1,10 @@
 ---
+import Arrow from '../ui/Arrow.astro'
 import { themeAsset } from '../../lib/assets'
-import { list, mergeProps, resolveImage } from '../../lib/props'
+import { list, mergeProps, resolveImage, stripArrow } from '../../lib/props'
 import { sitePath } from '../../lib/sitePath'
 import Container from '../ui/Container.astro'
+import Eyebrow from '../ui/Eyebrow.astro'
 import Section from '../ui/Section.astro'
 
 type Props = { type: string; props?: Record<string, unknown>; assetBaseUrl?: string; floors?: unknown[] }
@@ -84,9 +86,12 @@ const items = list<NewsItem>(p.items, defaults.items)
 >
   <Container class="moto-news__inner">
     <div class="moto-news__heading">
-      <h2 class="moto-news__title" id="moto-news-title">{String(p.title)}</h2>
+      <div>
+        <Eyebrow />
+        <h2 class="moto-news__title" id="moto-news-title">{String(p.title)}</h2>
+      </div>
       <a class="moto-news__archive" href={sitePath(String(p.archiveHref))}>
-        {String(p.archiveLabel)} <span aria-hidden="true">→</span>
+        {stripArrow(p.archiveLabel)} <Arrow />
       </a>
     </div>
     <div class="moto-news__grid">
@@ -126,7 +131,7 @@ const items = list<NewsItem>(p.items, defaults.items)
                 <div class="moto-news__footer">
                   {offer && item.price ? <strong class="moto-news__price">{item.price}</strong> : null}
                   <span class="moto-news__action">
-                    {item.action} <span aria-hidden="true">→</span>
+                    {stripArrow(item.action)} <Arrow />
                   </span>
                 </div>
               </a>

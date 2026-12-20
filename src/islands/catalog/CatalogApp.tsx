@@ -1,23 +1,20 @@
-import { useEffect, useMemo, useRef, useState, type TouchEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type TouchEvent } from 'react'
 import type { CatalogLabels, CatalogMountProps, CatalogProduct } from './types'
+import { bindProductGalleries, productCardHtml } from '../../../js/product-card.js'
 
 type SortMode = 'default' | 'price_asc' | 'price_desc'
+
+const TAB_ICONS: Record<string, string> = {
+  moto: 'images/icons/icon-moto.png',
+  atv: 'images/icons/icon-atv.png',
+  snow: 'images/icons/icon-snow.png',
+}
 
 function assetUrl(base: string, rel: string) {
   if (!rel) return ''
   if (/^https?:\/\//i.test(rel)) return rel
   const root = base.endsWith('/') ? base : `${base}/`
   return `${root}${rel.replace(/^\//, '')}`
-}
-
-/** В astro dev страницы лежат под /dev/* */
-function pageHref(href: string) {
-  const raw = String(href || '')
-  if (!raw.startsWith('/katalog')) return raw
-  if (typeof location !== 'undefined' && location.pathname.startsWith('/dev')) {
-    return `/dev${raw}`
-  }
-  return raw
 }
 
 function money(value: number | null | undefined) {
@@ -30,6 +27,24 @@ function parsePrice(raw: string) {
   if (!digits) return null
   const value = Number(digits)
   return Number.isFinite(value) ? value : null
+}
+
+function formatPriceInput(raw: string) {
+  const digits = String(raw || '').replace(/\D/g, '').replace(/^0+(?=\d)/, '')
+  if (!digits) return ''
+  return new Intl.NumberFormat('ru-RU').format(Number(digits))
+}
+
+function formatBound(value: number) {
+  return new Intl.NumberFormat('ru-RU').format(value)
+}
+
+function modelsWord(count: number) {
+  const mod10 = count % 10
+  const mod100 = count % 100
+  if (mod10 === 1 && mod100 !== 11) return 'модель'
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return 'модели'
+  return 'моделей'
 }
 
 function readQuery() {
@@ -79,6 +94,24 @@ export function CatalogApp({ assetBaseUrl, labels, products }: CatalogMountProps
     () => [...new Set(inCategory.map((item) => item.brand))].sort((a, b) => a.localeCompare(b, 'ru')),
     [inCategory],
   )
+
+  const priceBounds = useMemo(() => {
+    const prices = inCategory.map((item) => item.price).filter((price): price is number => price != null)
+    if (!prices.length) return null
+    return { min: Math.min(...prices), max: Math.max(...prices) }
+  }, [inCategory])
+
+  const draftCount = useMemo(() => {
+    const from = parsePrice(draftFrom)
+    const to = parsePrice(draftTo)
+    return inCategory.filter((item) => {
+      if (draftBrands.length && !draftBrands.includes(item.brand)) return false
+      if (from != null && (item.price == null || item.price < from)) return false
+      if (to != null && (item.price == null || item.price > to)) return false
+      if (draftStock && !item.inStock) return false
+      return true
+    }).length
+  }, [inCategory, draftBrands, draftFrom, draftTo, draftStock])
 
   const filtered = useMemo(() => {
     return inCategory.filter((item) => {
@@ -138,23 +171,58 @@ export function CatalogApp({ assetBaseUrl, labels, products }: CatalogMountProps
   }
 
   const tabsRef = useRef<HTMLDivElement>(null)
-  const [tabsMore, setTabsMore] = useState(false)
+  const [tabsFade, setTabsFade] = useState({ start: false, end: false })
 
   const syncTabsScroll = () => {
     const el = tabsRef.current
     if (!el) return
-    setTabsMore(el.scrollLeft + el.clientWidth < el.scrollWidth - 4)
-  }
-
-  const scrollTabs = () => {
-    tabsRef.current?.scrollBy({ left: tabsRef.current.clientWidth * 0.6, behavior: 'smooth' })
+    const start = el.scrollLeft > 4
+    const end = el.scrollLeft + el.clientWidth < el.scrollWidth - 4
+    setTabsFade((prev) => (prev.start === start && prev.end === end ? prev : { start, end }))
   }
 
   useEffect(() => {
+    const list = tabsRef.current
+    if (!list) return
     syncTabsScroll()
-    window.addEventListener('resize', syncTabsScroll)
-    return () => window.removeEventListener('resize', syncTabsScroll)
+    const observer = new ResizeObserver(syncTabsScroll)
+    observer.observe(list)
+    Array.from(list.children).forEach((tab) => observer.observe(tab))
+    return () => observer.disconnect()
   }, [])
+
+  useEffect(() => {
+    const list = tabsRef.current
+    const tab = list?.querySelector<HTMLElement>('[aria-selected="true"]')
+    if (!list || !tab) return
+    const fade = 36
+    const listRect = list.getBoundingClientRect()
+    const tabRect = tab.getBoundingClientRect()
+    const left = tabRect.left - listRect.left + list.scrollLeft
+    const right = tabRect.right - listRect.left + list.scrollLeft
+    let target = list.scrollLeft
+    if (left - fade < list.scrollLeft) target = left - fade
+    else if (right + fade > list.scrollLeft + list.clientWidth) target = right + fade - list.clientWidth
+    target = Math.max(0, Math.min(target, list.scrollWidth - list.clientWidth))
+    if (Math.abs(target - list.scrollLeft) < 1) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    list.scrollTo({ left: target, behavior: reduce ? 'auto' : 'smooth' })
+  }, [category])
+
+  const onTabsKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
+    event.preventDefault()
+    let index = tabs.findIndex((tab) => tab.category === category)
+    index =
+      event.key === 'Home'
+        ? 0
+        : event.key === 'End'
+          ? tabs.length - 1
+          : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length
+    const next = tabs[index].category
+    selectCategory(next)
+    tabsRef.current?.querySelector<HTMLElement>(`[data-category="${next}"]`)?.focus({ preventScroll: true })
+  }
 
   useEffect(() => {
     document.body.classList.toggle('catalog-page-locked', drawerOpen)
@@ -169,8 +237,8 @@ export function CatalogApp({ assetBaseUrl, labels, products }: CatalogMountProps
 
   const openDrawer = () => {
     setDraftBrands(brands)
-    setDraftFrom(priceFrom == null ? '' : String(priceFrom))
-    setDraftTo(priceTo == null ? '' : String(priceTo))
+    setDraftFrom(priceFrom == null ? '' : formatPriceInput(String(priceFrom)))
+    setDraftTo(priceTo == null ? '' : formatPriceInput(String(priceTo)))
     setDraftStock(inStockOnly)
     setDrawerOpen(true)
   }
@@ -219,20 +287,25 @@ export function CatalogApp({ assetBaseUrl, labels, products }: CatalogMountProps
       <section className="km-section km-section--flush km-section--cream catalog-page" aria-labelledby="catalog-page-title">
         <div className="km-container catalog-page__shell">
           <header className="catalog-page__intro">
-            <p className="km-eyebrow km-eyebrow--muted">{labels.eyebrow}</p>
+            <span className="km-eyebrow km-eyebrow--muted" aria-hidden="true"></span>
             <h1 className="km-title catalog-page__title" id="catalog-page-title">
               {labels.title}
             </h1>
             <p className="km-lead catalog-page__lead">{labels.lead}</p>
           </header>
 
-          <div className="catalog-page__tabs-wrap">
+          <div
+            className="catalog-page__tabs-wrap"
+            data-fade-start={tabsFade.start || undefined}
+            data-fade-end={tabsFade.end || undefined}
+          >
           <div
             className="catalog-page__tabs"
             role="tablist"
             aria-label={labels.tabsLabel}
             ref={tabsRef}
             onScroll={syncTabsScroll}
+            onKeyDown={onTabsKeyDown}
           >
             {tabs.map((tab, index) => {
               const selected = tab.category === category
@@ -249,21 +322,18 @@ export function CatalogApp({ assetBaseUrl, labels, products }: CatalogMountProps
                   data-category={tab.category}
                   onClick={() => selectCategory(tab.category)}
                 >
+                  <img
+                    className="catalog-page__tab-icon"
+                    src={assetUrl(assetBaseUrl, TAB_ICONS[tab.category] || TAB_ICONS.moto)}
+                    alt=""
+                    width={36}
+                    height={22}
+                  />
                   {tab.label}
                 </button>
               )
             })}
           </div>
-          {tabsMore && (
-            <button
-              type="button"
-              className="catalog-page__tabs-more"
-              aria-label="Прокрутить вкладки"
-              onClick={scrollTabs}
-            >
-              →
-            </button>
-          )}
           </div>
 
           <div className="catalog-page__toolbar">
@@ -334,7 +404,7 @@ export function CatalogApp({ assetBaseUrl, labels, products }: CatalogMountProps
             )}
           </div>
 
-          <div className="catalog-page__load" hidden={sorted.length === 0}>
+          <div className="catalog-page__load" hidden={sorted.length <= visibleLimit}>
             <button
               type="button"
               className="catalog-page__load-btn"
@@ -385,7 +455,7 @@ export function CatalogApp({ assetBaseUrl, labels, products }: CatalogMountProps
         <div className="catalog-page__drawer-body" ref={drawerBodyRef}>
           <fieldset>
             <legend>{labels.brandLegend}</legend>
-            <div>
+            <div className="catalog-page__brand-list">
               {brandOptions.map((brand) => {
                 const id = `catalog-brand-${brand}`
                 const checked = draftBrands.includes(brand)
@@ -414,23 +484,23 @@ export function CatalogApp({ assetBaseUrl, labels, products }: CatalogMountProps
               <label>
                 От
                 <input
-                  type="number"
-                  min={0}
+                  type="text"
                   inputMode="numeric"
-                  placeholder={labels.priceFromPlaceholder}
+                  autoComplete="off"
+                  placeholder={priceBounds ? formatBound(priceBounds.min) : labels.priceFromPlaceholder}
                   value={draftFrom}
-                  onChange={(event) => setDraftFrom(event.target.value)}
+                  onChange={(event) => setDraftFrom(formatPriceInput(event.target.value))}
                 />
               </label>
               <label>
                 До
                 <input
-                  type="number"
-                  min={0}
+                  type="text"
                   inputMode="numeric"
-                  placeholder={labels.priceToPlaceholder}
+                  autoComplete="off"
+                  placeholder={priceBounds ? formatBound(priceBounds.max) : labels.priceToPlaceholder}
                   value={draftTo}
-                  onChange={(event) => setDraftTo(event.target.value)}
+                  onChange={(event) => setDraftTo(formatPriceInput(event.target.value))}
                 />
               </label>
             </div>
@@ -463,7 +533,7 @@ export function CatalogApp({ assetBaseUrl, labels, products }: CatalogMountProps
             {labels.resetLabel}
           </button>
           <button type="button" className="catalog-page__apply" onClick={applyDraft}>
-            {labels.applyLabel}
+            Показать {draftCount} {modelsWord(draftCount)}
           </button>
         </div>
       </aside>
@@ -472,74 +542,17 @@ export function CatalogApp({ assetBaseUrl, labels, products }: CatalogMountProps
 }
 
 function ProductCard({ item, assetBaseUrl }: { item: CatalogProduct; assetBaseUrl: string }) {
-  const photo = assetUrl(assetBaseUrl, item.gallery?.[0] || '')
-  const mode = item.inStock ? 'inspection' : 'availability'
-  const statusLabel = item.inStock ? 'В салоне' : 'По запросу'
-  return (
-    <article className="catalog-page__card">
-      <a
-        className="catalog-page__card-main"
-        href={pageHref(item.href)}
-        data-model-link
-        aria-label={`Подробнее: ${item.title}`}
-      />
-      <div className="catalog-page__media">
-        <img
-          src={photo}
-          alt={item.title}
-          loading="lazy"
-          decoding="async"
-          data-fallback={item.fallback || undefined}
-        />
-        <span className={`catalog-page__status${item.inStock ? '' : ' catalog-page__status--wait'}`}>
-          {statusLabel}
-        </span>
-      </div>
-      <div className="catalog-page__info">
-        <div className="catalog-page__brand">{item.brand}</div>
-        <div className="catalog-page__name-row">
-          <h2 className="catalog-page__name">{item.name}</h2>
-          {item.colors?.length ? (
-            <ul className="catalog-page__colors" aria-label="Доступные цвета">
-              {item.colors.map((color) => (
-                <li
-                  key={`${item.id}-${color.hex}`}
-                  className="catalog-page__swatch"
-                  style={{ backgroundColor: color.hex }}
-                  title={color.label}
-                  aria-label={color.label}
-                />
-              ))}
-            </ul>
-          ) : null}
-        </div>
-        <dl className="catalog-page__specs">
-          {item.displacement ? (
-            <div className="catalog-page__spec">
-              <dt>Объём</dt>
-              <dd>{item.displacement}</dd>
-            </div>
-          ) : null}
-          {item.power ? (
-            <div className="catalog-page__spec">
-              <dt>Мощность</dt>
-              <dd>{item.power}</dd>
-            </div>
-          ) : null}
-        </dl>
-        <div className="catalog-page__bottom">
-          <div className="catalog-page__price">{item.priceLabel || money(item.price)}</div>
-          <button
-            className="catalog-page__inquiry"
-            type="button"
-            data-request={item.id}
-            data-mode={mode}
-            aria-label={`Заявка на ${item.title}`}
-          >
-            Заявка →
-          </button>
-        </div>
-      </div>
-    </article>
+  const ref = useRef<HTMLDivElement>(null)
+  const html = useMemo(
+    () =>
+      productCardHtml(item, {
+        imageUrl: (src: string) => assetUrl(assetBaseUrl, src),
+        titleTag: 'h2',
+      }),
+    [item, assetBaseUrl],
   )
+  useEffect(() => {
+    bindProductGalleries(ref.current)
+  }, [html])
+  return <div ref={ref} className="product-slot" dangerouslySetInnerHTML={{ __html: html }} />
 }

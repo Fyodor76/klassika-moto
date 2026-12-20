@@ -14,30 +14,26 @@
   grid-template-columns: minmax(0, 46%) minmax(0, 54%);
   align-items: center;
   min-height: calc(100svh - var(--nav) - 92px);
-  gap: 12px;
+  gap: var(--km-space-3);
 }
 
 .hero .eyebrow {
-  color: #d9d8d2;
-}
-
-.hero .eyebrow::before {
   background: var(--red);
 }
 
 .hero-sub {
   max-width: 460px;
-  margin: 0 0 28px;
+  margin: 0 0 var(--km-space-6);
   color: #c5cbc9;
-  font-size: 16px;
-  line-height: 1.65;
+  font-size: var(--t-intro);
+  line-height: var(--lh-body);
 }
 
 .hero-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 22px;
+  gap: var(--km-space-5);
 }
 
 .hero-stage {
@@ -92,7 +88,7 @@
   top: 4%;
   right: 0;
   color: rgba(255, 255, 255, 0.08);
-  font-family: Oswald, Arial, sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(90px, 12vw, 150px);
   line-height: 1;
 }
@@ -101,19 +97,19 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--km-space-4);
   width: min(1180px, calc(100% - 40px));
   margin: 0 auto;
-  padding: 16px 0 22px;
+  padding: var(--km-space-4) 0 var(--km-space-5);
   border-top: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 .hero-meter {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-size: 12px;
-  font-weight: 800;
+  gap: var(--km-space-3);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-black);
 }
 
 .metertrack {
@@ -134,21 +130,27 @@
 .hero-scroll {
   margin: 0;
   color: #b7bebd;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  font-size: var(--t-label);
+  font-weight: var(--fw-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
 }
 
-.hero-switch { display: flex; gap: 8px; }
+.hero-switch { display: flex; gap: var(--km-space-2); }
 
 .arrow {
+  display: grid;
+  place-items: center;
   width: 44px;
   height: 44px;
+  padding: 0;
   border: 1px solid rgba(255, 255, 255, 0.45);
   background: transparent;
   color: #fff;
-  font-size: 20px;
+}
+
+.arrow svg {
+  display: block;
 }
 
 .arrow:hover { background: var(--red); border-color: var(--red); }

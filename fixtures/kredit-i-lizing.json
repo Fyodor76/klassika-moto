@@ -1,28 +1,39 @@
 {
   "themeId": "klassika-moto",
-  "site": { "id": "local", "clientId": "local-client", "domain": "localhost" },
-  "page": { "id": "kredit-i-lizing", "uri": "/kredit-i-lizing" },
+  "site": {
+    "id": "local",
+    "clientId": "local-client",
+    "domain": "localhost"
+  },
+  "page": {
+    "id": "kredit-i-lizing",
+    "uri": "/kredit-i-lizing"
+  },
   "seo": {
     "title": "Кредит и лизинг — Классика Мото",
     "description": "Программы рассрочки и кредитования мототехники: условия, преимущества и ответы на вопросы."
   },
   "assetBaseUrl": "/",
   "floors": [
-    { "id": "nav", "type": "site_nav", "props": {} },
-    { "id": "credit", "type": "credit_page", "props": {} },
     {
-      "id": "consult",
-      "type": "consult_form",
-      "props": {
-        "variant": "2",
-        "eyebrow": "КРЕДИТ И ЛИЗИНГ",
-        "title": "Уточните условия",
-        "text": "Оставьте контакты — расскажем о доступных программах и поможем с заявкой.",
-        "wishPlaceholder": "Вопрос по кредиту или лизингу",
-        "formTitle": ""
-      }
+      "id": "nav",
+      "type": "site_nav",
+      "props": {}
     },
-    { "id": "footer", "type": "site_footer", "props": {} },
-    { "id": "chrome", "type": "site_chrome", "props": {} }
+    {
+      "id": "credit",
+      "type": "credit_page",
+      "props": {}
+    },
+    {
+      "id": "footer",
+      "type": "site_footer",
+      "props": {}
+    },
+    {
+      "id": "chrome",
+      "type": "site_chrome",
+      "props": {}
+    }
   ]
 }

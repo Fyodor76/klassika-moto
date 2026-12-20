@@ -7,8 +7,6 @@
     { "key": "eyebrow", "type": "input", "label": "Надпись (eyebrow)" },
     { "key": "title", "type": "input", "label": "Заголовок" },
     { "key": "lead", "type": "textarea", "label": "Лид" },
-    { "key": "catalogLabel", "type": "input", "label": "Ссылка на каталог" },
-    { "key": "catalogHref", "type": "input", "label": "Адрес каталога" },
     {
       "key": "items",
       "type": "pack",
@@ -17,6 +15,7 @@
         { "key": "href", "type": "input", "label": "Ссылка" },
         { "key": "title", "type": "input", "label": "Заголовок" },
         { "key": "text", "type": "textarea", "label": "Описание" },
+        { "key": "category", "type": "input", "label": "Рубрика" },
         { "key": "dateLabel", "type": "input", "label": "Дата (отображение)" },
         { "key": "datetime", "type": "input", "label": "Дата (YYYY-MM-DD)" },
         { "key": "action", "type": "input", "label": "Текст действия" },
@@ -36,11 +35,10 @@
     "eyebrow": "Новости / Классика Мото",
     "title": "Новости",
     "lead": "Поступления мототехники, новые марки и события нашего салона в Санкт-Петербурге.",
-    "catalogLabel": "Смотреть каталог",
-    "catalogHref": "/katalog",
     "items": [
       {
         "href": "/novosti/tavrida-novyj-brend-v-klassika-moto",
+        "category": "Новый бренд",
         "title": "«Таврида» в «Классика Мото»",
         "text": "Рассказываем о новой марке мототехники, представленной в нашем салоне.",
         "dateLabel": "03.11.2026",
@@ -53,6 +51,7 @@
       },
       {
         "href": "/novosti/qjmotor-skoro-v-klassika-moto",
+        "category": "Новости салона",
         "title": "«Классика Мото» — дилер QJMOTOR",
         "text": "Знакомимся с модельным рядом марки и готовимся к новым поступлениям.",
         "dateLabel": "17.09.2026",
@@ -65,6 +64,7 @@
       },
       {
         "href": "/novosti/motocikly-honda-v-nalichii",
+        "category": "В наличии",
         "title": "Мотоциклы Honda в наличии",
         "text": "Информация о моделях Honda, доступных для знакомства в мотосалоне.",
         "dateLabel": "03.11.2025",
@@ -77,6 +77,7 @@
       },
       {
         "href": "/novosti/obnovlenie-ekspozicii-salona",
+        "category": "Мотосалон",
         "title": "Обновление экспозиции мотосалона",
         "text": "Новая расстановка техники в шоуруме и возможность посмотреть модели вблизи.",
         "dateLabel": "15.10.2025",
@@ -89,6 +90,7 @@
       },
       {
         "href": "/novosti/kvadrocikly-dlya-zagorodnyh-marshrutov",
+        "category": "Квадроциклы",
         "title": "Квадроциклы для загородных маршрутов",
         "text": "На что обратить внимание при знакомстве с утилитарной техникой.",
         "dateLabel": "25.09.2025",
@@ -101,6 +103,7 @@
       },
       {
         "href": "/novosti/podgotovka-k-zimnemu-sezonu",
+        "category": "Снегоходы",
         "title": "Подготовка к зимнему сезону",
         "text": "Коротко о подборе снегохода и вопросах, которые стоит обсудить перед покупкой.",
         "dateLabel": "08.09.2025",

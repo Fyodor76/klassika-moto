@@ -2,21 +2,21 @@
 .salon-inner {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 48px;
+  gap: var(--km-space-8);
   align-items: start;
 }
 
 .salon {
-  padding: 84px 0 32px;
+  padding: var(--km-section-y) 0;
   background: var(--cream);
   color: var(--night);
 }
 
 .salon-copy h2 {
-  margin: 0 0 14px;
+  margin: 0 0 var(--km-space-5);
 }
 
-.salon p { color: #5f5b55; }
+.salon p { color: var(--c-text-muted); }
 
 .salon-photo-wrap {
   height: 100%;
@@ -32,23 +32,37 @@
   background: var(--soft);
 }
 
-.salon-address,
-.salon-hours {
-  margin: 0 0 10px;
-  color: var(--night);
-  font-weight: 700;
+.salon .salon-address,
+.salon .salon-hours,
+.salon .salon-note {
+  max-width: 38ch;
+  font-family: var(--font-body);
+  font-size: var(--t-lead);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+}
+
+.salon .salon-address {
+  margin: 0 0 var(--km-space-1);
+  color: var(--c-text);
+}
+
+.salon .salon-hours {
+  margin: 0;
+  color: var(--c-text-muted);
 }
 
 .salon-phone {
   display: inline-block;
-  margin: 8px 0 0;
+  margin: var(--km-space-5) 0 0;
   color: var(--night);
-  font-family: Oswald, Arial, sans-serif;
-  font-size: clamp(32px, 3.4vw, 42px);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+  font-family: var(--font-display);
+  font-size: var(--fs-phone);
+  font-weight: var(--fw-heading);
+  letter-spacing: var(--ls-heading);
+  line-height: var(--lh-title);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .salon-phone:hover { color: var(--red); }
@@ -58,11 +72,9 @@
   outline-offset: 4px;
 }
 
-.salon-note {
-  margin: 12px 0 22px;
-  max-width: 34ch;
-  color: #5f5b55;
-  font-size: 15px;
+.salon .salon-note {
+  margin: var(--km-space-2) 0 var(--km-space-5);
+  color: var(--c-text-muted);
 }
 
 .salon-route {
@@ -72,4 +84,40 @@
 .salon-route:focus-visible {
   outline: 2px solid var(--red);
   outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .salon-inner {
+    gap: var(--km-space-5);
+  }
+
+  .salon-photo-wrap,
+  .salon-photo {
+    min-height: 0;
+  }
+
+  .salon-photo-wrap {
+    aspect-ratio: 16 / 10;
+  }
+
+  .salon-copy h2 {
+    margin-bottom: var(--km-space-4);
+  }
+
+  .salon .salon-address {
+    margin-bottom: var(--km-space-1);
+  }
+
+  .salon .salon-hours {
+    margin-bottom: var(--km-space-5);
+  }
+
+  .salon-phone {
+    margin-top: 0;
+    margin-bottom: var(--km-space-2);
+  }
+
+  .salon .salon-note {
+    margin: 0 0 var(--km-space-5);
+  }
 }

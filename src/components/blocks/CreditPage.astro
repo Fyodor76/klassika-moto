@@ -1,5 +1,7 @@
 ---
-import { list, mergeProps, textList } from '../../lib/props'
+import Arrow from '../ui/Arrow.astro'
+import { list, mergeProps, textList, stripArrow } from '../../lib/props'
+import { sitePath } from '../../lib/sitePath'
 import Button from '../ui/Button.astro'
 import Container from '../ui/Container.astro'
 import Eyebrow from '../ui/Eyebrow.astro'
@@ -27,8 +29,10 @@ const defaults = {
   eyebrow: 'Покупателям / Финансирование',
   title: 'Кредит и лизинг',
   lead: 'Рассрочка и кредит на мототехнику. Сравните примеры условий, актуальные программы уточнит специалист.',
-  ctaLabel: 'Получить консультацию ↗',
-  ctaHref: '#consult',
+  ctaLabel: 'Получить консультацию',
+  ctaHref: '',
+  consultLead: 'Оставьте номер телефона — расскажем о доступных программах и поможем с заявкой.',
+  consultComment: 'Вопрос по кредиту или лизингу',
   legalNote:
     'Программы не являются публичной офертой. Актуальные ставки, сроки и условия уточняйте у банков-партнёров перед оформлением.',
   leasingNote:
@@ -36,7 +40,7 @@ const defaults = {
   benefitsEyebrow: 'Как устроено',
   benefitsTitle: 'Оформление без лишних поездок',
   benefitsText: 'Заявку можно подать дистанционно. Мы поможем разобраться с условиями для выбранной техники.',
-  phoneLinkLabel: 'Позвонить в салон ↗',
+  phoneLinkLabel: 'Позвонить в салон',
   phoneHref: 'tel:+78123369888',
   benefits: [
     'Официальные программы рассрочки и кредитования без комиссии со стороны мотосалона.',
@@ -52,6 +56,7 @@ const defaults = {
     'Поддержку продаж в кредит и лизинг на исходной странице осуществляет TAMIN Sport (ООО «Тамингрупп») совместно с Банк ВТБ (ПАО), АО «ОТП Банк», АО «Кредит Европа Банк (Россия)» и ООО БАНК ОРАНЖЕВЫЙ. Указанные условия: возраст от 18 до 70 лет на дату погашения кредита, стаж на текущем месте работы не менее трёх месяцев, аннуитетные платежи. Банк вправе отказать в выдаче кредита. Перечень банков, ставки и условия требуют проверки перед публикацией.',
   faqEyebrow: 'Вопросы и ответы',
   faqTitle: 'Частые вопросы',
+  faqLead: 'Ответы об оформлении кредита и рассрочки.',
   programs: [
     {
       title: 'Рассрочка',
@@ -114,6 +119,8 @@ const p = mergeProps(defaults, Astro.props.props)
 const programs = list<Program>(p.programs, defaults.programs)
 const benefits = textList(p.benefits, defaults.benefits)
 const faq = list<FaqItem>(p.faq, defaults.faq)
+const ctaHref = String(p.ctaHref ?? '').trim()
+const ctaOpensDialog = !ctaHref || ctaHref === '#consult'
 ---
 
 <div class="credit-page" data-block="credit_page" aria-labelledby="credit-title">
@@ -122,10 +129,23 @@ const faq = list<FaqItem>(p.faq, defaults.faq)
       <div class="credit-page__intro-top">
         <div>
           <Eyebrow>{String(p.eyebrow)}</Eyebrow>
-          <PageTitle id="credit-title" variant="display">{String(p.title)}</PageTitle>
+          <PageTitle id="credit-title">{String(p.title)}</PageTitle>
           <Lead>{String(p.lead)}</Lead>
         </div>
-        <Button href={String(p.ctaHref)} variant="solid">{String(p.ctaLabel)}</Button>
+        {
+          ctaOpensDialog ? (
+            <Button
+              variant="solid"
+              dataOpenConsult
+              dataConsultLead={String(p.consultLead)}
+              dataConsultComment={String(p.consultComment)}
+            >
+              {stripArrow(p.ctaLabel)} <Arrow />
+            </Button>
+          ) : (
+            <Button href={sitePath(ctaHref)} variant="solid">{stripArrow(p.ctaLabel)} <Arrow /></Button>
+          )
+        }
       </div>
     </Container>
   </Section>
@@ -167,9 +187,9 @@ const faq = list<FaqItem>(p.faq, defaults.faq)
       <Grid cols="split-benefits" gap="lg">
         <div>
           <Eyebrow>{String(p.benefitsEyebrow)}</Eyebrow>
-          <PageTitle as="h2">{String(p.benefitsTitle)}</PageTitle>
+          <PageTitle as="h2" variant="section">{String(p.benefitsTitle)}</PageTitle>
           <p class="credit-page__benefits-text">{String(p.benefitsText)}</p>
-          <Button href={String(p.phoneHref)} variant="text">{String(p.phoneLinkLabel)}</Button>
+          <Button href={String(p.phoneHref)} variant="text">{stripArrow(p.phoneLinkLabel)} <Arrow out /></Button>
         </div>
         <ol class="credit-page__benefits-list">
           {benefits.map((item) => <li>{item}</li>)}
@@ -187,12 +207,13 @@ const faq = list<FaqItem>(p.faq, defaults.faq)
     </Container>
   </Section>
 
-  <Section tone="night" pad="tight" class="credit-page__faq">
+  <Section tone="cream" pad="flush" class="credit-page__faq">
     <Container>
       <Grid cols="split-faq" gap="lg">
         <div>
-          <Eyebrow variant="light">{String(p.faqEyebrow)}</Eyebrow>
-          <PageTitle as="h2">{String(p.faqTitle)}</PageTitle>
+          <Eyebrow variant="muted">{String(p.faqEyebrow)}</Eyebrow>
+          <PageTitle as="h2" variant="section" class="credit-page__faq-title">{String(p.faqTitle)}</PageTitle>
+          <p class="credit-page__faq-lead">{String(p.faqLead)}</p>
         </div>
         <div class="credit-page__faq-list">
           {
@@ -200,7 +221,7 @@ const faq = list<FaqItem>(p.faq, defaults.faq)
               <details>
                 <summary>
                   {item.question}
-                  <span aria-hidden="true">+</span>
+                  <span class="credit-page__faq-mark" aria-hidden="true"></span>
                 </summary>
                 <p>{item.answer}</p>
               </details>

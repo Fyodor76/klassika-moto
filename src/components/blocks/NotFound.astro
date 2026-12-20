@@ -55,13 +55,13 @@ const supportLinks = list<SupportLink>(p.supportLinks, defaults.supportLinks)
       <div class="km-actions not-found__actions" aria-label="Основные переходы">
         <Button href={sitePath(String(p.primaryHref))} variant="solid" class="not-found__btn">
           {String(p.primaryLabel)}
-          <svg viewBox="0 0 24 24" aria-hidden="true"
+          <svg class="km-arrow" viewBox="0 0 24 24" aria-hidden="true"
             ><path d="M5 12h14M13 6l6 6-6 6"></path></svg
           >
         </Button>
         <Button href={sitePath(String(p.secondaryHref))} variant="ghost" class="not-found__btn">
           {String(p.secondaryLabel)}
-          <svg viewBox="0 0 24 24" aria-hidden="true"
+          <svg class="km-arrow" viewBox="0 0 24 24" aria-hidden="true"
             ><path d="M5 12h14M13 6l6 6-6 6"></path></svg
           >
         </Button>

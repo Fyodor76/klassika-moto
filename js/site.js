@@ -7,6 +7,7 @@ import {
   SLIDES,
 } from './data/index.js'
 import './page-progress.js'
+import { bindProductGalleries, productCardHtml } from './product-card.js'
 
 const state = {
   category: "moto",
@@ -138,6 +139,7 @@ function clearPriceError() {
   if (!error) return;
   error.hidden = true;
   error.textContent = "";
+  ["filter-price-from", "filter-price-to"].forEach((id) => $(id)?.removeAttribute("aria-invalid"));
 }
 
 function setFiltersOpen(open, options) {
@@ -219,6 +221,7 @@ function applyFiltersFromForm() {
     const error = $("filter-price-error");
     error.hidden = false;
     error.textContent = "Цена «от» не может быть выше цены «до».";
+    ["filter-price-from", "filter-price-to"].forEach((id) => $(id)?.setAttribute("aria-invalid", "true"));
     setFiltersOpen(true);
     $("filter-price-from").focus();
     return false;
@@ -232,113 +235,11 @@ function applyFiltersFromForm() {
   return true;
 }
 
-function stockLabel(item) {
-  return item.inStock ? "В наличии" : "По запросу";
-}
-
-function galleryHtml(item) {
-  const fallback = item.fallback ? ` data-fallback="${esc(item.fallback)}"` : "";
-  return item.gallery.map((src, index) => (
-    `<img src="${esc(src)}" alt="${esc(item.title)}, ракурс ${index + 1}" loading="${index === 0 ? "eager" : "lazy"}" decoding="async" aria-hidden="${index === 0 ? "false" : "true"}"${fallback}${index === 0 ? ' class="is-active"' : ""}>`
-  )).join("");
-}
-
-function pageHref(href) {
-  const raw = String(href || "");
-  if (!raw.startsWith("/katalog")) return raw;
-  if (typeof location !== "undefined" && location.pathname.startsWith("/dev")) {
-    return `/dev${raw}`;
-  }
-  return raw;
-}
-
-function colorsHtml(item, className = "product-colors") {
-  if (!Array.isArray(item.colors) || !item.colors.length) return "";
-  const swatches = item.colors
-    .map(
-      (color) =>
-        `<li class="color-swatch" style="background:${esc(color.hex)}" title="${esc(color.label)}" aria-label="${esc(color.label)}"></li>`,
-    )
-    .join("");
-  return `<ul class="${className}" aria-label="Доступные цвета">${swatches}</ul>`;
-}
-
-function cardHtml(item) {
-  const mode = item.inStock ? "inspection" : "availability";
-  const requestLabel = item.inStock ? "Договориться об осмотре" : "Уточнить наличие";
-  const ctaClass = item.inStock ? "product-cta" : "product-cta product-cta--ghost";
-  const total = String(item.gallery.length).padStart(2, "0");
-  const scale = item.photoScale || 1;
-  const galleryNav = item.gallery.length > 1
-    ? `<div class="product-gallery-bar">
-        <button class="product-gallery-nav" type="button" data-gallery-prev aria-label="Предыдущее фото">←</button>
-        <span class="product-angle" aria-hidden="true">01 / ${total}</span>
-        <button class="product-gallery-nav" type="button" data-gallery-next aria-label="Следующее фото">→</button>
-      </div>`
-    : `<span class="product-angle product-angle--solo" aria-hidden="true">01 / ${total}</span>`;
-  return `<article class="product">
-    <div class="product-media" data-gallery style="--photo-scale: ${scale}" role="group" aria-label="Фото ${esc(item.title)}">
-      ${galleryHtml(item)}
-      <span class="stock ${item.inStock ? "in" : "wait"}">${stockLabel(item)}</span>
-      ${galleryNav}
-    </div>
-    <div class="product-name-row">
-      <h3><a href="${esc(pageHref(item.href))}" data-model-link>${esc(item.title)}</a></h3>
-      ${colorsHtml(item)}
-    </div>
-    <dl class="product-specs">
-      <div><dt>Объём</dt><dd>${esc(item.displacement)}</dd></div>
-      <div><dt>Мощность</dt><dd>${esc(item.power)}</dd></div>
-    </dl>
-    <p class="price">${esc(item.priceLabel)}</p>
-    <div class="product-actions">
-      <button class="${ctaClass}" type="button" data-request="${esc(item.id)}" data-mode="${mode}">${requestLabel}<span aria-hidden="true">→</span></button>
-    </div>
-  </article>`;
-}
-
 function syncCopy() {
   const copy = COPY[state.category];
-  $("catalog-kicker").textContent = copy.kicker;
   $("catalog-title").textContent = copy.title;
   document.querySelectorAll(".type-tab").forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.category === state.category));
-  });
-}
-
-function bindGalleries(root) {
-  root.querySelectorAll("[data-gallery]").forEach((media) => {
-    const images = [...media.querySelectorAll("img")];
-    const angle = media.querySelector(".product-angle");
-    const prev = media.querySelector("[data-gallery-prev]");
-    const next = media.querySelector("[data-gallery-next]");
-    if (images.length < 2) return;
-    let current = 0;
-
-    const show = (index) => {
-      current = (index + images.length) % images.length;
-      images.forEach((image, imageIndex) => {
-        const active = imageIndex === current;
-        image.classList.toggle("is-active", active);
-        image.setAttribute("aria-hidden", String(!active));
-      });
-      if (angle) {
-        angle.textContent = `${String(current + 1).padStart(2, "0")} / ${String(images.length).padStart(2, "0")}`;
-      }
-    };
-
-    prev?.addEventListener("click", (event) => {
-      event.stopPropagation();
-      show(current - 1);
-    });
-    next?.addEventListener("click", (event) => {
-      event.stopPropagation();
-      show(current + 1);
-    });
-    media.addEventListener("click", (event) => {
-      if (event.target.closest(".product-gallery-nav")) return;
-      show(current + 1);
-    });
   });
 }
 
@@ -355,7 +256,7 @@ function paintCatalog() {
   const emptyReset = $("empty-reset");
   const filtersActive = activeFilterCount() > 0;
 
-  grid.innerHTML = items.map(cardHtml).join("");
+  grid.innerHTML = items.map((item) => productCardHtml(item)).join("");
   grid.hidden = items.length === 0;
   empty.hidden = items.length > 0;
 
@@ -371,7 +272,7 @@ function paintCatalog() {
     }
   }
 
-  bindGalleries(document);
+  bindProductGalleries(grid);
 }
 
 function render(options) {
@@ -484,7 +385,7 @@ function bindShowcase() {
 
 function renderBrandMarquee() {
   const track = $("brand-track");
-  if (!track) return;
+  if (!track || track.children.length) return;
 
   const copies = [0, 1].map((copy) =>
     MARQUEE_BRANDS.map((brand) => `
@@ -505,12 +406,96 @@ function renderBrandMarquee() {
   track.innerHTML = copies.join("");
 }
 
+function bindBrandMarquee() {
+  const viewport = document.querySelector("[data-brands-marquee]");
+  const track = $("brand-track");
+  if (!viewport || !track) return;
+
+  const SPEED = 40;
+  const RESUME_DELAY = 1800;
+  let pos = viewport.scrollLeft;
+  let last = 0;
+  let frame = 0;
+  let visible = false;
+  let holding = false;
+  let resumeTimer = 0;
+
+  const half = () => track.scrollWidth / 2;
+  const wrap = () => {
+    const h = half();
+    if (h <= viewport.clientWidth) return;
+    if (pos >= h) pos -= h;
+    else if (pos < 0) pos += h;
+  };
+
+  const tick = (now) => {
+    frame = 0;
+    if (!running()) return;
+    const dt = last ? Math.min(now - last, 64) : 0;
+    last = now;
+    pos += (SPEED * dt) / 1000;
+    wrap();
+    viewport.scrollLeft = pos;
+    frame = requestAnimationFrame(tick);
+  };
+
+  const running = () => visible && !holding && !document.hidden;
+  const start = () => {
+    if (frame || !running()) return;
+    last = 0;
+    pos = viewport.scrollLeft;
+    frame = requestAnimationFrame(tick);
+  };
+  const stop = () => {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+  };
+
+  const hold = () => {
+    holding = true;
+    clearTimeout(resumeTimer);
+    stop();
+  };
+  const release = () => {
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(() => {
+      holding = false;
+      start();
+    }, RESUME_DELAY);
+  };
+
+  viewport.addEventListener("pointerdown", hold);
+  viewport.addEventListener("touchstart", hold, { passive: true });
+  viewport.addEventListener("wheel", () => { hold(); release(); }, { passive: true });
+  ["pointerup", "pointercancel", "touchend", "touchcancel", "mouseleave"].forEach((type) => {
+    viewport.addEventListener(type, () => { if (holding) release(); }, { passive: true });
+  });
+  viewport.addEventListener("scroll", () => {
+    if (frame) return;
+    pos = viewport.scrollLeft;
+    const before = pos;
+    wrap();
+    if (pos !== before) viewport.scrollLeft = pos;
+  }, { passive: true });
+
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible) start();
+    else stop();
+  }).observe(viewport);
+  document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+  track.querySelectorAll("img").forEach((img) => {
+    if (!img.complete) img.addEventListener("load", () => { pos = viewport.scrollLeft; }, { once: true });
+  });
+}
+
 function openDialogShell() {
   $("dialog-status").textContent = "";
   const requestForm = $("request-form");
   if (requestForm?.classList.contains("is-sent")) requestForm.reset();
   clearFormSuccess(requestForm);
   setFieldError($("dialog-phone"), $("dialog-phone-error"), "");
+  if ($("dialog-consent")) setFieldError($("dialog-consent"), $("dialog-consent-error"), "");
   const dialog = $("request-dialog");
   dialog.classList.remove("is-closing");
   dialog.showModal();
@@ -546,6 +531,7 @@ function openConsult(trigger) {
   returnFocus = trigger || null;
   $("dialog-title").textContent = "Получить консультацию";
   $("dialog-lead").textContent =
+    trigger?.dataset?.consultLead ||
     "Оставьте номер телефона — менеджер свяжется с вами и поможет с выбором техники.";
   const choice = $("dialog-choice");
   if (choice) {
@@ -553,7 +539,7 @@ function openConsult(trigger) {
     choice.hidden = true;
   }
   $("dialog-comment-label").textContent = "Комментарий (необязательно)";
-  $("dialog-comment").placeholder = "Марка, тип техники, бюджет или вопрос";
+  $("dialog-comment").placeholder = trigger?.dataset?.consultComment || "Марка, тип техники, бюджет или вопрос";
   $("dialog-submit").textContent = "Получить консультацию";
   openDialogShell();
 }
@@ -597,6 +583,12 @@ function validPhone(input, error) {
   const ok = phoneNational(input.value).length === 10;
   setFieldError(input, error, ok ? "" : "Укажите телефон полностью.");
   return ok;
+}
+
+function validConsent(input, error) {
+  if (!input || !error) return true;
+  setFieldError(input, error, input.checked ? "" : "Нужно согласие на обработку персональных данных.");
+  return input.checked;
 }
 
 async function mockSend(button) {
@@ -648,10 +640,11 @@ function resetForm(form) {
 function bindForms() {
   $("request-form")?.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (!validPhone($("dialog-phone"), $("dialog-phone-error"))) {
-      $("dialog-phone").focus();
-      return;
-    }
+    const phoneOk = validPhone($("dialog-phone"), $("dialog-phone-error"));
+    const consentOk = validConsent($("dialog-consent"), $("dialog-consent-error"));
+    if (!phoneOk) $("dialog-phone").focus();
+    else if (!consentOk) $("dialog-consent").focus();
+    if (!phoneOk || !consentOk) return;
     const form = event.target;
     const phone = $("dialog-phone").value.trim();
     const mode = returnFocus?.mode;
@@ -671,10 +664,10 @@ function bindForms() {
   $("consult-form")?.addEventListener("submit", async (event) => {
     event.preventDefault();
     const phoneOk = validPhone($("consult-phone"), $("consult-phone-error"));
-    if (!phoneOk) {
-      $("consult-phone").focus();
-      return;
-    }
+    const consentOk = validConsent($("consult-consent"), $("consult-consent-error"));
+    if (!phoneOk) $("consult-phone").focus();
+    else if (!consentOk) $("consult-consent").focus();
+    if (!phoneOk || !consentOk) return;
     const form = event.target;
     const phone = $("consult-phone").value.trim();
     await mockSend(form.querySelector(".consult-submit"));
@@ -715,7 +708,7 @@ function bindForms() {
     });
   };
   if (consultRoot) {
-    setConsultVariant(consultRoot.getAttribute("data-consult-variant") || "2");
+    setConsultVariant(consultRoot.getAttribute("data-consult-variant") || "night");
   }
   consultVariantBtns?.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -788,8 +781,11 @@ function bindForms() {
       if (error) setFieldError($(id), error, "");
     });
   });
-  $("subscribe-consent")?.addEventListener("change", () => {
-    setFieldError($("subscribe-consent"), $("subscribe-consent-error"), "");
+  ["subscribe-consent", "dialog-consent", "consult-consent"].forEach((id) => {
+    $(id)?.addEventListener("change", () => {
+      const error = $(id + "-error");
+      if (error) setFieldError($(id), error, "");
+    });
   });
   document.querySelector(".footer-subscribe-policy")?.addEventListener("click", (event) => {
     event.stopPropagation();
@@ -1005,7 +1001,7 @@ function markCurrentNav() {
     return devToProd[cleaned] || cleaned;
   };
   const current = normalize(pageUri);
-  document.querySelectorAll("#navlinks a[data-nav-href]").forEach((link) => {
+  document.querySelectorAll("#navlinks a[data-nav-href], .footer-top nav a[href]").forEach((link) => {
     const href = normalize(link.getAttribute("data-nav-href") || link.getAttribute("href") || "");
     if (href === current) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
@@ -1165,42 +1161,6 @@ function initCatalogPage() {
     return list;
   };
 
-  const card = (item) => {
-    const statusClass = item.inStock ? "" : " catalog-page__status--wait";
-    const statusLabel = item.inStock ? "В салоне" : "По запросу";
-    const photo = item.gallery?.[0] || "";
-    const mode = item.inStock ? "inspection" : "availability";
-    return `<article class="catalog-page__card">
-      <a class="catalog-page__card-main" href="${esc(item.href)}" data-model-link aria-label="Подробнее: ${esc(item.title)}"></a>
-      <div class="catalog-page__media">
-        <img src="${esc(photo)}" alt="${esc(item.title)}" loading="lazy" decoding="async"${item.fallback ? ` data-fallback="${esc(item.fallback)}"` : ""}>
-        <span class="catalog-page__status${statusClass}">${statusLabel}</span>
-      </div>
-      <div class="catalog-page__info">
-        <div class="catalog-page__brand">${esc(item.brand)}</div>
-        <div class="catalog-page__name-row">
-          <h2 class="catalog-page__name">${esc(item.name)}</h2>
-          ${Array.isArray(item.colors) && item.colors.length
-            ? `<ul class="catalog-page__colors" aria-label="Доступные цвета">${item.colors
-                .map(
-                  (color) =>
-                    `<li class="catalog-page__swatch" style="background-color:${esc(color.hex)}" title="${esc(color.label)}" aria-label="${esc(color.label)}"></li>`,
-                )
-                .join("")}</ul>`
-            : ""}
-        </div>
-        <div class="catalog-page__specs">
-          <span class="catalog-page__spec">${esc(item.displacement)}</span>
-          <span class="catalog-page__spec">${esc(item.power)}</span>
-        </div>
-        <div class="catalog-page__bottom">
-          <div class="catalog-page__price">${esc(item.priceLabel || money(item.price))}</div>
-          <button class="catalog-page__inquiry" type="button" data-request="${esc(item.id)}" data-mode="${mode}" aria-label="Заявка на ${esc(item.title)}">Заявка →</button>
-        </div>
-      </div>
-    </article>`;
-  };
-
   const renderChips = () => {
     const box = $("catalog-active-chips");
     if (!box) return;
@@ -1276,7 +1236,11 @@ function initCatalogPage() {
     if (!items.length) {
       grid.innerHTML = emptyTpl ? emptyTpl.innerHTML : "";
     } else {
-      grid.innerHTML = items.slice(0, page.visibleLimit).map(card).join("");
+      grid.innerHTML = items
+        .slice(0, page.visibleLimit)
+        .map((item) => productCardHtml(item, { titleTag: "h2" }))
+        .join("");
+      bindProductGalleries(grid);
     }
 
     const count = $("catalog-result-count");
@@ -1286,7 +1250,7 @@ function initCatalogPage() {
     const loaded = $("catalog-loaded-count");
     const loadWrap = $("catalog-load-wrap");
     if (loadMore) loadMore.hidden = items.length <= page.visibleLimit;
-    if (loadWrap) loadWrap.hidden = items.length === 0;
+    if (loadWrap) loadWrap.hidden = items.length <= page.visibleLimit;
     if (loaded) {
       loaded.textContent = items.length
         ? `Показано ${Math.min(items.length, page.visibleLimit)} из ${items.length}`
@@ -1410,8 +1374,33 @@ function initCatalogPage() {
   return true;
 }
 
+/* Яндекс-виджет меряет iframe один раз при загрузке и не перестраивается,
+   поэтому при заметной смене размера перезагружаем его. */
+function bindMapFrames() {
+  if (typeof ResizeObserver === "undefined") return;
+  for (const frame of document.querySelectorAll(".contacts-page__map iframe")) {
+    let loadedSize = null;
+    let timer = 0;
+    const size = () => ({ w: Math.round(frame.clientWidth), h: Math.round(frame.clientHeight) });
+    frame.addEventListener("load", () => {
+      loadedSize = size();
+    });
+    new ResizeObserver(() => {
+      if (!loadedSize) return;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const next = size();
+        if (Math.abs(next.w - loadedSize.w) < 24 && Math.abs(next.h - loadedSize.h) < 24) return;
+        loadedSize = null;
+        frame.src = frame.src;
+      }, 300);
+    }).observe(frame);
+  }
+}
+
 if (!PROMO_ACTIVE) $("promo-card")?.remove();
 renderBrandMarquee();
+bindMapFrames();
 bindShowcase();
 bindForms();
 bindDialog();
@@ -1594,7 +1583,7 @@ async function mountReactCatalog() {
   const root = document.querySelector("[data-catalog-react-root]");
   if (!root) return false;
   try {
-    const mod = await import("./islands/catalog.js");
+    const mod = await import(`./islands/catalog.js${new URL(import.meta.url).search}`);
     const mount = mod.mountCatalog || mod.default;
     mount(root);
     root.removeAttribute("aria-busy");

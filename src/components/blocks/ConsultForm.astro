@@ -9,7 +9,7 @@ type Props = { type: string; props?: Record<string, unknown>; assetBaseUrl?: str
 const asset = (rel: string) => themeAsset(Astro.props.assetBaseUrl, rel)
 
 const defaults = {
-  variant: '2',
+  variant: 'night',
   eyebrow: 'ПОДБОР ТЕХНИКИ',
   title: 'Помочь выбрать технику?',
   text: 'Расскажите, где планируете ездить и на какой бюджет рассчитываете. Подскажем подходящие модели и наличие в салоне.',
@@ -25,7 +25,8 @@ const defaults = {
   wishLabel: 'Комментарий',
   wishPlaceholder: 'Ваши пожелания (марка, тип техники, бюджет)',
   submitLabel: 'Получить консультацию',
-  policyLabel: 'Политика конфиденциальности',
+  consentLabel: 'Согласен на обработку персональных данных на условиях',
+  consentPolicyLabel: 'Политики конфиденциальности',
   policyHref: 'https://klassika-moto.ru/data/politika.pdf',
   callText: 'Удобнее позвонить?',
   phone: '+7 (812) 336-98-88',
@@ -45,7 +46,7 @@ const showFormTitle = Boolean(String(p.formTitle || '').trim())
   class="consult"
   id="consult"
   dataBlock="consult_form"
-  tone="cream"
+  tone={variant === 'night' ? 'night' : 'cream'}
   pad="flush"
   ariaLabelledby="consult-title"
   dataConsultVariant={variant}
@@ -55,7 +56,8 @@ const showFormTitle = Boolean(String(p.formTitle || '').trim())
   <div class="consult-variant-bar">
     <Container>
       <div class="consult-variant-switch" role="group" aria-label="Вариант формы">
-        <button type="button" class="consult-variant-btn is-active" data-consult-variant-btn="2">2 · Без карточки</button>
+        <button type="button" class="consult-variant-btn is-active" data-consult-variant-btn="night">Тёмный</button>
+        <button type="button" class="consult-variant-btn" data-consult-variant-btn="2">2 · Без карточки</button>
         <button type="button" class="consult-variant-btn" data-consult-variant-btn="3">3 · Компакт</button>
         <button type="button" class="consult-variant-btn" data-consult-variant-btn="credit">Кредит</button>
         <button type="button" class="consult-variant-btn" data-consult-variant-btn="light">4 · Линия</button>
@@ -68,8 +70,8 @@ const showFormTitle = Boolean(String(p.formTitle || '').trim())
     <div class="consult-panel">
       <div class="consult-media" style={`--consult-photo: url('${photo.replaceAll("'", "%27")}')`}>
         <div class="consult-copy">
-          <p class="consult-eyebrow consult-eyebrow--light">{String(p.eyebrow)}</p>
-          <p class="consult-eyebrow consult-eyebrow--dark" hidden>{String(p.darkEyebrow)}</p>
+          <span class="consult-eyebrow consult-eyebrow--light" aria-hidden="true"></span>
+          <span class="consult-eyebrow consult-eyebrow--dark" hidden aria-hidden="true"></span>
           <h2 id="consult-title" class="consult-title consult-title--light">{String(p.title)}</h2>
           <h2 class="consult-title consult-title--dark" hidden>{String(p.darkTitle)}</h2>
           <p class="consult-lead consult-lead--light">{String(p.text)}</p>
@@ -85,6 +87,7 @@ const showFormTitle = Boolean(String(p.formTitle || '').trim())
           <div class="consult-fields">
             <div class="consult-field">
               <label class="visually-hidden" for="consult-phone">{String(p.phoneLabel)}</label>
+              <svg class="consult-field-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1A19.5 19.5 0 0 1 5.2 12.8 19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.8L7.1 10a16 16 0 0 0 6.9 6.9l1.5-1.9a2 2 0 0 1 1.8-.6l3 .5a2 2 0 0 1 1.7 2Z"></path></svg>
               <input
                 id="consult-phone"
                 name="phone"
@@ -100,6 +103,7 @@ const showFormTitle = Boolean(String(p.formTitle || '').trim())
 
             <div class="consult-field">
               <label class="visually-hidden" for="consult-name">{String(p.nameLabel)}</label>
+              <svg class="consult-field-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-2a8 8 0 0 1 16 0v2Z"></path></svg>
               <input
                 id="consult-name"
                 name="name"
@@ -113,6 +117,7 @@ const showFormTitle = Boolean(String(p.formTitle || '').trim())
 
           <div class="consult-field">
             <label class="visually-hidden" for="consult-wish">{String(p.wishLabel)}</label>
+            <svg class="consult-field-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.6 8.6 0 0 1-7.7 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.6A8.4 8.4 0 0 1 4 11.5a8.5 8.5 0 0 1 17 0Z"></path></svg>
             <textarea
               id="consult-wish"
               name="wish"
@@ -121,6 +126,15 @@ const showFormTitle = Boolean(String(p.formTitle || '').trim())
               maxlength="600"
             ></textarea>
           </div>
+
+          <label class="form-consent" for="consult-consent">
+            <input id="consult-consent" type="checkbox" name="consent" />
+            <span>
+              {String(p.consentLabel)}{' '}
+              <a href={String(p.policyHref)} target="_blank" rel="noopener noreferrer">{String(p.consentPolicyLabel)}</a>
+            </span>
+          </label>
+          <p class="field-error" id="consult-consent-error" hidden></p>
 
           <button class="consult-submit" type="submit">
             <span>{String(p.submitLabel)}</span>
@@ -131,7 +145,6 @@ const showFormTitle = Boolean(String(p.formTitle || '').trim())
 
           <p class="form-status" id="consult-status" role="status" aria-live="polite"></p>
           <p class="consult-legal">
-            <a href={String(p.policyHref)}>{String(p.policyLabel)}</a>.
             {String(p.callText)} <a href={String(p.phoneHref)}>{String(p.phone)}</a>.
           </p>
         </form>

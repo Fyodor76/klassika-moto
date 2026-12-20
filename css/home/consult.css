@@ -3,7 +3,7 @@
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  padding: 56px 0;
+  padding: var(--km-section-y) 0;
   background: var(--cream);
   color: var(--night);
 }
@@ -27,7 +27,7 @@
 
 .consult-variant-switch {
   display: inline-flex;
-  gap: 4px;
+  gap: var(--km-space-1);
   padding: 3px;
   border: 1px solid #d7d5cf;
   border-radius: 0;
@@ -38,12 +38,12 @@
 
 .consult-variant-btn {
   margin: 0;
-  padding: 7px 11px;
+  padding: var(--km-space-2) var(--km-space-3);
   border: 0;
   border-radius: 0;
   background: transparent;
   color: var(--night);
-  font: 700 11px/1 Manrope, system-ui, sans-serif;
+  font: var(--fw-bold) var(--fs-label)/1 var(--font-body);
   letter-spacing: 0.02em;
   white-space: nowrap;
   cursor: pointer;
@@ -96,38 +96,28 @@
 }
 
 .consult-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  margin: 0 0 16px;
-  color: var(--night);
-  font: 800 12px/1.2 Manrope, system-ui, sans-serif;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.consult-eyebrow::after {
-  content: "";
-  width: 65px;
+  display: block;
+  width: 28px;
   height: 2px;
+  margin: 0 0 var(--km-space-4);
   background: var(--red);
 }
 
 .consult-title {
-  margin: 0 0 16px;
+  margin: 0 0 var(--km-space-4);
   max-width: 570px;
   color: inherit;
-  font-size: clamp(40px, 4vw, 58px);
-  font-weight: 600;
-  line-height: 1.13;
-  letter-spacing: -0.025em;
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-heading);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
 }
 
 .consult-lead {
   margin: 0;
   max-width: 510px;
-  color: #373b3a;
-  font: 400 clamp(15px, 1.12vw, 18px)/1.85 Manrope, system-ui, sans-serif;
+  color: var(--c-text-muted);
+  font: var(--fw-regular) var(--fs-lead) / var(--lh-body) var(--font-body);
 }
 
 .consult-form-col {
@@ -136,27 +126,26 @@
 
 .consult-form {
   display: grid;
-  gap: 12px;
+  gap: var(--km-form-gap);
   width: 100%;
   align-content: start;
 }
 
 .consult-form-title {
-  margin: 0 0 4px;
+  margin: 0 0 var(--km-space-1);
   color: var(--night);
-  font: 800 16px/1.3 Manrope, system-ui, sans-serif;
-  letter-spacing: -0.02em;
+  font: var(--fw-label) var(--fs-body) / var(--lh-tight) var(--font-body);
 }
 
 .consult-fields {
   display: grid;
-  gap: 12px;
+  gap: var(--km-form-gap);
   align-items: start;
 }
 
 .consult-field {
   display: grid;
-  gap: 6px;
+  gap: var(--km-space-2);
   margin: 0;
   min-width: 0;
 }
@@ -166,19 +155,19 @@
   box-sizing: border-box;
   width: 100%;
   margin: 0;
-  padding: 16px 18px;
+  padding: var(--km-space-4) var(--km-space-4);
   border: 1px solid #d7d5cf;
   border-radius: 0;
   box-shadow: none;
   color: var(--night);
-  font: 500 15px/1.5 Manrope, system-ui, sans-serif;
+  font: var(--fw-medium) var(--km-field-size)/var(--lh-snug) var(--font-body);
   transition: border-color 0.15s, background 0.15s, outline-color 0.15s;
 }
 
 .consult input {
   height: 56px;
   min-height: 56px;
-  padding: 0 18px;
+  padding: 0 var(--km-space-4);
 }
 
 .consult textarea {
@@ -190,6 +179,8 @@
 .consult input::placeholder,
 .consult textarea::placeholder {
   color: #8a8e8c;
+  font-size: var(--km-placeholder-size);
+  font-weight: var(--fw-medium);
   opacity: 1;
 }
 
@@ -209,17 +200,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: var(--km-space-4);
   width: 100%;
   height: 56px;
   min-height: 56px;
-  margin-top: 2px;
-  padding: 0 20px;
+  margin-top: var(--km-space-2);
+  padding: 0 var(--km-space-5);
   border: 0;
   border-radius: 0;
   background: var(--red);
   color: #fff;
-  font: 800 15px/1 Manrope, system-ui, sans-serif;
+  font: var(--fw-black) var(--km-btn-fs)/1 var(--font-body);
   cursor: pointer;
   transition: background 0.2s, transform 0.2s;
 }
@@ -247,9 +238,9 @@
 }
 
 .consult-legal {
-  margin: 7px 0 0;
+  margin: var(--km-space-2) 0 0;
   color: #666b69;
-  font: 400 11.5px/1.8 Manrope, system-ui, sans-serif;
+  font: var(--fw-regular) var(--fs-label)/var(--lh-body) var(--font-body);
 }
 
 .consult-legal a {
@@ -261,37 +252,23 @@
 .consult .field-error {
   margin: 0;
   color: var(--red);
-  font-size: 13px;
-  font-weight: 700;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
 }
 
 .consult .form-status {
   min-height: 0;
   margin: 0;
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
 }
 
 .consult .form-status:not(:empty) {
   border-left: 3px solid var(--red);
-  padding: 11px 15px;
+  padding: var(--km-space-3) var(--km-space-4);
   background: #eae6df;
   color: var(--night);
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.consult input[aria-invalid="true"],
-.consult textarea[aria-invalid="true"] {
-  border-color: var(--red) !important;
-  box-shadow: 0 0 0 1px var(--red);
-  outline: none;
-}
-
-.consult input[aria-invalid="true"]:focus,
-.consult textarea[aria-invalid="true"]:focus {
-  border-color: var(--red) !important;
-  box-shadow: 0 0 0 1px var(--red);
-  outline: none;
+  font-size: var(--fs-xs);
+  line-height: var(--lh-body);
 }
 
 .consult input:-moz-ui-invalid,
@@ -301,7 +278,7 @@
 
 /* —— Variant 2: light, no card, phone+name in a row —— */
 .consult[data-consult-variant="2"] {
-  padding: 56px 0 36px;
+  padding: var(--km-section-y) 0;
 }
 
 .consult[data-consult-variant="2"] .consult-mountains {
@@ -339,7 +316,7 @@
 
 .consult[data-consult-variant="2"] .consult-fields {
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: var(--km-form-gap);
 }
 
 .consult[data-consult-variant="2"] input,
@@ -365,7 +342,7 @@
 
 /* —— Variant 4 / light: red divider, stacked fields, italic title —— */
 .consult[data-consult-variant="light"] {
-  padding: 56px 0 36px;
+  padding: var(--km-section-y) 0;
 }
 
 .consult[data-consult-variant="light"] .consult-mountains {
@@ -399,18 +376,12 @@
 }
 
 .consult[data-consult-variant="light"] .consult-title {
-  font-family: Oswald, Manrope, system-ui, sans-serif;
-  font-size: clamp(40px, 4vw, 56px);
+  font-family: var(--font-display);
   font-style: italic;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.12;
 }
 
 .consult[data-consult-variant="light"] .consult-lead {
   max-width: 40ch;
-  font-size: 16px;
-  line-height: 1.7;
 }
 
 .consult[data-consult-variant="light"] .consult-form-col {
@@ -422,12 +393,12 @@
   padding: 0;
   border: 0;
   background: transparent;
-  gap: 12px;
+  gap: var(--km-form-gap);
 }
 
 .consult[data-consult-variant="light"] .consult-fields {
   grid-template-columns: 1fr;
-  gap: 12px;
+  gap: var(--km-form-gap);
 }
 
 .consult[data-consult-variant="light"] input,
@@ -488,7 +459,7 @@
 
 /* —— Credit: вариант 3 без гор, компакт 300–340px, тексты про кредит —— */
 .consult[data-consult-variant="credit"] {
-  padding: 36px 0;
+  padding: var(--km-section-y) 0;
 }
 
 .consult[data-consult-variant="credit"] .consult-mountains {
@@ -501,24 +472,22 @@
 }
 
 .consult[data-consult-variant="credit"] .consult-eyebrow {
-  margin-bottom: 12px;
+  margin-bottom: var(--km-space-3);
 }
 
 .consult[data-consult-variant="credit"] .consult-title {
-  margin-bottom: 10px;
+  margin-bottom: var(--km-space-3);
   max-width: 16ch;
-  font-size: clamp(34px, 3.4vw, 44px);
-  line-height: 1.12;
 }
 
 .consult[data-consult-variant="credit"] .consult-lead {
   max-width: 38ch;
-  font-size: 15px;
-  line-height: 1.65;
+  font-size: var(--t-lead);
+  line-height: var(--lh-body);
 }
 
 .consult[data-consult-variant="credit"] .consult-form {
-  gap: 10px;
+  gap: var(--km-form-gap);
   padding: 0;
   border: 0;
   background: transparent;
@@ -526,14 +495,14 @@
 
 .consult[data-consult-variant="credit"] .consult-fields {
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: var(--km-form-gap);
 }
 
 .consult[data-consult-variant="credit"] input,
 .consult[data-consult-variant="credit"] textarea {
-  padding: 0 14px;
+  padding: 0 var(--km-space-4);
   background: color-mix(in srgb, var(--cream) 88%, #e8e5df);
-  font-size: 14px;
+  font-size: var(--km-field-size);
 }
 
 .consult[data-consult-variant="credit"] input {
@@ -544,7 +513,7 @@
 .consult[data-consult-variant="credit"] textarea {
   min-height: 72px;
   height: 72px;
-  padding: 12px 14px;
+  padding: var(--km-space-3) var(--km-space-4);
   resize: vertical;
 }
 
@@ -557,14 +526,14 @@
   width: 100%;
   height: 50px;
   min-height: 50px;
-  margin-top: 2px;
+  margin-top: var(--km-space-2);
   justify-content: space-between;
 }
 
 .consult[data-consult-variant="credit"] .consult-legal {
-  margin-top: 4px;
-  font-size: 11px;
-  line-height: 1.6;
+  margin-top: var(--km-space-1);
+  font-size: var(--t-note);
+  line-height: var(--lh-body);
 }
 
 /* —— Dark: HTML + photo without baked text —— */
@@ -608,7 +577,7 @@
   display: flex;
   align-items: center;
   min-height: 460px;
-  padding: 40px;
+  padding: var(--km-space-7);
   background-color: #111315;
   background-image: var(--consult-photo);
   background-repeat: no-repeat;
@@ -629,43 +598,32 @@
 }
 
 .consult[data-consult-variant="dark"] .consult-eyebrow {
-  color: #fff;
-  margin-bottom: 18px;
-  gap: 16px;
-}
-
-.consult[data-consult-variant="dark"] .consult-eyebrow::after {
-  width: 56px;
+  margin-bottom: var(--km-space-4);
   background: #ba071d;
 }
 
 .consult[data-consult-variant="dark"] .consult-title {
   max-width: none;
-  margin-bottom: 16px;
+  margin-bottom: var(--km-space-4);
   color: #fff;
-  font-family: Oswald, Manrope, system-ui, sans-serif;
-  font-size: 48px;
+  font-family: var(--font-display);
   font-style: italic;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
 }
 
 .consult[data-consult-variant="dark"] .consult-lead {
   max-width: 34ch;
   color: rgba(255, 255, 255, 0.88);
-  font: 400 16px/1.6 Manrope, system-ui, sans-serif;
 }
 
 .consult[data-consult-variant="dark"] .consult-form-col {
   display: flex;
   align-items: center;
-  padding: 40px;
+  padding: var(--km-space-7);
   background: #111315;
 }
 
 .consult[data-consult-variant="dark"] .consult-form {
-  gap: 12px;
+  gap: var(--km-form-gap);
   padding: 0;
   border: 0;
   background: transparent;
@@ -673,7 +631,7 @@
 
 .consult[data-consult-variant="dark"] .consult-fields {
   grid-template-columns: 1fr;
-  gap: 12px;
+  gap: var(--km-form-gap);
 }
 
 .consult[data-consult-variant="dark"] input,
@@ -686,13 +644,13 @@
 .consult[data-consult-variant="dark"] input {
   height: 54px;
   min-height: 54px;
-  padding: 0 16px;
+  padding: 0 var(--km-space-4);
 }
 
 .consult[data-consult-variant="dark"] textarea {
   height: 90px;
   min-height: 90px;
-  padding: 14px 16px;
+  padding: var(--km-space-4) var(--km-space-4);
 }
 
 .consult[data-consult-variant="dark"] input::placeholder,
@@ -716,10 +674,11 @@
   justify-content: space-between;
   height: 56px;
   min-height: 56px;
-  margin-top: 4px;
+  margin-top: var(--km-space-2);
   background: #ba071d;
 }
 
+.consult[data-consult-variant="dark"] .form-consent,
 .consult[data-consult-variant="dark"] .consult-legal,
 .consult[data-consult-variant="dark"] .consult-legal a {
   color: rgba(255, 255, 255, 0.72);
@@ -733,6 +692,258 @@
   border-left-color: #fff;
   background: rgba(255, 255, 255, 0.08);
   color: #fff;
+}
+
+/* —— Night: тёмный фон без фото, форма в карточке, иконки в полях —— */
+.consult-field-icon {
+  display: none;
+}
+
+.consult[data-consult-variant="night"] {
+  padding: var(--km-section-y) 0;
+  background: var(--night);
+  color: #fff;
+}
+
+.consult[data-consult-variant="night"] .consult-mountains,
+.consult[data-consult-variant="night"] .consult-form-title {
+  display: none;
+}
+
+.consult[data-consult-variant="night"] .consult-eyebrow {
+  margin-bottom: var(--km-space-4);
+}
+
+.consult[data-consult-variant="night"] .consult-variant-switch {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(17, 19, 21, 0.94);
+}
+
+.consult[data-consult-variant="night"] .consult-variant-btn {
+  color: #fff;
+}
+
+.consult[data-consult-variant="night"] .consult-variant-btn.is-active {
+  background: #fff;
+  color: var(--night);
+}
+
+.consult[data-consult-variant="night"] .consult-panel {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 604px);
+  column-gap: var(--km-space-8);
+  align-items: center;
+}
+
+.consult[data-consult-variant="night"] .consult-copy {
+  max-width: 505px;
+}
+
+.consult[data-consult-variant="night"] .consult-title {
+  margin-bottom: var(--km-space-4);
+  color: #fff;
+  font-family: var(--font-display);
+  font-style: italic;
+}
+
+.consult[data-consult-variant="night"] .consult-lead {
+  max-width: 480px;
+  color: #e3e3e3;
+  font-size: var(--t-lead);
+  line-height: var(--lh-body);
+}
+
+.consult[data-consult-variant="night"] .consult-form {
+  gap: var(--km-form-gap);
+  padding: var(--km-space-5) var(--km-space-5) var(--km-space-4);
+  border: 1px solid #414548;
+  background: #191b1d;
+}
+
+.consult[data-consult-variant="night"] .consult-fields {
+  grid-template-columns: 1fr 1fr;
+  gap: var(--km-form-gap);
+}
+
+.consult[data-consult-variant="night"] .consult-field {
+  position: relative;
+}
+
+.consult[data-consult-variant="night"] .consult-field-icon {
+  position: absolute;
+  top: 17px;
+  left: 15px;
+  z-index: 1;
+  display: block;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: #e5e6e5;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.consult[data-consult-variant="night"] input,
+.consult[data-consult-variant="night"] textarea {
+  border: 1px solid #64696a;
+  background: var(--night);
+  color: #fff;
+  font-size: var(--km-field-size);
+}
+
+.consult[data-consult-variant="night"] input {
+  height: 54px;
+  min-height: 54px;
+  padding: 0 var(--km-space-4) 0 var(--km-space-7);
+}
+
+.consult[data-consult-variant="night"] textarea {
+  min-height: 99px;
+  padding: var(--km-space-4) var(--km-space-4) var(--km-space-4) var(--km-space-7);
+  line-height: var(--lh-snug);
+}
+
+.consult[data-consult-variant="night"] input::placeholder,
+.consult[data-consult-variant="night"] textarea::placeholder {
+  color: #d1d2d3;
+  font-size: var(--km-placeholder-size);
+}
+
+.consult[data-consult-variant="night"] input:hover,
+.consult[data-consult-variant="night"] textarea:hover {
+  border-color: #8a8f92;
+}
+
+.consult[data-consult-variant="night"] input:focus,
+.consult[data-consult-variant="night"] textarea:focus {
+  border-color: #e44860;
+  background: var(--night);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(186, 7, 29, 0.17);
+}
+
+.consult[data-consult-variant="night"],
+.consult[data-consult-variant="dark"] {
+  --km-invalid: #ff6b7b;
+}
+
+.consult[data-consult-variant="night"] .consult-submit {
+  justify-content: center;
+  gap: var(--km-space-4);
+  height: 56px;
+  min-height: 56px;
+  margin-top: var(--km-space-2);
+  font-size: var(--km-btn-fs);
+}
+
+.consult[data-consult-variant="night"] .consult-submit:hover {
+  background: #d30a25;
+  transform: none;
+}
+
+.consult[data-consult-variant="night"] .consult-submit:active {
+  transform: translateY(1px);
+}
+
+.consult[data-consult-variant="night"] .consult-legal {
+  margin: var(--km-space-1) 0 0;
+  color: #d4d4d4;
+  font-size: var(--t-note);
+  line-height: var(--lh-body);
+}
+
+.consult[data-consult-variant="night"] .form-consent {
+  color: #d4d4d4;
+}
+
+.consult[data-consult-variant="dark"] .form-consent a:hover,
+.consult[data-consult-variant="night"] .form-consent a:hover {
+  color: #fff;
+}
+
+.consult[data-consult-variant="night"] .consult-legal a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
+.consult[data-consult-variant="night"] .consult-legal a[href^="tel:"] {
+  white-space: nowrap;
+}
+
+.consult[data-consult-variant="night"] .field-error {
+  color: #ff8a96;
+}
+
+.consult[data-consult-variant="night"] .form-status:empty {
+  display: none;
+}
+
+.consult[data-consult-variant="night"] .form-status:not(:empty) {
+  border: 1px solid #818b85;
+  border-radius: 4px;
+  padding: var(--km-space-3) var(--km-space-3);
+  background: #223629;
+  color: #e8f4eb;
+}
+
+@media (max-width: 1100px) {
+  .consult[data-consult-variant="night"] .consult-panel {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    column-gap: var(--km-space-6);
+  }
+}
+
+@media (max-width: 780px) {
+  .consult[data-consult-variant="night"] {
+    padding: var(--km-section-y) 0;
+  }
+
+  .consult[data-consult-variant="night"] .consult-panel {
+    grid-template-columns: 1fr;
+    gap: var(--km-space-6);
+  }
+
+  .consult[data-consult-variant="night"] .consult-copy,
+  .consult[data-consult-variant="night"] .consult-lead {
+    max-width: none;
+  }
+}
+
+@media (max-width: 500px) {
+  .consult[data-consult-variant="night"] {
+    padding: var(--km-section-y) 0;
+  }
+
+  .consult[data-consult-variant="night"] .consult-panel {
+    gap: var(--km-space-6);
+  }
+
+  .consult[data-consult-variant="night"] .consult-form {
+    gap: var(--km-form-gap);
+    padding: var(--km-space-4) var(--km-space-3);
+  }
+
+  .consult[data-consult-variant="night"] .consult-fields {
+    grid-template-columns: 1fr;
+    gap: var(--km-form-gap);
+  }
+
+  .consult[data-consult-variant="night"] textarea {
+    min-height: 94px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .consult-submit,
+  .consult[data-consult-variant="2"] .consult-submit,
+  .consult[data-consult-variant="3"] .consult-submit,
+  .consult[data-consult-variant="light"] .consult-submit,
+  .consult[data-consult-variant="dark"] .consult-submit,
+  .consult[data-consult-variant="night"] .consult-submit {
+    height: 48px;
+    min-height: 48px;
+  }
 }
 
 @media (hover: none) {

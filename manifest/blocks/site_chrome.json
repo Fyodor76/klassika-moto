@@ -9,11 +9,9 @@
     { "key": "phonePlaceholder", "type": "input", "label": "Placeholder телефона" },
     { "key": "commentLabel", "type": "input", "label": "Подпись комментария" },
     { "key": "commentPlaceholder", "type": "input", "label": "Placeholder комментария" },
-    { "key": "policyLabel", "type": "input", "label": "Текст ссылки на политику" },
-    { "key": "policyHref", "type": "input", "label": "Ссылка на политику" },
-    { "key": "failText", "type": "textarea", "label": "Текст при сбое формы" },
-    { "key": "callLabel", "type": "input", "label": "Ссылка «позвоните»" },
-    { "key": "phoneHref", "type": "input", "label": "tel: ссылка" }
+    { "key": "consentLabel", "type": "input", "label": "Текст согласия перед ссылкой" },
+    { "key": "consentPolicyLabel", "type": "input", "label": "Ссылка на политику в согласии" },
+    { "key": "policyHref", "type": "input", "label": "Ссылка на политику" }
   ],
   "defaultProps": {
     "closeLabel": "Закрыть",
@@ -21,10 +19,8 @@
     "phonePlaceholder": "+7 (___) ___-__-__",
     "commentLabel": "Комментарий (необязательно)",
     "commentPlaceholder": "Ваш вопрос или пожелания",
-    "policyLabel": "Политика конфиденциальности",
-    "policyHref": "https://klassika-moto.ru/data/politika.pdf",
-    "failText": "Если форма не отправится, данные останутся на месте — повторите или",
-    "callLabel": "позвоните в салон",
-    "phoneHref": "tel:+78123369888"
+    "consentLabel": "Согласен на обработку персональных данных на условиях",
+    "consentPolicyLabel": "Политики конфиденциальности",
+    "policyHref": "https://klassika-moto.ru/data/politika.pdf"
   }
 }

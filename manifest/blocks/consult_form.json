@@ -7,7 +7,7 @@
     {
       "key": "variant",
       "type": "input",
-      "label": "Вариант (dark / 2 / 3 / credit / light)"
+      "label": "Вариант (night / 2 / 3 / credit / light / dark)"
     },
     {
       "key": "eyebrow",
@@ -58,10 +58,20 @@
       "key": "policyHref",
       "type": "input",
       "label": "Ссылка на политику"
+    },
+    {
+      "key": "consentLabel",
+      "type": "input",
+      "label": "Текст согласия перед ссылкой"
+    },
+    {
+      "key": "consentPolicyLabel",
+      "type": "input",
+      "label": "Ссылка на политику в согласии"
     }
   ],
   "defaultProps": {
-    "variant": "2",
+    "variant": "night",
     "eyebrow": "ПОДБОР ТЕХНИКИ",
     "title": "Помочь выбрать технику?",
     "text": "Расскажите, где планируете ездить и на какой бюджет рассчитываете. Подскажем подходящие модели и наличие в салоне.",
@@ -71,6 +81,8 @@
     "phone": "+7 (812) 336-98-88",
     "phoneHref": "tel:+78123369888",
     "policyHref": "https://klassika-moto.ru/data/politika.pdf",
+    "consentLabel": "Согласен на обработку персональных данных на условиях",
+    "consentPolicyLabel": "Политики конфиденциальности",
     "photo": "images/showcase-atv.webp"
   }
 }

@@ -5,11 +5,6 @@
   "component": "blocks/JourneyShowcase.astro",
   "fields": [
     {
-      "key": "eyebrow",
-      "type": "input",
-      "label": "Надпись (eyebrow)"
-    },
-    {
       "key": "slides",
       "type": "pack",
       "label": "Слайды",
@@ -52,7 +47,5 @@
       ]
     }
   ],
-  "defaultProps": {
-    "eyebrow": "Найди свой формат движения"
-  }
+  "defaultProps": {}
 }

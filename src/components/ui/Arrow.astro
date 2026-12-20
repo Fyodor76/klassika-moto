@@ -1,0 +1,11 @@
+---
+type Props = {
+  /** Внешний ресурс, звонок или новая вкладка — диагональная стрелка. */
+  out?: boolean
+  class?: string
+}
+
+const className = ['km-arrow', Astro.props.out ? 'km-arrow--out' : '', Astro.props.class].filter(Boolean).join(' ')
+---
+
+<span class={className} aria-hidden="true">{Astro.props.out ? '↗' : '→'}</span>

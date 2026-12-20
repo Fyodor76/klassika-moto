@@ -1,11 +1,11 @@
 /* home/forms.css — extracted from style.css */
 .footer-subscribe-field label:not(.visually-hidden),
-.dialog label {
+.dialog label:not(.form-consent) {
   display: grid;
-  gap: 4px;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  gap: var(--km-space-2);
+  font-size: var(--t-label);
+  font-weight: var(--fw-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
 }
 
@@ -14,33 +14,39 @@
 .dialog textarea {
   width: 100%;
   min-height: 40px;
-  padding: 8px 12px;
+  padding: var(--km-space-3);
   border: 1px solid #cfcbc3;
   background: var(--cream);
   border-radius: 0;
   color: var(--night);
+  font-family: var(--font-body);
+  font-size: var(--km-field-size);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-snug);
 }
 
 .footer-subscribe input[type="email"]::placeholder,
 .dialog input::placeholder,
 .dialog textarea::placeholder {
-  color: #9a958f;
+  color: #8a8e8c;
+  font-size: var(--km-placeholder-size);
+  font-weight: var(--fw-medium);
   opacity: 1;
 }
 
 .check {
   display: flex !important;
   align-items: center;
-  gap: 7px;
+  gap: var(--km-space-2);
   min-height: 30px;
-  font-size: 13px !important;
-  font-weight: 600;
+  font-size: var(--t-note) !important;
+  font-weight: var(--fw-semibold);
   letter-spacing: 0 !important;
   text-transform: none !important;
   cursor: pointer;
 }
 
-.check input { width: 17px; height: 17px; accent-color: var(--red); }
+.check > input { flex: 0 0 16px; margin: 0; }
 
 /* Экран успешной отправки (мок) */
 form.is-sent > :not(.form-success):not(.dialog-head) {
@@ -58,15 +64,15 @@ form.is-sent .dialog-head h2 {
 }
 
 .dialog form.is-sent .form-success {
-  padding: 8px 40px 4px 0;
+  padding: var(--km-space-2) var(--km-space-7) var(--km-space-1) 0;
 }
 
 .form-success {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: 14px 16px;
+  gap: var(--km-space-4) var(--km-space-4);
   align-items: start;
-  padding: 4px 0;
+  padding: var(--km-space-1) 0;
   animation: form-success-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -91,24 +97,24 @@ form.is-sent .dialog-head h2 {
 
 .form-success .form-success__title {
   margin: 0 0 6px;
-  font-family: Oswald, Impact, "Arial Narrow", sans-serif;
-  font-size: 24px;
-  font-weight: 500;
-  line-height: 1.15;
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-title);
   text-transform: uppercase;
 }
 
 .form-success .form-success__text {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: var(--t-text);
+  line-height: var(--lh-body);
   opacity: 0.82;
   overflow-wrap: anywhere;
 }
 
 .form-success .form-success__demo {
-  margin: 8px 0 0;
-  font-size: 11px;
+  margin: var(--km-space-2) 0 0;
+  font-size: var(--fs-label);
   opacity: 0.55;
 }
 
@@ -120,7 +126,7 @@ form.is-sent .dialog-head h2 {
   border-bottom: 1px solid currentColor;
   background: none;
   color: inherit;
-  font: 800 13px/1.2 Manrope, system-ui, sans-serif;
+  font: var(--fw-black) var(--fs-xs)/var(--lh-title) var(--font-body);
   cursor: pointer;
 }
 

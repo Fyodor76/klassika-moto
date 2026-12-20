@@ -46,9 +46,10 @@ for (const id of [
 assert.ok(pageHtml.includes('Мотоциклы в Санкт-Петербурге'), 'page: hero default title')
 assert.ok(!pageHtml.includes('theme-block--unknown'), 'page: no unknown blocks')
 
-// product-grid / brand-track остаются пустыми — наполняет app.js.
+// product-grid остаётся пустым — наполняет app.js. brand-track рендерится на сервере (две копии логотипов для бегущей строки).
 assert.ok(/id="product-grid"><\/div>/.test(pageHtml), 'page: product-grid empty')
-assert.ok(/id="brand-track"><\/div>/.test(pageHtml), 'page: brand-track empty')
+const brandTrack = pageHtml.match(/id="brand-track">([\s\S]*?)<\/div>\s*<\/div>\s*<\/div>/)
+assert.ok(brandTrack && (brandTrack[1].match(/brands-marquee__item/g) || []).length >= 2, 'page: brand-track server-rendered')
 
 // Диалог заявки — вне main.
 const mainEnd = pageHtml.indexOf('</main>')

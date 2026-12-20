@@ -1,7 +1,9 @@
 ---
-import { mergeProps, resolveImage } from '../../lib/props'
+import { mergeProps, resolveImage, stripArrow } from '../../lib/props'
+import Arrow from '../ui/Arrow.astro'
 import Button from '../ui/Button.astro'
 import Container from '../ui/Container.astro'
+import Eyebrow from '../ui/Eyebrow.astro'
 import Section from '../ui/Section.astro'
 
 type Props = { type: string; props?: Record<string, unknown>; assetBaseUrl?: string; floors?: unknown[] }
@@ -40,6 +42,7 @@ const image = resolveImage(p.image, Astro.props.assetBaseUrl) || defaults.image
       />
     </div>
     <div class="salon-copy">
+      <Eyebrow />
       <h2>{String(p.title)}</h2>
       <p class="salon-address">{String(p.address)}</p>
       <p class="salon-hours">{String(p.hours)}</p>
@@ -52,7 +55,7 @@ const image = resolveImage(p.image, Astro.props.assetBaseUrl) || defaults.image
         target="_blank"
         rel="noopener noreferrer"
       >
-        {String(p.routeLabel)}
+        {stripArrow(p.routeLabel)} <Arrow out />
       </Button>
     </div>
   </Container>

@@ -80,8 +80,16 @@ const pad = (n: number) => String(n).padStart(2, '0')
     </div>
     <p class="hero-scroll">{String(p.scrollText)}</p>
     <div class="hero-switch">
-      <button class="arrow" id="hero-prev" type="button" aria-label={String(p.prevLabel)}>←</button>
-      <button class="arrow" id="hero-next" type="button" aria-label={String(p.nextLabel)}>→</button>
+      <button class="arrow" id="hero-prev" type="button" aria-label={String(p.prevLabel)}>
+        <svg viewBox="0 0 24 12" width="24" height="12" aria-hidden="true" focusable="false">
+          <path d="M23 6H1M6.5 1 1.5 6l5 5" fill="none" stroke="currentColor" stroke-width="1.4"></path>
+        </svg>
+      </button>
+      <button class="arrow" id="hero-next" type="button" aria-label={String(p.nextLabel)}>
+        <svg viewBox="0 0 24 12" width="24" height="12" aria-hidden="true" focusable="false">
+          <path d="M1 6h22M17.5 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"></path>
+        </svg>
+      </button>
     </div>
   </div>
 </Section>

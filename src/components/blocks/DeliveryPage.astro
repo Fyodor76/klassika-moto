@@ -1,5 +1,6 @@
 ---
-import { list, mergeProps } from '../../lib/props'
+import Arrow from '../ui/Arrow.astro'
+import { list, mergeProps, stripArrow } from '../../lib/props'
 import Button from '../ui/Button.astro'
 import Container from '../ui/Container.astro'
 import Eyebrow from '../ui/Eyebrow.astro'
@@ -27,8 +28,11 @@ const defaults = {
   ratesLead: 'Пример расчёта для квадроцикла 2300 × 1200 × 1400 мм по данным на 04.11.2025.',
   disclaimer:
     'Стоимость носит справочный характер и включает обязательную обрешётку при отправке ТК. Актуальный расчёт и сроки подтверждаются перевозчиком при оформлении.',
-  phoneLinkLabel: 'Уточнить стоимость по телефону ↗',
+  phoneLinkLabel: 'Уточнить стоимость по телефону',
   phoneHref: 'tel:+78123369888',
+  consultLabel: 'Рассчитать доставку',
+  consultLead: 'Уточним стоимость с учётом габаритов техники, адреса и выбранного перевозчика.',
+  consultComment: 'Модель, город или адрес доставки',
   methods: [
     {
       index: '01',
@@ -80,7 +84,7 @@ const rates = list<RateRow>(p.rates, defaults.rates)
 ---
 
 <div class="delivery-page" data-block="delivery_page" aria-labelledby="delivery-title">
-  <Section pad="default" tone="cream">
+  <Section pad="default" tone="cream" class="km-section--page-start">
     <Container>
       <Grid cols="split-lead" align="end" gap="lg" class="delivery-page__intro">
         <div>
@@ -158,7 +162,17 @@ const rates = list<RateRow>(p.rates, defaults.rates)
         </table>
       </div>
       <p class="delivery-page__disclaimer">{String(p.disclaimer)}</p>
-      <Button href={String(p.phoneHref)} variant="text">{String(p.phoneLinkLabel)}</Button>
+      <div class="km-actions delivery-page__actions">
+        <Button
+          variant="solid"
+          dataOpenConsult
+          dataConsultLead={String(p.consultLead)}
+          dataConsultComment={String(p.consultComment)}
+        >
+          {stripArrow(p.consultLabel)} <Arrow />
+        </Button>
+        <Button href={String(p.phoneHref)} variant="text">{stripArrow(p.phoneLinkLabel)} <Arrow out /></Button>
+      </div>
     </Container>
   </Section>
 </div>

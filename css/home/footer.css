@@ -12,7 +12,7 @@
 
 .footer-variant-switch {
   display: inline-flex;
-  gap: 4px;
+  gap: var(--km-space-1);
   padding: 3px;
   border: 1px solid rgba(255, 255, 255, 0.22);
   background: rgba(17, 19, 21, 0.92);
@@ -22,11 +22,11 @@
 
 .footer-variant-btn {
   margin: 0;
-  padding: 7px 11px;
+  padding: var(--km-space-2) var(--km-space-3);
   border: 0;
   background: transparent;
   color: #b7beb9;
-  font: 700 11px/1 Manrope, system-ui, sans-serif;
+  font: var(--fw-bold) var(--fs-label)/1 var(--font-body);
   letter-spacing: 0.02em;
   white-space: nowrap;
   cursor: pointer;
@@ -49,7 +49,7 @@
 
 .footer-subscribe {
   position: relative;
-  padding: 24px 0 20px;
+  padding: var(--km-space-5) 0 var(--km-space-4);
   border-bottom: 1px solid rgba(255, 255, 255, 0.16);
   background: var(--night);
   color: #fff;
@@ -61,7 +61,7 @@
 .footer-subscribe-inner {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
-  gap: 48px;
+  gap: var(--km-gap-lg);
   align-items: start;
   width: min(var(--km-max), calc(100% - var(--km-gutter)));
   margin-inline: auto;
@@ -73,25 +73,26 @@
 }
 
 .footer-subscribe-title {
-  margin: 0 0 6px;
-  font-family: Oswald, Arial, sans-serif;
-  font-size: clamp(24px, 2.4vw, 32px);
+  margin: 0 0 var(--km-space-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
   font-style: italic;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-heading);
+  line-height: var(--lh-title);
 }
 
 .footer-subscribe-lead {
   margin: 0;
   color: #b7beb9;
-  font-size: 14px;
-  line-height: 1.4;
+  font-size: var(--t-text);
+  line-height: var(--lh-body);
 }
 
 .footer-subscribe-form {
+  position: relative;
   display: grid;
-  gap: 8px;
+  gap: var(--km-form-gap);
   width: 100%;
   min-width: 0;
   margin: 0;
@@ -110,7 +111,7 @@
 .footer-subscribe-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 10px;
+  gap: var(--km-space-3);
   align-items: stretch;
 }
 
@@ -122,22 +123,30 @@
 .footer-subscribe-legal {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--km-space-2);
   margin: 0;
   color: #b7beb9;
-  font: 600 13px/1.35 Manrope, system-ui, sans-serif;
+  font: var(--fw-semibold) var(--fs-xs)/var(--lh-tight) var(--font-body);
   letter-spacing: normal;
   text-transform: none;
   cursor: pointer;
 }
 
 .footer-subscribe-legal > input[type="checkbox"] {
-  width: 16px;
-  height: 16px;
   flex: 0 0 16px;
   margin: 0;
-  accent-color: var(--red);
-  cursor: pointer;
+}
+
+.footer-subscribe-legal > input[type="checkbox"]:hover {
+  border-color: #c5cbc8;
+}
+
+.footer-subscribe-form {
+  --km-invalid: #ff5a6e;
+}
+
+.footer-subscribe input[type="email"] {
+  --km-invalid: var(--red);
 }
 
 .footer-subscribe-consent-text {
@@ -155,8 +164,7 @@
   text-underline-offset: 2px;
 }
 
-.footer-subscribe-policy:hover,
-.footer-subscribe .fine a:hover {
+.footer-subscribe-policy:hover {
   color: #fff;
 }
 
@@ -176,10 +184,14 @@
 .footer-subscribe input[type="email"] {
   height: 46px;
   min-height: 46px;
-  padding: 0 14px;
+  padding: 0 var(--km-space-4);
   background: #fff;
   border-color: #cfcbc3;
   box-shadow: none;
+  font-family: var(--font-body);
+  font-size: var(--km-field-size);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-snug);
 }
 
 .footer-subscribe input[type="email"]:focus {
@@ -187,33 +199,39 @@
   border-color: var(--night);
   box-shadow: none;
 }
-
 /* 1 · Горизонтальная подписка */
 .footer[data-subscribe-variant="horizontal"] .footer-subscribe {
-  padding: 24px 0 20px;
+  padding: var(--km-space-6) 0 var(--km-space-5);
+}
+
+.footer[data-subscribe-variant="horizontal"] .footer-subscribe-legal {
+  color: #c5cbc8;
+  font-size: var(--t-note);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-snug);
 }
 
 /* 2 · Подписка как часть footer */
 .footer[data-subscribe-variant="footer"] .footer-subscribe {
-  padding: 20px 0 16px;
+  padding: var(--km-space-5) 0 var(--km-space-4);
   border-bottom-color: rgba(255, 255, 255, 0.1);
 }
 
 .footer[data-subscribe-variant="footer"] .footer-subscribe-inner {
-  gap: 16px 32px;
+  gap: var(--km-space-4) var(--km-space-6);
 }
 
 .footer[data-subscribe-variant="footer"] .footer-subscribe-title {
   margin-bottom: 6px;
-  font-size: clamp(22px, 2.2vw, 28px);
+  font-size: var(--fs-h4);
 }
 
 .footer[data-subscribe-variant="footer"] .footer-subscribe-lead {
-  font-size: 14px;
+  font-size: var(--t-text);
 }
 
 .footer[data-subscribe-variant="footer"] .footer-main {
-  padding-top: 30px;
+  padding-top: var(--km-space-6);
 }
 
 .footer[data-subscribe-variant="footer"] .footer-subscribe-submit {
@@ -229,15 +247,15 @@
 
 /* 3 · Подписка с красным акцентом */
 .footer[data-subscribe-variant="accent"] .footer-subscribe {
-  padding: 28px 0 24px;
+  padding: var(--km-space-6) 0 var(--km-space-5);
   border-bottom: 0;
   background: color-mix(in srgb, var(--night) 92%, var(--red));
 }
 
 .footer[data-subscribe-variant="accent"] .footer-subscribe-inner {
   position: relative;
-  gap: 20px 40px;
-  padding-left: 22px;
+  gap: var(--km-space-5) var(--km-space-7);
+  padding-left: var(--km-space-5);
 }
 
 
@@ -252,8 +270,8 @@
 }
 
 .footer[data-subscribe-variant="accent"] .footer-subscribe-title {
-  margin-bottom: 12px;
-  font-size: clamp(28px, 3vw, 38px);
+  margin-bottom: var(--km-space-3);
+  font-size: var(--fs-h3);
 }
 
 .footer[data-subscribe-variant="accent"] .footer-subscribe-lead {
@@ -265,22 +283,71 @@
 }
 
 .footer-main {
-  padding: 30px 0 0;
+  padding: 0;
 }
 
 .footer-top {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
-  gap: 32px;
-  padding-bottom: 30px;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: var(--km-space-6) var(--km-space-7);
+  align-items: start;
+  padding: var(--km-space-6) 0 var(--km-space-4);
+}
+
+.footer-brand,
+.footer-contacts {
+  min-width: 0;
+}
+
+.footer-brand {
+  display: grid;
+  grid-template-columns: max-content;
+  justify-items: stretch;
+  width: max-content;
+  max-width: 100%;
+}
+
+.footer .footer-brand .logo img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 32px;
+}
+
+.footer-address {
+  margin: 0;
+  color: #8d9491;
+  font-size: var(--fs-sm);
+  font-style: normal;
+  line-height: var(--lh-body);
+}
+
+.footer-hours {
+  display: block;
+  margin-top: var(--km-space-2);
+  color: #d9ddda;
+  font-weight: var(--fw-label);
+}
+
+.footer-top a.footer-email {
+  width: fit-content;
+  margin: 0 0 var(--km-space-4);
+  color: #d9ddda;
 }
 
 .footer p,
 .footer a { color: #b7beb9; }
 
+.footer-top {
+  font-size: var(--fs-sm);
+}
+
 .footer-top a:not(.logo) {
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: var(--km-space-1);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-tight);
 }
 
 .footer-top a:not(.logo):last-child {
@@ -295,7 +362,7 @@
   align-items: center;
   width: max-content;
   max-width: 100%;
-  margin: 0 0 14px;
+  margin: 0 0 var(--km-space-4);
   padding: 0;
   line-height: 0;
   font-size: 0;
@@ -304,26 +371,120 @@
 .footer .logo img {
   display: block;
   width: auto;
-  height: 28px;
+  max-width: 100%;
+  height: auto;
+  max-height: 30px;
   margin: 0;
+}
+
+.footer .footer-brand .logo {
+  margin-bottom: var(--km-space-4);
 }
 
 .footer strong {
   display: block;
-  margin-bottom: 16px;
+  margin: 2px 0 var(--km-space-4);
   color: #fff;
-  font-family: Oswald, Arial, sans-serif;
-  font-size: 18px;
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-medium);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
-.footer-bottom {
-  margin-top: 0;
-  padding-top: 16px;
-  padding-bottom: 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-  color: #8d9491;
-  font-size: 12px;
+.footer-top nav strong {
+  margin-bottom: var(--km-space-4);
 }
+
+/* Пункты меню — как в шапке (.navlinks > a). */
+.footer-top nav a:not(.logo) {
+  position: relative;
+  width: fit-content;
+  margin-bottom: var(--km-space-3);
+  padding-bottom: var(--km-space-1);
+  color: #eee;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-black);
+  transition: color 0.22s;
+}
+
+.footer-top nav a:not(.logo)::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.24s ease;
+}
+
+.footer-top nav a:not(.logo):hover,
+.footer-top nav a:not(.logo)[aria-current="page"] {
+  color: #fff;
+}
+
+.footer-top nav a:not(.logo):hover::after,
+.footer-top nav a:not(.logo)[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-top nav a:not(.logo)::after {
+    transition: none;
+  }
+}
+
+.footer-top a.footer-phone {
+  width: fit-content;
+  margin: 0 0 var(--km-space-2);
+  white-space: nowrap;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-heading);
+  letter-spacing: var(--ls-heading);
+  line-height: var(--lh-title);
+}
+
+.footer-brand__actions {
+  display: grid;
+  gap: var(--km-space-2);
+  width: 100%;
+}
+
+.footer-top .footer-consult,
+.footer-top a.footer-avito {
+  display: inline-flex;
+  width: 100%;
+  margin: 0;
+  color: #fff;
+  font-size: var(--km-btn-fs-sm);
+  line-height: 1;
+}
+
+.footer-top a.footer-avito {
+  border-color: #6d7471;
+}
+
+.footer-top a.footer-avito:hover {
+  color: #fff;
+  border-color: #fff;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--km-space-2) var(--km-space-5);
+  margin-top: 0;
+  padding-top: var(--km-space-4);
+  padding-bottom: var(--km-space-4);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: #6f7673;
+  font-size: var(--fs-xs);
+}
+
+.footer-bottom a { color: #8d9491; }

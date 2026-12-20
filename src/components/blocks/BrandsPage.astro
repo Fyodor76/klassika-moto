@@ -1,7 +1,8 @@
 ---
+import Arrow from '../ui/Arrow.astro'
 import { themeAsset } from '../../lib/assets'
 import { brandsCountLabel, BRANDS_DIRECTORY } from '../../lib/brandsDirectory.mjs'
-import { list, mergeProps, resolveImage } from '../../lib/props'
+import { list, mergeProps, resolveImage, stripArrow } from '../../lib/props'
 import { sitePath } from '../../lib/sitePath'
 import Button from '../ui/Button.astro'
 import Container from '../ui/Container.astro'
@@ -18,6 +19,7 @@ type Brand = {
   categories: string[]
   categoryLabel: string
   logo?: string | null
+  logoScale?: number | string
   logoContrast?: boolean
   fallbackLabel?: string
   desc: string
@@ -63,7 +65,7 @@ const assetBase = Astro.props.assetBaseUrl
 ---
 
 <Section
-  class="brands-page"
+  class="km-section--page-start brands-page"
   ariaLabelledby="brands-title"
   dataBlock="brands_page"
   tone="cream"
@@ -76,12 +78,16 @@ const assetBase = Astro.props.assetBaseUrl
           <Eyebrow variant="muted">{String(p.eyebrow)}</Eyebrow>
           <PageTitle id="brands-title">{String(p.title)}</PageTitle>
         </div>
-        <Lead>{String(p.lead)}</Lead>
+        <Lead class="brands-page__lead">{String(p.lead)}</Lead>
+        <p class="brands-page__lead-short">Выберите марку, чтобы увидеть модели.</p>
       </Grid>
 
       <div class="brands-page__tools">
         <div class="brands-page__tabs" role="group" aria-label="Показать бренды по категории">
-          <button type="button" class="brands-page__tab" aria-pressed="true" data-category="all">Все бренды</button>
+          <button type="button" class="brands-page__tab" aria-pressed="true" data-category="all">
+            <span class="brands-page__tab-full">Все бренды</span>
+            <span class="brands-page__tab-short">Все</span>
+          </button>
           <button type="button" class="brands-page__tab" aria-pressed="false" data-category="moto">Мотоциклы</button>
           <button type="button" class="brands-page__tab" aria-pressed="false" data-category="atv">Квадроциклы</button>
           <button type="button" class="brands-page__tab" aria-pressed="false" data-category="snow">Снегоходы</button>
@@ -91,18 +97,21 @@ const assetBase = Astro.props.assetBaseUrl
 
       <div class="brands-page__list">
         {
-          brands.map((brand, index) => {
+          brands.map((brand) => {
             const logoSrc = brand.logo
               ? resolveImage(brand.logo, assetBase) || themeAsset(assetBase, brand.logo)
               : ''
             const fallback =
               brand.fallbackLabel ||
               (brand.name === 'Русская Механика' ? 'РМ' : brand.name === 'Loncin' ? 'LONCIN' : brand.name)
+            const logoScale = Number(brand.logoScale)
             return (
-              <article class="brands-page__item" data-brand-categories={brand.categories.join(' ')}>
-                <span class="brands-page__num" aria-hidden="true">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
+              <a
+                class="brands-page__item"
+                href={sitePath(brand.catalogHref)}
+                data-brand-categories={brand.categories.join(' ')}
+                aria-label={`Смотреть технику марки ${brand.name} в каталоге`}
+              >
                 <div class="brands-page__identity">
                   <div
                     class:list={[
@@ -110,6 +119,7 @@ const assetBase = Astro.props.assetBaseUrl
                       { 'brands-page__logo--contrast': Boolean(brand.logoContrast) },
                       { 'brands-page__logo--fallback': !logoSrc },
                     ]}
+                    style={logoScale > 0 ? `--logo-scale: ${logoScale}` : undefined}
                   >
                     {logoSrc ? (
                       <img
@@ -130,14 +140,10 @@ const assetBase = Astro.props.assetBaseUrl
                   </div>
                 </div>
                 <p class="brands-page__desc">{brand.desc}</p>
-                <a
-                  class="brands-page__go"
-                  href={brand.catalogHref}
-                  aria-label={`Смотреть технику марки ${brand.name} в каталоге`}
-                >
-                  Каталог марки <span aria-hidden="true">↗</span>
-                </a>
-              </article>
+                <span class="brands-page__go">
+                  <span class="brands-page__go-label">Каталог марки</span> <Arrow />
+                </span>
+              </a>
             )
           })
         }
@@ -145,8 +151,8 @@ const assetBase = Astro.props.assetBaseUrl
 
       <div class="brands-page__cta">
         <p>{String(p.ctaText)}</p>
-        <Button href={sitePath(String(p.ctaHref))} variant="solid">
-          {String(p.ctaLabel)} <span aria-hidden="true">→</span>
+        <Button href={sitePath(String(p.ctaHref))} variant="ghost" class="brands-page__cta-btn">
+          {stripArrow(p.ctaLabel)} <Arrow />
         </Button>
       </div>
     </Container>

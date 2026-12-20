@@ -1,10 +1,12 @@
 ---
 type Variant = 'solid' | 'text' | 'text-muted' | 'ghost' | 'night'
+type Size = 'md' | 'sm'
 
 type Props = {
   href?: string
   class?: string
   variant?: Variant
+  size?: Size
   type?: 'button' | 'submit' | 'reset'
   target?: string
   rel?: string
@@ -13,12 +15,18 @@ type Props = {
   disabled?: boolean
   dataShowCategory?: string
   dataOpenConsult?: boolean
+  /** Текст под заголовком окна консультации. */
+  dataConsultLead?: string
+  /** Подсказка в поле комментария окна консультации. */
+  dataConsultComment?: string
 }
 
 const variant = Astro.props.variant || 'solid'
+const size = Astro.props.size || 'md'
 const className = [
   'km-btn',
   `km-btn--${variant}`,
+  size === 'sm' ? 'km-btn--sm' : '',
   Astro.props.class,
 ]
   .filter(Boolean)
@@ -51,6 +59,8 @@ const openConsult = Astro.props.dataOpenConsult ? '' : undefined
       aria-label={Astro.props.ariaLabel}
       data-show-category={dataShowCategory || undefined}
       data-open-consult={openConsult}
+      data-consult-lead={openConsult === undefined ? undefined : Astro.props.dataConsultLead || undefined}
+      data-consult-comment={openConsult === undefined ? undefined : Astro.props.dataConsultComment || undefined}
     >
       <slot />
     </button>

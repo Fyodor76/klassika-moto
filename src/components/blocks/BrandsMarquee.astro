@@ -1,10 +1,14 @@
 ---
+import { MARQUEE_BRANDS } from '../../../js/data/brands.js'
+import { themeAsset } from '../../lib/assets'
 import { mergeProps } from '../../lib/props'
 import Container from '../ui/Container.astro'
 import Eyebrow from '../ui/Eyebrow.astro'
 import Section from '../ui/Section.astro'
 
 type Props = { type: string; props?: Record<string, unknown>; assetBaseUrl?: string; floors?: unknown[] }
+
+const asset = (rel: string) => themeAsset(Astro.props.assetBaseUrl, rel)
 
 const defaults = {
   eyebrow: 'Марки в подборке',
@@ -24,8 +28,26 @@ const p = mergeProps(defaults, Astro.props.props)
       </div>
     </div>
     <div class="brands-marquee" aria-label={String(p.marqueeLabel)}>
-      <div class="brands-marquee__viewport">
-        <div class="brands-marquee__track" id="brand-track"></div>
+      <div class="brands-marquee__viewport" data-brands-marquee>
+        <div class="brands-marquee__track" id="brand-track">
+          {
+            [0, 1].map((copy) =>
+              MARQUEE_BRANDS.map((brand) => (
+                <div class="brands-marquee__item" aria-hidden={copy === 1 ? 'true' : undefined}>
+                  <img
+                    class="brands-marquee__logo"
+                    src={asset(brand.src)}
+                    alt={copy === 0 ? brand.name : ''}
+                    width="280"
+                    height="88"
+                    decoding="async"
+                    draggable="false"
+                  />
+                </div>
+              )),
+            )
+          }
+        </div>
       </div>
     </div>
   </Container>

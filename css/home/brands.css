@@ -6,11 +6,11 @@
 
 .brands-head {
   align-items: center;
-  margin-bottom: 25px;
+  margin-bottom: var(--km-space-5);
 }
 
 .brands-head .eyebrow {
-  color: #c5cbc9;
+  background: var(--red);
 }
 
 .brands-marquee {
@@ -25,7 +25,7 @@
 .brands-marquee__track {
   display: flex;
   width: max-content;
-  animation: brands-marquee 32s linear infinite;
+  animation: brands-marquee 48s linear infinite;
   will-change: transform;
 }
 

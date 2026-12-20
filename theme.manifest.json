@@ -1,13 +1,13 @@
 {
   "id": "klassika-moto",
   "title": "Классика Мото",
-  "version": "0.1.17",
+  "version": "0.1.21",
   "kind": "landing",
   "renderer": "astro",
   "editor": "theme-blocks",
   "active": true,
   "source": "dealercms-sites/klassika-moto",
-  "asset_base_url": "https://80pyeo2vg2.a.trbcdn.net/themes/klassika-moto/0.1.17/",
+  "asset_base_url": "https://80pyeo2vg2.a.trbcdn.net/themes/klassika-moto/0.1.21/",
   "package": {
     "artifact_url": "",
     "entrypoint": "render.js",
@@ -159,7 +159,6 @@
       "blocks": [
         "site_nav",
         "about_page",
-        "consult_form",
         "site_footer",
         "site_chrome"
       ]
@@ -190,7 +189,6 @@
       "blocks": [
         "site_nav",
         "credit_page",
-        "consult_form",
         "site_footer",
         "site_chrome"
       ]
@@ -221,7 +219,6 @@
       "blocks": [
         "site_nav",
         "delivery_page",
-        "consult_form",
         "site_footer",
         "site_chrome"
       ]
@@ -400,11 +397,6 @@
       "component": "blocks/JourneyShowcase.astro",
       "fields": [
         {
-          "key": "eyebrow",
-          "type": "input",
-          "label": "Надпись (eyebrow)"
-        },
-        {
           "key": "slides",
           "type": "pack",
           "label": "Слайды",
@@ -447,9 +439,7 @@
           ]
         }
       ],
-      "defaultProps": {
-        "eyebrow": "Найди свой формат движения"
-      }
+      "defaultProps": {}
     },
     {
       "type": "catalog_preview",
@@ -667,7 +657,7 @@
         {
           "key": "variant",
           "type": "input",
-          "label": "Вариант (dark / 2 / 3 / credit / light)"
+          "label": "Вариант (night / 2 / 3 / credit / light / dark)"
         },
         {
           "key": "eyebrow",
@@ -718,10 +708,20 @@
           "key": "policyHref",
           "type": "input",
           "label": "Ссылка на политику"
+        },
+        {
+          "key": "consentLabel",
+          "type": "input",
+          "label": "Текст согласия перед ссылкой"
+        },
+        {
+          "key": "consentPolicyLabel",
+          "type": "input",
+          "label": "Ссылка на политику в согласии"
         }
       ],
       "defaultProps": {
-        "variant": "2",
+        "variant": "night",
         "eyebrow": "ПОДБОР ТЕХНИКИ",
         "title": "Помочь выбрать технику?",
         "text": "Расскажите, где планируете ездить и на какой бюджет рассчитываете. Подскажем подходящие модели и наличие в салоне.",
@@ -731,6 +731,8 @@
         "phone": "+7 (812) 336-98-88",
         "phoneHref": "tel:+78123369888",
         "policyHref": "https://klassika-moto.ru/data/politika.pdf",
+        "consentLabel": "Согласен на обработку персональных данных на условиях",
+        "consentPolicyLabel": "Политики конфиденциальности",
         "photo": "images/showcase-atv.webp"
       }
     },
@@ -856,6 +858,26 @@
           "label": "Адрес второй ссылки"
         },
         {
+          "key": "address",
+          "type": "input",
+          "label": "Адрес под кнопками"
+        },
+        {
+          "key": "consultLabel",
+          "type": "input",
+          "label": "Кнопка консультации"
+        },
+        {
+          "key": "consultLead",
+          "type": "textarea",
+          "label": "Окно консультации: подзаголовок"
+        },
+        {
+          "key": "consultComment",
+          "type": "input",
+          "label": "Окно консультации: подсказка в комментарии"
+        },
+        {
           "key": "image",
           "type": "image",
           "label": "Фото"
@@ -914,6 +936,10 @@
         "primaryHref": "/katalog",
         "secondaryLabel": "Как нас найти",
         "secondaryHref": "/kontakty",
+        "address": "Санкт-Петербург, ул. Руставели, 29",
+        "consultLabel": "Получить консультацию",
+        "consultLead": "Расскажите, что ищете. Поможем сравнить модели и уточнить, что можно посмотреть в салоне.",
+        "consultComment": "Марка, тип техники, бюджет или вопрос",
         "image": "https://klassika-moto.ru/img/about.jpeg",
         "imageAlt": "Фасад мотосалона «Классика Мото» в Санкт-Петербурге с квадроциклами перед входом",
         "imageCaption": "САНКТ-ПЕТЕРБУРГ · УЛ. РУСТАВЕЛИ, 29",
@@ -989,6 +1015,11 @@
           "label": "Ссылка на политику"
         },
         {
+          "key": "hours",
+          "type": "input",
+          "label": "Часы работы"
+        },
+        {
           "key": "phone",
           "type": "input",
           "label": "Телефон"
@@ -997,6 +1028,26 @@
           "key": "phoneHref",
           "type": "input",
           "label": "tel: ссылка"
+        },
+        {
+          "key": "email",
+          "type": "input",
+          "label": "Email"
+        },
+        {
+          "key": "consultLabel",
+          "type": "input",
+          "label": "Кнопка консультации"
+        },
+        {
+          "key": "avitoLabel",
+          "type": "input",
+          "label": "Кнопка Avito: текст"
+        },
+        {
+          "key": "avitoHref",
+          "type": "input",
+          "label": "Кнопка Avito: ссылка"
         },
         {
           "key": "copyright",
@@ -1028,7 +1079,7 @@
         {
           "key": "salonLinks",
           "type": "pack",
-          "label": "Салон",
+          "label": "Компания",
           "itemFields": [
             {
               "key": "label",
@@ -1054,8 +1105,13 @@
         "consentLabel": "Согласен получать рассылку на условиях",
         "policyLabel": "Политики конфиденциальности",
         "policyHref": "https://klassika-moto.ru/data/politika.pdf",
+        "hours": "Ежедневно 09:00–21:00",
         "phone": "+7 (812) 336-98-88",
         "phoneHref": "tel:+78123369888",
+        "email": "info@ac-klassika.ru",
+        "consultLabel": "Получить консультацию",
+        "avitoLabel": "Мы на Avito",
+        "avitoHref": "https://www.avito.ru/brands/klassika-moto",
         "copyright": "© 2026 Классика Мото"
       }
     },
@@ -1215,7 +1271,7 @@
         "mapSrc": "https://yandex.ru/map-widget/v1/?text=%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3,%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%A0%D1%83%D1%81%D1%82%D0%B0%D0%B2%D0%B5%D0%BB%D0%B8,%2029",
         "mapTitle": "Карта: мотосалон «Классика Мото», улица Руставели, 29",
         "mapFoot": "РУСТАВЕЛИ, 29 · САНКТ-ПЕТЕРБУРГ",
-        "mapOpenLabel": "Открыть карту ↗"
+        "mapOpenLabel": "Открыть карту"
       }
     },
     {
@@ -1249,29 +1305,19 @@
           "label": "Placeholder комментария"
         },
         {
-          "key": "policyLabel",
+          "key": "consentLabel",
           "type": "input",
-          "label": "Текст ссылки на политику"
+          "label": "Текст согласия перед ссылкой"
+        },
+        {
+          "key": "consentPolicyLabel",
+          "type": "input",
+          "label": "Ссылка на политику в согласии"
         },
         {
           "key": "policyHref",
           "type": "input",
           "label": "Ссылка на политику"
-        },
-        {
-          "key": "failText",
-          "type": "textarea",
-          "label": "Текст при сбое формы"
-        },
-        {
-          "key": "callLabel",
-          "type": "input",
-          "label": "Ссылка «позвоните»"
-        },
-        {
-          "key": "phoneHref",
-          "type": "input",
-          "label": "tel: ссылка"
         }
       ],
       "defaultProps": {
@@ -1280,11 +1326,9 @@
         "phonePlaceholder": "+7 (___) ___-__-__",
         "commentLabel": "Комментарий (необязательно)",
         "commentPlaceholder": "Ваш вопрос или пожелания",
-        "policyLabel": "Политика конфиденциальности",
-        "policyHref": "https://klassika-moto.ru/data/politika.pdf",
-        "failText": "Если форма не отправится, данные останутся на месте — повторите или",
-        "callLabel": "позвоните в салон",
-        "phoneHref": "tel:+78123369888"
+        "consentLabel": "Согласен на обработку персональных данных на условиях",
+        "consentPolicyLabel": "Политики конфиденциальности",
+        "policyHref": "https://klassika-moto.ru/data/politika.pdf"
       }
     },
     {
@@ -1315,7 +1359,17 @@
         {
           "key": "ctaHref",
           "type": "input",
-          "label": "Ссылка CTA"
+          "label": "Ссылка CTA (пусто — открыть окно консультации)"
+        },
+        {
+          "key": "consultLead",
+          "type": "textarea",
+          "label": "Окно консультации: подзаголовок"
+        },
+        {
+          "key": "consultComment",
+          "type": "input",
+          "label": "Окно консультации: подсказка в комментарии"
         },
         {
           "key": "legalNote",
@@ -1383,6 +1437,11 @@
           "key": "faqTitle",
           "type": "input",
           "label": "FAQ: заголовок"
+        },
+        {
+          "key": "faqLead",
+          "type": "textarea",
+          "label": "FAQ: подзаголовок"
         },
         {
           "key": "programs",
@@ -1453,14 +1512,16 @@
         "eyebrow": "Покупателям / Финансирование",
         "title": "Кредит и лизинг",
         "lead": "Рассрочка и кредит на мототехнику. Сравните примеры условий, актуальные программы уточнит специалист.",
-        "ctaLabel": "Получить консультацию ↗",
-        "ctaHref": "#consult",
+        "ctaLabel": "Получить консультацию",
+        "ctaHref": "",
+        "consultLead": "Оставьте номер телефона — расскажем о доступных программах и поможем с заявкой.",
+        "consultComment": "Вопрос по кредиту или лизингу",
         "legalNote": "Программы не являются публичной офертой. Актуальные ставки, сроки и условия уточняйте у банков-партнёров перед оформлением.",
         "leasingNote": "Лизинг. Возможность оформления и условия для юридических лиц и ИП уточнит менеджер салона.",
         "benefitsEyebrow": "Как устроено",
         "benefitsTitle": "Оформление без лишних поездок",
         "benefitsText": "Заявку можно подать дистанционно. Мы поможем разобраться с условиями для выбранной техники.",
-        "phoneLinkLabel": "Позвонить в салон ↗",
+        "phoneLinkLabel": "Позвонить в салон",
         "phoneHref": "tel:+78123369888",
         "benefits": [
           {
@@ -1489,6 +1550,7 @@
         "legalBody": "Поддержку продаж в кредит и лизинг на исходной странице осуществляет TAMIN Sport (ООО «Тамингрупп») совместно с Банк ВТБ (ПАО), АО «ОТП Банк», АО «Кредит Европа Банк (Россия)» и ООО БАНК ОРАНЖЕВЫЙ. Указанные условия: возраст от 18 до 70 лет на дату погашения кредита, стаж на текущем месте работы не менее трёх месяцев, аннуитетные платежи. Банк вправе отказать в выдаче кредита. Перечень банков, ставки и условия требуют проверки перед публикацией.",
         "faqEyebrow": "Вопросы и ответы",
         "faqTitle": "Частые вопросы",
+        "faqLead": "Ответы об оформлении кредита и рассрочки.",
         "programs": [
           {
             "title": "Рассрочка",
@@ -1721,6 +1783,21 @@
           "label": "tel: ссылка"
         },
         {
+          "key": "consultLabel",
+          "type": "input",
+          "label": "Кнопка расчёта доставки"
+        },
+        {
+          "key": "consultLead",
+          "type": "textarea",
+          "label": "Окно консультации: подзаголовок"
+        },
+        {
+          "key": "consultComment",
+          "type": "input",
+          "label": "Окно консультации: подсказка в комментарии"
+        },
+        {
           "key": "methods",
           "type": "pack",
           "label": "Способы доставки",
@@ -1803,8 +1880,11 @@
         "ratesTitle": "Сроки и тарифы",
         "ratesLead": "Пример расчёта для квадроцикла 2300 × 1200 × 1400 мм по данным на 04.11.2025.",
         "disclaimer": "Стоимость носит справочный характер и включает обязательную обрешётку при отправке ТК. Актуальный расчёт и сроки подтверждаются перевозчиком при оформлении.",
-        "phoneLinkLabel": "Уточнить стоимость по телефону ↗",
+        "phoneLinkLabel": "Уточнить стоимость по телефону",
         "phoneHref": "tel:+78123369888",
+        "consultLabel": "Рассчитать доставку",
+        "consultLead": "Уточним стоимость с учётом габаритов техники, адреса и выбранного перевозчика.",
+        "consultComment": "Модель, город или адрес доставки",
         "methods": [
           {
             "index": "01",
@@ -1900,16 +1980,6 @@
           "label": "Лид"
         },
         {
-          "key": "catalogLabel",
-          "type": "input",
-          "label": "Ссылка на каталог"
-        },
-        {
-          "key": "catalogHref",
-          "type": "input",
-          "label": "Адрес каталога"
-        },
-        {
           "key": "items",
           "type": "pack",
           "label": "Карточки новостей",
@@ -1928,6 +1998,11 @@
               "key": "text",
               "type": "textarea",
               "label": "Описание"
+            },
+            {
+              "key": "category",
+              "type": "input",
+              "label": "Рубрика"
             },
             {
               "key": "dateLabel",
@@ -1976,11 +2051,10 @@
         "eyebrow": "Новости / Классика Мото",
         "title": "Новости",
         "lead": "Поступления мототехники, новые марки и события нашего салона в Санкт-Петербурге.",
-        "catalogLabel": "Смотреть каталог",
-        "catalogHref": "/katalog",
         "items": [
           {
             "href": "/novosti/tavrida-novyj-brend-v-klassika-moto",
+            "category": "Новый бренд",
             "title": "«Таврида» в «Классика Мото»",
             "text": "Рассказываем о новой марке мототехники, представленной в нашем салоне.",
             "dateLabel": "03.11.2026",
@@ -1993,6 +2067,7 @@
           },
           {
             "href": "/novosti/qjmotor-skoro-v-klassika-moto",
+            "category": "Новости салона",
             "title": "«Классика Мото» — дилер QJMOTOR",
             "text": "Знакомимся с модельным рядом марки и готовимся к новым поступлениям.",
             "dateLabel": "17.09.2026",
@@ -2005,6 +2080,7 @@
           },
           {
             "href": "/novosti/motocikly-honda-v-nalichii",
+            "category": "В наличии",
             "title": "Мотоциклы Honda в наличии",
             "text": "Информация о моделях Honda, доступных для знакомства в мотосалоне.",
             "dateLabel": "03.11.2025",
@@ -2017,6 +2093,7 @@
           },
           {
             "href": "/novosti/obnovlenie-ekspozicii-salona",
+            "category": "Мотосалон",
             "title": "Обновление экспозиции мотосалона",
             "text": "Новая расстановка техники в шоуруме и возможность посмотреть модели вблизи.",
             "dateLabel": "15.10.2025",
@@ -2029,6 +2106,7 @@
           },
           {
             "href": "/novosti/kvadrocikly-dlya-zagorodnyh-marshrutov",
+            "category": "Квадроциклы",
             "title": "Квадроциклы для загородных маршрутов",
             "text": "На что обратить внимание при знакомстве с утилитарной техникой.",
             "dateLabel": "25.09.2025",
@@ -2041,6 +2119,7 @@
           },
           {
             "href": "/novosti/podgotovka-k-zimnemu-sezonu",
+            "category": "Снегоходы",
             "title": "Подготовка к зимнему сезону",
             "text": "Коротко о подборе снегохода и вопросах, которые стоит обсудить перед покупкой.",
             "dateLabel": "08.09.2025",
@@ -2115,6 +2194,11 @@
               "label": "Логотип"
             },
             {
+              "key": "logoScale",
+              "type": "input",
+              "label": "Масштаб логотипа (1 = как есть)"
+            },
+            {
               "key": "logoContrast",
               "type": "checkbox",
               "label": "Контрастный фон логотипа"
@@ -2150,6 +2234,7 @@
             "categories": "atv",
             "categoryLabel": "Квадроциклы · Багги",
             "logo": "images/brands/marquee/hisun.png",
+            "logoScale": 1.25,
             "logoContrast": true,
             "desc": "Производитель мототехники с многолетней историей. Выпускает ATV и UTV под брендом HiSUN с 2003 года.",
             "catalogHref": "/katalog?brands=HiSUN"
@@ -2159,6 +2244,7 @@
             "categories": "atv",
             "categoryLabel": "Квадроциклы",
             "logo": "images/brands/marquee/tavrida.png",
+            "logoScale": 1.65,
             "desc": "Российский бренд техники, рассчитанной на сложные условия эксплуатации и бездорожье.",
             "catalogHref": "/katalog?brands=%D0%A2%D0%B0%D0%B2%D1%80%D0%B8%D0%B4%D0%B0"
           },
@@ -2175,6 +2261,7 @@
             "categories": "atv snow",
             "categoryLabel": "Квадроциклы · Снегоходы",
             "logo": "images/brands/marquee/russkaya-mekhanika.png",
+            "logoScale": 1.25,
             "fallbackLabel": "РМ",
             "desc": "Производитель снегоходов и мотовездеходов из Рыбинска.",
             "catalogHref": "/katalog?brands=%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B0%D1%8F%20%D0%9C%D0%B5%D1%85%D0%B0%D0%BD%D0%B8%D0%BA%D0%B0"
@@ -2184,6 +2271,7 @@
             "categories": "atv",
             "categoryLabel": "Квадроциклы",
             "logo": "images/brands/marquee/hnd.png",
+            "logoScale": 1.2,
             "desc": "Бренд, созданный командой российского дистрибьютора мототехники Honda.",
             "catalogHref": "/katalog?brands=HND"
           },
@@ -2192,6 +2280,7 @@
             "categories": "moto",
             "categoryLabel": "Мотоциклы",
             "logo": "images/brands/marquee/honda.png",
+            "logoScale": 1.55,
             "desc": "Японский производитель мототехники с историей с 1948 года.",
             "catalogHref": "/katalog?brands=Honda"
           },
@@ -2200,6 +2289,7 @@
             "categories": "moto",
             "categoryLabel": "Мотоциклы · Эндуро",
             "logo": "images/brands/marquee/progasi.png",
+            "logoScale": 1.4,
             "logoContrast": true,
             "desc": "Бренд эндуро-мотоциклов и питбайков, основанный в Испании.",
             "catalogHref": "/katalog?brands=Progasi"
@@ -2209,6 +2299,7 @@
             "categories": "moto",
             "categoryLabel": "Мотоциклы",
             "logo": "images/brands/marquee/qjmotor.png",
+            "logoScale": 1.12,
             "desc": "Производитель мотоциклов и двигателей, основанный в 1985 году. Входит в Geely Technology Group.",
             "catalogHref": "/katalog?brands=QJMOTOR"
           },
@@ -2217,6 +2308,7 @@
             "categories": "moto",
             "categoryLabel": "Мотоциклы",
             "logo": "images/brands/marquee/benelli.png",
+            "logoScale": 1.45,
             "logoContrast": true,
             "desc": "Итальянская мотоциклетная марка, история которой начинается в 1911 году.",
             "catalogHref": "/katalog?brands=Benelli"

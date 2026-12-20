@@ -1,8 +1,8 @@
 ---
+import Arrow from '../ui/Arrow.astro'
 import { themeAsset } from '../../lib/assets'
-import { list, mergeProps, resolveImage } from '../../lib/props'
+import { list, mergeProps, resolveImage, stripArrow } from '../../lib/props'
 import Container from '../ui/Container.astro'
-import Eyebrow from '../ui/Eyebrow.astro'
 import Section from '../ui/Section.astro'
 
 type Props = { type: string; props?: Record<string, unknown>; assetBaseUrl?: string; floors?: unknown[] }
@@ -22,7 +22,6 @@ type Slide = {
 
 const defaults = {
   ariaLabel: 'Виды мототехники',
-  eyebrow: 'Найди свой формат движения',
   slides: [
     {
       kicker: '01 / Вне асфальта',
@@ -65,7 +64,6 @@ const pad = (n: number) => String(n).padStart(2, '0')
 <Section class="path-intro" id="journey" dataBlock="journey_showcase" pad="flush" ariaLabel={String(p.ariaLabel)}>
   <Container class="path-pinned">
     <div class="showcase-top">
-      <Eyebrow class="eyebrow">{String(p.eyebrow)}</Eyebrow>
       <div class="showcase-counter"><b id="showcase-number">01</b> / {pad(slides.length)}</div>
     </div>
     <div class="showcase-progress" aria-hidden="true"><span id="showcase-progress"></span></div>
@@ -86,7 +84,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
               <h2>{slide.title}</h2>
               <p>{slide.text}</p>
               <a class="showcase-link" href="#catalog" data-show-category={slide.category || undefined}>
-                {slide.linkLabel || 'Смотреть модели'} <span aria-hidden="true">⟶</span>
+                {stripArrow(slide.linkLabel || 'Смотреть модели')} <Arrow />
               </a>
             </div>
             <div class="showcase-visual">
@@ -101,11 +99,6 @@ const pad = (n: number) => String(n).padStart(2, '0')
           </article>
         ))
       }
-    </div>
-    <div class="showcase-bottom">
-      <div class="showcase-dots" aria-hidden="true">
-        {slides.map((_, index) => <span class={index === 0 ? 'active' : undefined}></span>)}
-      </div>
     </div>
   </Container>
 </Section>

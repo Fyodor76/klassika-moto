@@ -1,6 +1,7 @@
 ---
+import Arrow from '../ui/Arrow.astro'
 import { themeAsset } from '../../lib/assets'
-import { list, mergeProps, resolveImage } from '../../lib/props'
+import { list, mergeProps, resolveImage, stripArrow } from '../../lib/props'
 import { sitePath } from '../../lib/sitePath'
 import Button from '../ui/Button.astro'
 import Container from '../ui/Container.astro'
@@ -148,7 +149,7 @@ const tabs = list<TypeTab>(p.tabs, defaults.tabs)
     </div>
     <p class="catalog-more">
       <a href={sitePath(String(p.moreHref))}
-        >{String(p.moreLabel)} <span aria-hidden="true">→</span></a
+        >{stripArrow(p.moreLabel)} <Arrow /></a
       >
     </p>
   </Container>

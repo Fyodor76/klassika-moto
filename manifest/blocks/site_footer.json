@@ -50,6 +50,11 @@
       "label": "Ссылка на политику"
     },
     {
+      "key": "hours",
+      "type": "input",
+      "label": "Часы работы"
+    },
+    {
       "key": "phone",
       "type": "input",
       "label": "Телефон"
@@ -58,6 +63,26 @@
       "key": "phoneHref",
       "type": "input",
       "label": "tel: ссылка"
+    },
+    {
+      "key": "email",
+      "type": "input",
+      "label": "Email"
+    },
+    {
+      "key": "consultLabel",
+      "type": "input",
+      "label": "Кнопка консультации"
+    },
+    {
+      "key": "avitoLabel",
+      "type": "input",
+      "label": "Кнопка Avito: текст"
+    },
+    {
+      "key": "avitoHref",
+      "type": "input",
+      "label": "Кнопка Avito: ссылка"
     },
     {
       "key": "copyright",
@@ -89,7 +114,7 @@
     {
       "key": "salonLinks",
       "type": "pack",
-      "label": "Салон",
+      "label": "Компания",
       "itemFields": [
         {
           "key": "label",
@@ -115,8 +140,13 @@
     "consentLabel": "Согласен получать рассылку на условиях",
     "policyLabel": "Политики конфиденциальности",
     "policyHref": "https://klassika-moto.ru/data/politika.pdf",
+    "hours": "Ежедневно 09:00–21:00",
     "phone": "+7 (812) 336-98-88",
     "phoneHref": "tel:+78123369888",
+    "email": "info@ac-klassika.ru",
+    "consultLabel": "Получить консультацию",
+    "avitoLabel": "Мы на Avito",
+    "avitoHref": "https://www.avito.ru/brands/klassika-moto",
     "copyright": "© 2026 Классика Мото"
   }
 }

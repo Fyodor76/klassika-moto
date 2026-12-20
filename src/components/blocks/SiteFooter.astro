@@ -2,9 +2,9 @@
 import { themeAsset } from '../../lib/assets'
 import { list, mergeProps, resolveImage } from '../../lib/props'
 import { sitePath } from '../../lib/sitePath'
+import Arrow from '../ui/Arrow.astro'
 import Button from '../ui/Button.astro'
 import Container from '../ui/Container.astro'
-
 type Props = { type: string; props?: Record<string, unknown>; assetBaseUrl?: string; floors?: unknown[] }
 
 const asset = (rel: string) => themeAsset(Astro.props.assetBaseUrl, rel)
@@ -28,26 +28,28 @@ const defaults = {
   logo: 'images/logo-moto.svg',
   logoWidth: 213,
   logoHeight: 33,
-  addressLines: ['Санкт-Петербург, ул. Руставели, 29.', 'Метро «Академическая».'] as string[],
+  addressLines: ['Санкт-Петербург, ул. Руставели, 29', 'Метро «Академическая»'] as string[],
+  hours: 'Ежедневно 09:00–21:00',
   phone: '+7 (812) 336-98-88',
   phoneHref: 'tel:+78123369888',
-  navTitle: 'Навигация',
+  email: 'info@ac-klassika.ru',
+  consultLabel: 'Получить консультацию',
+  avitoLabel: 'Мы на Avito',
+  avitoHref: 'https://www.avito.ru/brands/klassika-moto',
+  navTitle: 'Покупателям',
   navLinks: [
     { label: 'Каталог', href: '/katalog', category: 'moto' },
     { label: 'Бренды', href: '/brendy' },
     { label: 'Кредит и лизинг', href: '/kredit-i-lizing' },
     { label: 'Доставка', href: '/dostavka' },
-    { label: 'Новости и акции', href: '/novosti' },
-    { label: 'Помочь выбрать', href: '/#consult' },
   ] as FooterLink[],
-  salonTitle: 'Салон',
+  salonTitle: 'Компания',
   salonLinks: [
-    { label: 'Полный каталог салона', href: '/katalog' },
-    { label: 'Все бренды салона', href: '/brendy' },
     { label: 'О компании', href: '/o-kompanii' },
+    { label: 'Новости и акции', href: '/novosti' },
     { label: 'Контакты', href: '/kontakty' },
-    { label: 'Политика конфиденциальности', href: 'https://klassika-moto.ru/data/politika.pdf' },
   ] as FooterLink[],
+  policyFooterLabel: 'Политика конфиденциальности',
   copyright: '© 2026 Классика Мото',
 }
 
@@ -128,7 +130,7 @@ const logo = resolveImage(p.logo, Astro.props.assetBaseUrl) || asset(defaults.lo
 
   <div class="footer-main">
     <Container class="footer-top">
-      <div>
+      <div class="footer-brand">
         <a class="logo" href="/" aria-label={String(p.brandName)}
           ><img
             src={logo}
@@ -137,7 +139,32 @@ const logo = resolveImage(p.logo, Astro.props.assetBaseUrl) || asset(defaults.lo
             height={Number(p.logoHeight) || 33}
           /></a
         >
-        <p>
+        <div class="footer-brand__actions">
+          <Button class="footer-consult" variant="solid" size="sm" dataOpenConsult>
+            {String(p.consultLabel)}
+            <Arrow />
+          </Button>
+          {
+            p.avitoHref ? (
+              <Button
+                class="footer-avito"
+                href={String(p.avitoHref)}
+                variant="ghost"
+                size="sm"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {String(p.avitoLabel)}
+                <Arrow out />
+              </Button>
+            ) : null
+          }
+        </div>
+      </div>
+      <div class="footer-contacts">
+        <a class="footer-phone" href={String(p.phoneHref)}>{String(p.phone)}</a>
+        {p.email ? <a class="footer-email" href={`mailto:${String(p.email)}`}>{String(p.email)}</a> : null}
+        <address class="footer-address">
           {
             addressLines.map((line, index) => (
               <>
@@ -146,8 +173,8 @@ const logo = resolveImage(p.logo, Astro.props.assetBaseUrl) || asset(defaults.lo
               </>
             ))
           }
-        </p>
-        <a href={String(p.phoneHref)}>{String(p.phone)}</a>
+          {p.hours ? <span class="footer-hours">{String(p.hours)}</span> : null}
+        </address>
       </div>
       <nav>
         <strong>{String(p.navTitle)}</strong>
@@ -166,6 +193,7 @@ const logo = resolveImage(p.logo, Astro.props.assetBaseUrl) || asset(defaults.lo
     </Container>
     <Container class="footer-bottom">
       <span>{String(p.copyright)}</span>
+      <a href={String(p.policyHref)} target="_blank" rel="noopener noreferrer">{String(p.policyFooterLabel)}</a>
     </Container>
   </div>
 </footer>

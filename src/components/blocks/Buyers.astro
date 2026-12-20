@@ -1,6 +1,7 @@
 ---
+import Arrow from '../ui/Arrow.astro'
 import { themeAsset } from '../../lib/assets'
-import { list, mergeProps, resolveImage } from '../../lib/props'
+import { list, mergeProps, resolveImage, stripArrow } from '../../lib/props'
 import { sitePath } from '../../lib/sitePath'
 import Container from '../ui/Container.astro'
 import Section from '../ui/Section.astro'
@@ -68,7 +69,7 @@ const rows = list<BuyerRow>(p.rows, defaults.rows)
             <h3 class="moto-buyers__subtitle">{row.subtitle}</h3>
             <p class="moto-buyers__description">{row.text}</p>
             <a class="moto-buyers__link" href={sitePath(row.linkHref)}>
-              {row.linkLabel} <span aria-hidden="true">⟶</span>
+              {stripArrow(row.linkLabel)} <Arrow />
             </a>
           </div>
           <div class="photo-zoom">

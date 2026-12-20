@@ -3,6 +3,7 @@ import { themeAsset } from '../../lib/assets'
 import { mergeProps, resolveImage, textList } from '../../lib/props'
 import { sitePath } from '../../lib/sitePath'
 import Container from '../ui/Container.astro'
+import Eyebrow from '../ui/Eyebrow.astro'
 import Section from '../ui/Section.astro'
 
 type Props = { type: string; props?: Record<string, unknown>; assetBaseUrl?: string; floors?: unknown[] }
@@ -80,6 +81,7 @@ const imageAlt = String(p.imageAlt || title)
             ) : null
           }
 
+          <Eyebrow />
           <h1 class="news-article__title" id="news-article-title" itemprop="headline">
             {title}
           </h1>

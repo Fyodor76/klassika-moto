@@ -1,5 +1,7 @@
 /* Theme entry: UI kit + pages + home sections */
 @import "./fonts.css";
+@import "./typography.css";
 @import "./ui.css";
 @import "./pages.css";
 @import "./home.css";
+@import "./product-card.css";

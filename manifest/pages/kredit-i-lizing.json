@@ -2,5 +2,5 @@
   "order": 40,
   "uri": "/kredit-i-lizing",
   "title": "Кредит и лизинг",
-  "blocks": ["site_nav", "credit_page", "consult_form", "site_footer", "site_chrome"]
+  "blocks": ["site_nav", "credit_page", "site_footer", "site_chrome"]
 }

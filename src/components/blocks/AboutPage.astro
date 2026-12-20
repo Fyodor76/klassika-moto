@@ -1,6 +1,7 @@
 ---
+import Arrow from '../ui/Arrow.astro'
 import { themeAsset } from '../../lib/assets'
-import { list, mergeProps, resolveImage } from '../../lib/props'
+import { list, mergeProps, resolveImage, stripArrow } from '../../lib/props'
 import { sitePath } from '../../lib/sitePath'
 import Button from '../ui/Button.astro'
 import Container from '../ui/Container.astro'
@@ -27,6 +28,10 @@ const defaults = {
   primaryHref: '/katalog',
   secondaryLabel: 'Как нас найти',
   secondaryHref: '/kontakty',
+  address: 'Санкт-Петербург, ул. Руставели, 29',
+  consultLabel: 'Получить консультацию',
+  consultLead: 'Расскажите, что ищете. Поможем сравнить модели и уточнить, что можно посмотреть в салоне.',
+  consultComment: 'Марка, тип техники, бюджет или вопрос',
   image: 'https://klassika-moto.ru/img/about.jpeg',
   imageAlt: 'Фасад мотосалона «Классика Мото» в Санкт-Петербурге с квадроциклами перед входом',
   imageCaption: 'САНКТ-ПЕТЕРБУРГ · УЛ. РУСТАВЕЛИ, 29',
@@ -58,7 +63,7 @@ const image = resolveImage(p.image, Astro.props.assetBaseUrl) || String(p.image)
 ---
 
 <div data-block="about_page">
-  <Section class="about-page" ariaLabelledby="about-title" pad="default" tone="cream">
+  <Section class="km-section--page-start about-page" ariaLabelledby="about-title" pad="default" tone="cream">
     <Container>
       <Grid cols="split" align="center" gap="lg" class="about-page__hero">
         <div>
@@ -70,14 +75,26 @@ const image = resolveImage(p.image, Astro.props.assetBaseUrl) || String(p.image)
           <p class="about-page__slogan">{String(p.slogan)}</p>
           <Lead class="about-page__lead">{String(p.lead)}</Lead>
           <p class="km-body about-page__body">{String(p.body)}</p>
-          <div class="km-actions about-page__actions">
+          <div class="about-page__actions">
             <Button href={sitePath(String(p.primaryHref))} variant="solid">
-              {String(p.primaryLabel)} <span aria-hidden="true">↗</span>
+              {stripArrow(p.primaryLabel)} <Arrow />
             </Button>
-            <Button href={sitePath(String(p.secondaryHref))} variant="text-muted">
-              {String(p.secondaryLabel)} ↗
+            <Button
+              variant="ghost"
+              dataOpenConsult
+              dataConsultLead={String(p.consultLead)}
+              dataConsultComment={String(p.consultComment)}
+            >
+              {stripArrow(p.consultLabel)} <Arrow />
             </Button>
           </div>
+          <p class="about-page__place">
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <path d="M8 1.6a4.6 4.6 0 0 0-4.6 4.6c0 3.4 4.6 8.2 4.6 8.2s4.6-4.8 4.6-8.2A4.6 4.6 0 0 0 8 1.6Zm0 6.3a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4Z" fill="currentColor"></path>
+            </svg>
+            <span>{String(p.address)}</span>
+            <a href={sitePath(String(p.secondaryHref))}>{stripArrow(p.secondaryLabel)}</a>
+          </p>
         </div>
         <div>
           <figure class="about-page__photo">
@@ -92,9 +109,9 @@ const image = resolveImage(p.image, Astro.props.assetBaseUrl) || String(p.image)
     </Container>
   </Section>
 
-  <Section class="about-page__benefits" tone="night" pad="default">
+  <Section class="about-page__benefits" tone="cream" pad="default">
     <Container>
-      <Eyebrow variant="light">{String(p.benefitsEyebrow)}</Eyebrow>
+      <Eyebrow variant="muted">{String(p.benefitsEyebrow)}</Eyebrow>
       <PageTitle as="h2" class="about-page__benefits-title">{String(p.benefitsTitle)}</PageTitle>
       <div class="about-page__benefit-grid">
         {

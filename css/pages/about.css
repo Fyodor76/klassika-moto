@@ -7,18 +7,63 @@
   color: var(--red);
 }
 .about-page__slogan {
-  font: 500 clamp(23px, 2.4vw, 36px) / 1.3 Oswald, Impact, sans-serif;
-  margin: 0 0 27px;
+  font: var(--fw-medium) var(--fs-h3) / var(--lh-tight) var(--font-display);
+  margin: 0 0 var(--km-space-5);
 }
 .about-page__lead {
-  font-weight: 600;
-  margin-bottom: 12px;
+  font-weight: var(--fw-semibold);
+  margin-bottom: var(--km-space-3);
 }
 .about-page__body {
   margin-top: 0;
 }
 .about-page__actions {
-  margin-top: 35px;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--km-space-2);
+  width: max-content;
+  max-width: none;
+  margin-top: var(--km-space-6);
+}
+.about-page__actions .km-btn {
+  width: auto;
+  flex: none;
+  padding-inline: var(--km-space-4);
+  white-space: nowrap;
+}
+.about-page__actions .km-btn--ghost {
+  color: #111315;
+  border-color: #111315;
+}
+.about-page__actions .km-btn--ghost:hover,
+.about-page__actions .km-btn--ghost:focus-visible {
+  color: var(--red);
+  border-color: var(--red);
+}
+.about-page__place {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--km-space-2) var(--km-space-3);
+  margin: var(--km-space-4) 0 0;
+  color: #5c6160;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-snug);
+}
+.about-page__place svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: var(--red);
+}
+.about-page__place a {
+  color: #111315;
+  font-weight: var(--fw-bold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.about-page__place a:hover {
+  color: var(--red);
 }
 .about-page__photo {
   aspect-ratio: 1.12;
@@ -36,11 +81,11 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 12px;
-  font-size: 10px;
-  font-weight: 700;
+  margin-top: var(--km-space-3);
+  font-size: var(--t-label);
+  font-weight: var(--fw-label);
   color: #697071;
-  letter-spacing: 0.075em;
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
 }
 .about-page__redline {
@@ -48,43 +93,59 @@
   background: var(--red);
   width: 48px;
 }
+.about-page__benefits.km-section {
+  padding-block: var(--km-section-y);
+  background: #f3f1ed;
+  color: #111315;
+}
 .about-page__benefits-title {
-  font-size: clamp(36px, 3.8vw, 60px);
-  font-weight: 500;
-  line-height: 1.15;
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-title);
   text-transform: none;
-  margin: 8px 0 55px;
+  margin: var(--km-space-2) 0 var(--km-stack);
+  color: #111315;
 }
 .about-page__benefit-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid #ffffff3a;
+  border-top: 1px solid #d7d5cf;
   gap: 0;
 }
 .about-page__benefit {
-  padding: 34px 32px 35px 0;
-  min-height: 280px;
+  padding: var(--km-space-6) var(--km-space-6) 0 0;
 }
 .about-page__benefit + .about-page__benefit {
-  border-left: 1px solid #ffffff30;
-  padding-left: 34px;
+  border-left: 1px solid #d7d5cf;
+  padding-left: var(--km-space-6);
 }
 .about-page__benefit-num {
-  color: #f35a6c;
-  font: 500 17px Oswald, sans-serif;
+  color: var(--red);
+  font: var(--fw-medium) var(--fs-lead) var(--font-display);
 }
 .about-page__benefit h3 {
-  font: 500 clamp(26px, 2.4vw, 37px) / 1.18 Oswald, sans-serif;
-  margin: 47px 0 17px;
+  font: var(--fw-medium) var(--fs-h3) / var(--lh-title) var(--font-display);
+  margin: var(--km-space-6) 0 var(--km-space-4);
+  color: #111315;
 }
 .about-page__benefit p {
   max-width: 335px;
-  font-size: 14px;
-  line-height: 1.8;
-  color: #b9babb;
+  font-size: var(--t-text);
+  line-height: var(--lh-body);
+  color: #5c6160;
   margin: 0;
 }
 
+@media (max-width: 1079px) and (min-width: 851px) {
+  .about-page__actions {
+    flex-direction: column;
+    width: min(100%, 320px);
+  }
+  .about-page__actions .km-btn {
+    width: 100%;
+    padding-inline: var(--km-space-6);
+  }
+}
 @media (max-width: 850px) {
   .about-page__photo {
     aspect-ratio: 1.6;
@@ -96,21 +157,31 @@
   .about-page__benefit + .about-page__benefit {
     min-height: 0;
     border-left: 0;
-    border-bottom: 1px solid #ffffff30;
-    padding: 28px 0;
+    border-bottom: 1px solid #d7d5cf;
+    padding: var(--km-space-4) 0;
   }
   .about-page__benefit h3 {
-    margin: 20px 0 10px;
+    margin: var(--km-space-3) 0 6px;
+  }
+  .about-page__benefits.km-section {
+    padding-block: var(--km-section-y);
   }
   .about-page__slogan {
-    font-size: 28px;
+    font-size: var(--fs-h3);
   }
 }
 @media (max-width: 600px) {
+  .about-page__actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .about-page__actions .km-btn {
+    width: 100%;
+  }
   .about-page__slogan {
-    font-size: 25px;
+    font-size: var(--fs-h3);
   }
   .about-page__benefits-title {
-    margin-bottom: 31px;
+    margin-bottom: var(--km-space-5);
   }
 }

@@ -9,11 +9,9 @@ const defaults = {
   phonePlaceholder: '+7 (___) ___-__-__',
   commentLabel: 'Комментарий (необязательно)',
   commentPlaceholder: 'Ваш вопрос или пожелания',
-  policyLabel: 'Политика конфиденциальности',
+  consentLabel: 'Согласен на обработку персональных данных на условиях',
+  consentPolicyLabel: 'Политики конфиденциальности',
   policyHref: 'https://klassika-moto.ru/data/politika.pdf',
-  failText: 'Если форма не отправится, данные останутся на месте — повторите или',
-  callLabel: 'позвоните в салон',
-  phoneHref: 'tel:+78123369888',
 }
 
 const p = mergeProps(defaults, Astro.props.props)
@@ -47,11 +45,15 @@ const p = mergeProps(defaults, Astro.props.props)
         rows="3"
         placeholder={String(p.commentPlaceholder)}></textarea>
     </div>
+    <label class="form-consent" for="dialog-consent">
+      <input id="dialog-consent" type="checkbox" name="consent" />
+      <span>
+        {String(p.consentLabel)}{' '}
+        <a href={String(p.policyHref)} target="_blank" rel="noopener noreferrer">{String(p.consentPolicyLabel)}</a>
+      </span>
+    </label>
+    <p class="field-error" id="dialog-consent-error" hidden></p>
     <button class="cta" id="dialog-submit" type="submit"></button>
     <p class="form-status" id="dialog-status" role="status"></p>
-    <p class="fine">
-      <a href={String(p.policyHref)}>{String(p.policyLabel)}</a>. {String(p.failText)}
-      <a href={String(p.phoneHref)}>{String(p.callLabel)}</a>.
-    </p>
   </form>
 </dialog>

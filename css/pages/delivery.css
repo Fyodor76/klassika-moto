@@ -1,16 +1,19 @@
 /* —— Доставка —— */
+.delivery-page .km-section--page-start {
+  padding-top: var(--km-page-top);
+}
 .delivery-page__intro {
   margin-bottom: 0;
 }
 .delivery-page__methods {
-  margin-top: 42px;
+  margin-top: var(--km-stack);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   background: var(--night);
   color: var(--cream);
 }
 .delivery-page__method {
-  padding: 34px 32px 42px;
+  padding: var(--km-space-6);
   border-right: 1px solid #ffffff27;
 }
 .delivery-page__method:last-child {
@@ -18,26 +21,26 @@
 }
 .delivery-page__idx {
   color: #ed6877;
-  font: 500 16px Oswald, sans-serif;
+  font: var(--fw-medium) var(--fs-body) var(--font-display);
 }
 .delivery-page__method h2 {
-  font: 500 33px / 1.2 Oswald, sans-serif;
-  margin: 34px 0 15px;
+  font: var(--fw-medium) var(--fs-h3) / var(--lh-title) var(--font-display);
+  margin: var(--km-space-6) 0 var(--km-space-4);
 }
 .delivery-page__method p {
-  font-size: 14px;
-  line-height: 1.85;
+  font-size: var(--t-text);
+  line-height: var(--lh-body);
   color: #b7bab8;
   margin: 0;
 }
 .delivery-page__summary {
   color: #717471;
-  font-size: 12px;
-  line-height: 1.75;
-  margin: 16px 0 0;
+  font-size: var(--t-note);
+  line-height: var(--lh-body);
+  margin: var(--km-space-4) 0 0;
 }
 .delivery-page__sectionhead {
-  margin-bottom: 35px;
+  margin-bottom: var(--km-stack);
 }
 .delivery-page__steps {
   list-style: none;
@@ -48,21 +51,21 @@
 .delivery-page__steps li {
   display: grid;
   grid-template-columns: 130px 1fr;
-  gap: 25px;
+  gap: var(--km-space-5);
   border-bottom: 1px solid #ceccc6;
-  padding: 25px 0;
+  padding: var(--km-space-5) 0;
 }
 .delivery-page__steps li > span {
-  font: 500 41px Oswald, sans-serif;
+  font: var(--fw-medium) var(--fs-h2) var(--font-display);
   color: var(--red);
 }
 .delivery-page__steps h3 {
-  font: 500 27px Oswald, sans-serif;
-  margin: 0 0 7px;
+  font: var(--fw-medium) var(--fs-h4) var(--font-display);
+  margin: 0 0 var(--km-space-2);
 }
 .delivery-page__steps li p {
-  font-size: 14px;
-  line-height: 1.7;
+  font-size: var(--t-text);
+  line-height: var(--lh-body);
   color: #656764;
   margin: 0;
 }
@@ -70,16 +73,16 @@
   display: flex;
   justify-content: space-between;
   align-items: end;
-  gap: 40px;
-  margin-bottom: 30px;
+  gap: var(--km-space-7);
+  margin-bottom: var(--km-space-6);
 }
 .delivery-page__rateshead .km-title {
   margin-bottom: 0;
 }
 .delivery-page__rateshead p {
-  font-size: 12px;
+  font-size: var(--t-note);
   color: #b9bbb9;
-  line-height: 1.8;
+  line-height: var(--lh-body);
   max-width: 440px;
   margin: 0;
 }
@@ -90,65 +93,69 @@
   border-collapse: collapse;
   min-width: 780px;
   width: 100%;
-  font-size: 13px;
+  font-size: var(--fs-xs);
 }
 .delivery-page__rates th,
 .delivery-page__rates td {
   text-align: left;
-  padding: 20px 14px;
+  padding: var(--km-space-5) var(--km-space-4);
   border-bottom: 1px solid #ffffff25;
 }
 .delivery-page__rates thead th {
-  font-size: 11px;
-  letter-spacing: 0.06em;
+  font-size: var(--t-label);
+  letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: #afb1af;
+  font-weight: var(--fw-label);
 }
 .delivery-page__rates tbody th {
-  font-weight: 800;
+  font-weight: var(--fw-black);
 }
 .delivery-page__rates tbody td:last-child {
   color: #fff;
-  font-weight: 800;
+  font-weight: var(--fw-black);
 }
 .delivery-page__disclaimer {
-  font-size: 12px;
+  font-size: var(--t-note);
   color: #b3b5b3;
-  line-height: 1.7;
+  line-height: var(--lh-body);
   max-width: 920px;
-  margin: 18px 0 10px;
+  margin: var(--km-space-4) 0 var(--km-space-3);
 }
 .delivery-page__rates .km-btn--text {
   color: var(--cream);
   border-bottom-color: var(--red);
 }
+.delivery-page__actions {
+  margin-top: var(--km-space-5);
+}
 @media (max-width: 850px) {
   .delivery-page__methods {
     grid-template-columns: 1fr;
-    margin-top: 30px;
+    margin-top: var(--km-stack);
   }
   .delivery-page__method {
     border-right: 0;
     border-bottom: 1px solid #ffffff28;
-    padding: 25px;
+    padding: var(--km-space-5);
   }
   .delivery-page__method:last-child {
     border: 0;
   }
   .delivery-page__method h2 {
-    margin: 14px 0;
+    margin: var(--km-space-4) 0;
   }
   .delivery-page__steps li {
     grid-template-columns: 55px 1fr;
-    gap: 14px;
+    gap: var(--km-space-4);
   }
   .delivery-page__steps li > span {
-    font-size: 30px;
+    font-size: var(--fs-price);
   }
   .delivery-page__rateshead {
     display: block;
   }
   .delivery-page__rateshead p {
-    margin-top: 15px;
+    margin-top: var(--km-space-4);
   }
 }

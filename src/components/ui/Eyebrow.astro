@@ -8,7 +8,6 @@ type Props = {
   as?: 'p' | 'div' | 'span'
 }
 
-const Tag = Astro.props.as || 'p'
 const variant = Astro.props.variant || 'default'
 const className = [
   'km-eyebrow',
@@ -19,4 +18,4 @@ const className = [
   .join(' ')
 ---
 
-<Tag class={className} id={Astro.props.id}><slot /></Tag>
+<span class={className} id={Astro.props.id} aria-hidden="true"></span>
