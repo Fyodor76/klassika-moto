@@ -411,7 +411,10 @@ export function CatalogApp({ assetBaseUrl, labels, products }: CatalogMountProps
               hidden={sorted.length <= visibleLimit}
               onClick={() => setVisibleLimit((n) => n + 6)}
             >
-              {labels.loadMoreLabel}
+              {labels.loadMoreLabel}{' '}
+              <svg className="km-arrow km-arrow--down" viewBox="0 0 12 16" aria-hidden="true" focusable="false">
+                <path d="M6 1v13M1.5 9.5 6 14l4.5-4.5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square" />
+              </svg>
             </button>
             <span className="catalog-page__loaded">
               {sorted.length

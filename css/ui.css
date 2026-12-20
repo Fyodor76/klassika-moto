@@ -231,8 +231,34 @@
   transition: transform 0.2s ease;
 }
 
+svg.km-arrow {
+  width: 1.05em;
+  height: 0.8em;
+  overflow: visible;
+  vertical-align: -0.05em;
+}
+
+svg.km-arrow--out {
+  width: 0.75em;
+  height: 0.75em;
+}
+
+svg.km-arrow--down {
+  width: 0.8em;
+  height: 1.05em;
+  vertical-align: -0.15em;
+}
+
 :is(a, button):is(:hover, :focus-visible) .km-arrow {
   transform: translateX(4px);
+}
+
+:is(a, button):is(:hover, :focus-visible) .km-arrow--left {
+  transform: translateX(-4px);
+}
+
+:is(a, button):is(:hover, :focus-visible) .km-arrow--down {
+  transform: translateY(3px);
 }
 
 :is(a, button):is(:hover, :focus-visible) .km-arrow--out {

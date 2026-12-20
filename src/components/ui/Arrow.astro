@@ -2,10 +2,23 @@
 type Props = {
   /** Внешний ресурс, звонок или новая вкладка — диагональная стрелка. */
   out?: boolean
+  /** Направление обычной стрелки. */
+  dir?: 'right' | 'left' | 'down'
   class?: string
 }
 
-const className = ['km-arrow', Astro.props.out ? 'km-arrow--out' : '', Astro.props.class].filter(Boolean).join(' ')
+const dir = Astro.props.out ? 'out' : Astro.props.dir || 'right'
+const className = ['km-arrow', dir !== 'right' ? `km-arrow--${dir}` : '', Astro.props.class].filter(Boolean).join(' ')
+const shapes = {
+  right: { viewBox: '0 0 16 12', d: 'M1 6h13M9.5 1.5 14 6l-4.5 4.5' },
+  left: { viewBox: '0 0 16 12', d: 'M15 6H2M6.5 1.5 2 6l4.5 4.5' },
+  down: { viewBox: '0 0 12 16', d: 'M6 1v13M1.5 9.5 6 14l4.5-4.5' },
+  out: { viewBox: '0 0 12 12', d: 'M2.2 9.8 9.8 2.2M4.2 2.2h5.6v5.6' },
+}
+const shape = shapes[dir]
 ---
 
-<span class={className} aria-hidden="true">{Astro.props.out ? '↗' : '→'}</span>
+{/* SVG, а не символ: iOS рисует стрелки-символы как эмодзи. */}
+<svg class={className} viewBox={shape.viewBox} aria-hidden="true" focusable="false">
+  <path d={shape.d} fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" />
+</svg>

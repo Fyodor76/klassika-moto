@@ -21,6 +21,7 @@ type Similar = {
   title: string
   meta: string
   priceLabel: string
+  priceOldLabel?: string
   image: string
   alt?: string
 }
@@ -128,6 +129,13 @@ const requestLabel = String(
 )
 
 const img = (src: string) => resolveImage(src, assetBase) || asset(src)
+
+const rub = (value: unknown) => Number(String(value ?? '').replace(/\D/g, '')) || 0
+const money = (value: number) => `${new Intl.NumberFormat('ru-RU').format(value)} ₽`
+const priceLabel = String(p.priceLabel)
+const priceOldLabel = String(p.priceOldLabel || '')
+const saving = rub(priceOldLabel) - rub(priceLabel)
+const onSale = rub(priceLabel) > 0 && saving > 0
 ---
 
 <article data-block="model_page" id="model-page">
@@ -164,13 +172,13 @@ const img = (src: string) => resolveImage(src, assetBase) || asset(src)
             <div class="model-page__thumbs" data-model-thumbs></div>
             <div class="model-page__controls">
               <button class="model-page__arrow" type="button" data-model-prev aria-label="Предыдущий кадр">
-                ←
+                <Arrow dir="left" />
               </button>
               <span class="model-page__num" aria-live="polite" aria-atomic="true">
                 <b data-model-index>01</b><i>/</i><span data-model-total>{String(gallery.length).padStart(2, '0')}</span>
               </span>
               <button class="model-page__arrow" type="button" data-model-next aria-label="Следующий кадр">
-                →
+                <Arrow />
               </button>
             </div>
           </div>
@@ -184,7 +192,19 @@ const img = (src: string) => resolveImage(src, assetBase) || asset(src)
           <p class:list={['model-page__stock', { 'model-page__stock--wait': !inStock }]}>
             {String(p.stockLabel)}
           </p>
-          <p class="model-page__price">{String(p.priceLabel)}</p>
+          {
+            onSale ? (
+              <div class="model-page__price model-page__price--sale">
+                <strong class="price-current" aria-label={`Цена со скидкой ${priceLabel}`}>{priceLabel}</strong>
+                <span class="price-discount">
+                  <del aria-label={`Старая цена ${priceOldLabel}`}>{priceOldLabel}</del>
+                  <span class="price-saving">Выгода {money(saving)}</span>
+                </span>
+              </div>
+            ) : (
+              <p class="model-page__price">{priceLabel}</p>
+            )
+          }
           <p class="model-page__lead">{String(p.lead)}</p>
           <div class="model-page__actions">
             <button
@@ -258,7 +278,13 @@ const img = (src: string) => resolveImage(src, assetBase) || asset(src)
                   <h3>{item.title}</h3>
                   <span>{item.meta}</span>
                   <div class="model-page__cost">
-                    {stripArrow(item.priceLabel)} <Arrow />
+                    <p class="model-page__cost-price">
+                      {stripArrow(item.priceLabel)}
+                      {rub(item.priceOldLabel) > rub(item.priceLabel) && rub(item.priceLabel) > 0 ? (
+                        <del aria-label={`Старая цена ${item.priceOldLabel}`}>{item.priceOldLabel}</del>
+                      ) : null}
+                    </p>
+                    <Arrow />
                   </div>
                 </a>
               ))}

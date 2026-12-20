@@ -1,13 +1,13 @@
 {
   "id": "klassika-moto",
   "title": "Классика Мото",
-  "version": "0.1.21",
+  "version": "0.1.22",
   "kind": "landing",
   "renderer": "astro",
   "editor": "theme-blocks",
   "active": true,
   "source": "dealercms-sites/klassika-moto",
-  "asset_base_url": "https://80pyeo2vg2.a.trbcdn.net/themes/klassika-moto/0.1.21/",
+  "asset_base_url": "https://80pyeo2vg2.a.trbcdn.net/themes/klassika-moto/0.1.22/",
   "package": {
     "artifact_url": "",
     "entrypoint": "render.js",
@@ -2592,7 +2592,7 @@
         "sortDefault": "По умолчанию",
         "sortAsc": "Сначала дешевле",
         "sortDesc": "Сначала дороже",
-        "loadMoreLabel": "Показать ещё ↓",
+        "loadMoreLabel": "Показать ещё",
         "emptyTitle": "Подходящей техники нет",
         "emptyText": "Попробуйте изменить параметры фильтра.",
         "emptyResetLabel": "Сбросить фильтры"
@@ -2667,6 +2667,11 @@
           "key": "priceLabel",
           "type": "input",
           "label": "Цена"
+        },
+        {
+          "key": "priceOldLabel",
+          "type": "input",
+          "label": "Старая цена (для скидки, необязательно)"
         },
         {
           "key": "lead",
@@ -2822,6 +2827,11 @@
               "key": "priceLabel",
               "type": "input",
               "label": "Цена"
+            },
+            {
+              "key": "priceOldLabel",
+              "type": "input",
+              "label": "Старая цена (необязательно)"
             },
             {
               "key": "image",

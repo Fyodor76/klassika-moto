@@ -1,7 +1,8 @@
 ---
 import { themeAsset } from '../../lib/assets'
-import { mergeProps, resolveImage, textList } from '../../lib/props'
+import { mergeProps, resolveImage, stripArrow, textList } from '../../lib/props'
 import { sitePath } from '../../lib/sitePath'
+import Arrow from '../ui/Arrow.astro'
 import Container from '../ui/Container.astro'
 import Eyebrow from '../ui/Eyebrow.astro'
 import Section from '../ui/Section.astro'
@@ -116,7 +117,7 @@ const imageAlt = String(p.imageAlt || title)
 
         <footer class="news-article__footer">
           <a class="news-article__back" href={sitePath(String(p.backHref))}>
-            ← {String(p.backLabel)}
+            <Arrow dir="left" /> {stripArrow(p.backLabel)}
           </a>
         </footer>
       </div>

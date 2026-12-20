@@ -7,7 +7,7 @@ import {
   SLIDES,
 } from './data/index.js'
 import './page-progress.js'
-import { bindProductGalleries, productCardHtml } from './product-card.js'
+import { arrowSvg, bindProductGalleries, productCardHtml } from './product-card.js'
 
 const state = {
   category: "moto",
@@ -1491,11 +1491,11 @@ function createModelLightbox(photos, onChange) {
   dialog.setAttribute("aria-label", "Фото модели");
   dialog.innerHTML = `
     <button class="model-lightbox__close" type="button" aria-label="Закрыть">×</button>
-    <button class="model-lightbox__arrow model-lightbox__arrow--prev" type="button" aria-label="Предыдущий кадр">←</button>
+    <button class="model-lightbox__arrow model-lightbox__arrow--prev" type="button" aria-label="Предыдущий кадр">${arrowSvg("left")}</button>
     <div class="model-lightbox__stage">
       <img class="model-lightbox__img" alt="">
     </div>
-    <button class="model-lightbox__arrow model-lightbox__arrow--next" type="button" aria-label="Следующий кадр">→</button>
+    <button class="model-lightbox__arrow model-lightbox__arrow--next" type="button" aria-label="Следующий кадр">${arrowSvg()}</button>
     <div class="model-lightbox__footer">
       <div class="model-lightbox__thumbs" role="group" aria-label="Превью фото"></div>
       <span class="model-lightbox__num" aria-live="polite"></span>

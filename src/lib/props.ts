@@ -16,9 +16,11 @@ export function mergeProps<T extends Record<string, unknown>>(
   return next as T
 }
 
-/** Подпись из CMS без стрелки в конце — стрелку рисует `Arrow`. */
+/** Подпись из CMS без стрелки по краям — стрелку рисует `Arrow`. */
 export function stripArrow(label: unknown): string {
-  return String(label ?? '').replace(/\s*[→↗⟶]\s*$/u, '')
+  return String(label ?? '')
+    .replace(/^\s*[←⟵]\s*/u, '')
+    .replace(/\s*[→↗⟶↓]\s*$/u, '')
 }
 
 /** Массив из CMS либо дефолтный, если пришёл пустой / не массив. */

@@ -1,5 +1,5 @@
 ---
-import { mergeProps } from '../../lib/props'
+import { mergeProps, stripArrow } from '../../lib/props'
 import { PRODUCTS } from '../../../js/data/products.js'
 
 type Props = { type: string; props?: Record<string, unknown>; assetBaseUrl?: string; floors?: unknown[] }
@@ -28,7 +28,7 @@ const defaults = {
   sortDefault: 'По умолчанию',
   sortAsc: 'Сначала дешевле',
   sortDesc: 'Сначала дороже',
-  loadMoreLabel: 'Показать ещё ↓',
+  loadMoreLabel: 'Показать ещё',
   emptyTitle: 'Подходящей техники нет',
   emptyText: 'Попробуйте изменить параметры фильтра.',
   emptyResetLabel: 'Сбросить фильтры',
@@ -60,7 +60,7 @@ const islandProps = {
     sortDefault: String(p.sortDefault),
     sortAsc: String(p.sortAsc),
     sortDesc: String(p.sortDesc),
-    loadMoreLabel: String(p.loadMoreLabel),
+    loadMoreLabel: stripArrow(p.loadMoreLabel),
     emptyTitle: String(p.emptyTitle),
     emptyText: String(p.emptyText),
     emptyResetLabel: String(p.emptyResetLabel),

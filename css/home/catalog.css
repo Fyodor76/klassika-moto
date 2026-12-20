@@ -260,10 +260,6 @@
   text-align: left;
 }
 
-.catalog .product-media {
-  aspect-ratio: 1 / 1;
-}
-
 .catalog-more a {
   display: inline-flex;
   align-items: center;

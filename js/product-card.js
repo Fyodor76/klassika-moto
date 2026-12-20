@@ -19,9 +19,36 @@ export function modelPageHref(href) {
   return raw;
 }
 
+const ARROWS = {
+  right: ["0 0 16 12", "M1 6h13M9.5 1.5 14 6l-4.5 4.5"],
+  left: ["0 0 16 12", "M15 6H2M6.5 1.5 2 6l4.5 4.5"],
+};
+
+/** SVG-стрелка как в `Arrow.astro`: символы ←/→ iOS рисует эмодзи. */
+export function arrowSvg(dir = "right") {
+  const [viewBox, d] = ARROWS[dir];
+  const mod = dir === "right" ? "" : ` km-arrow--${dir}`;
+  return `<svg class="km-arrow${mod}" viewBox="${viewBox}" aria-hidden="true" focusable="false"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>`;
+}
+
 function money(value) {
   if (value == null) return "Цена по запросу";
   return `${new Intl.NumberFormat("ru-RU").format(value)} ₽`;
+}
+
+function priceHtml(item) {
+  const current = item.priceLabel || money(item.price);
+  const old = Number(item.priceOld);
+  if (item.price == null || !(old > item.price)) {
+    return `<p class="price">${esc(current)}</p>`;
+  }
+  return `<div class="price price--sale">
+      <strong class="price-current" aria-label="Цена со скидкой ${esc(current)}">${esc(current)}</strong>
+      <span class="price-discount">
+        <del aria-label="Старая цена ${esc(money(old))}">${esc(money(old))}</del>
+        <span class="price-saving">Выгода ${esc(money(old - item.price))}</span>
+      </span>
+    </div>`;
 }
 
 function colorsHtml(colors) {
@@ -58,9 +85,9 @@ export function productCardHtml(item, options = {}) {
 
   const galleryNav = gallery.length > 1
     ? `<div class="product-gallery-bar">
-        <button class="product-gallery-nav" type="button" data-gallery-prev aria-label="Предыдущее фото">←</button>
+        <button class="product-gallery-nav" type="button" data-gallery-prev aria-label="Предыдущее фото">${arrowSvg("left")}</button>
         <span class="product-angle" aria-hidden="true">01 / ${total}</span>
-        <button class="product-gallery-nav" type="button" data-gallery-next aria-label="Следующее фото">→</button>
+        <button class="product-gallery-nav" type="button" data-gallery-next aria-label="Следующее фото">${arrowSvg()}</button>
       </div>`
     : `<span class="product-angle product-angle--solo" aria-hidden="true">01 / ${total}</span>`;
 
@@ -78,9 +105,9 @@ export function productCardHtml(item, options = {}) {
       <div><dt>Объём</dt><dd>${esc(item.displacement)}</dd></div>
       <div><dt>Мощность</dt><dd>${esc(item.power)}</dd></div>
     </dl>
-    <p class="price">${esc(item.priceLabel || money(item.price))}</p>
+    ${priceHtml(item)}
     <div class="product-actions">
-      <button class="${ctaClass}" type="button" data-request="${esc(item.id)}" data-mode="${mode}">${requestLabel}<span class="km-arrow" aria-hidden="true">→</span></button>
+      <button class="${ctaClass}" type="button" data-request="${esc(item.id)}" data-mode="${mode}">${requestLabel}${arrowSvg()}</button>
     </div>
   </article>`;
 }

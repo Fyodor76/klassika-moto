@@ -17,6 +17,7 @@
     { "key": "stockLabel", "type": "input", "label": "Статус наличия" },
     { "key": "inStock", "type": "checkbox", "label": "В наличии" },
     { "key": "priceLabel", "type": "input", "label": "Цена" },
+    { "key": "priceOldLabel", "type": "input", "label": "Старая цена (для скидки, необязательно)" },
     { "key": "lead", "type": "textarea", "label": "Краткое описание" },
     { "key": "requestLabel", "type": "input", "label": "Кнопка заявки" },
     { "key": "requestId", "type": "input", "label": "ID модели для заявки" },
@@ -78,6 +79,7 @@
         { "key": "title", "type": "input", "label": "Название" },
         { "key": "meta", "type": "input", "label": "Мета" },
         { "key": "priceLabel", "type": "input", "label": "Цена" },
+        { "key": "priceOldLabel", "type": "input", "label": "Старая цена (необязательно)" },
         { "key": "image", "type": "image", "label": "Фото" },
         { "key": "alt", "type": "input", "label": "Alt" }
       ]

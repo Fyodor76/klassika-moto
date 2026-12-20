@@ -31,7 +31,7 @@
   position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: 5 / 4;
+  aspect-ratio: 1 / 1;
   padding: 0;
   overflow: hidden;
   border: 0;
@@ -220,6 +220,42 @@
   margin: auto 0 var(--km-space-3);
   font-size: var(--fs-price);
   line-height: var(--lh-title);
+}
+
+/* Скидка: новая цена слева, справа старая зачёркнутая и выгода. */
+.product .price--sale {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--km-space-2);
+  white-space: nowrap;
+}
+
+.price-current {
+  font-weight: inherit;
+}
+
+.price-discount {
+  display: grid;
+  justify-items: end;
+  gap: var(--km-space-1);
+}
+
+.price-discount del {
+  color: var(--c-text-soft);
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-title);
+  text-decoration-thickness: 1.5px;
+}
+
+.price-saving {
+  color: var(--red);
+  font-family: var(--font-body);
+  font-size: var(--t-meta);
+  font-weight: var(--fw-semibold);
+  letter-spacing: normal;
+  line-height: var(--lh-tight);
 }
 
 .product-actions {

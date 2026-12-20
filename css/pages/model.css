@@ -580,10 +580,37 @@ html.model-lightbox-open {
   align-items: center;
 }
 
-.model-page__cost span {
+.model-page__cost .km-arrow {
   color: var(--red);
-  margin: 0;
   font-size: var(--fs-lead);
+}
+
+.model-page__cost-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--km-space-1) var(--km-space-3);
+  margin: 0;
+}
+
+.model-page__cost-price del {
+  color: var(--c-text-soft);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  text-decoration-thickness: 1.5px;
+}
+
+/* Скидка: новая цена, рядом старая зачёркнутая и выгода (как в карточке). */
+.model-page__price--sale {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--km-space-2) var(--km-space-5);
+}
+
+.model-page__price--sale .price-discount {
+  justify-items: start;
+  text-transform: none;
 }
 
 @media (max-width: 1090px) {
