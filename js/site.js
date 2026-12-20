@@ -7,7 +7,11 @@ import {
   SLIDES,
 } from './data/index.js'
 import './page-progress.js'
-import { arrowSvg, bindProductGalleries, productCardHtml } from './product-card.js'
+import { bindProductGalleries, productCardHtml } from './product-card.js'
+
+/* Только старые экспорты из соседних модулей: их URL без версии, и браузер может держать старую копию (кэш 30 дней). */
+const lightboxArrow = (d) =>
+  `<svg class="km-arrow" viewBox="0 0 16 12" aria-hidden="true" focusable="false"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>`
 
 const state = {
   category: "moto",
@@ -1491,11 +1495,11 @@ function createModelLightbox(photos, onChange) {
   dialog.setAttribute("aria-label", "Фото модели");
   dialog.innerHTML = `
     <button class="model-lightbox__close" type="button" aria-label="Закрыть">×</button>
-    <button class="model-lightbox__arrow model-lightbox__arrow--prev" type="button" aria-label="Предыдущий кадр">${arrowSvg("left")}</button>
+    <button class="model-lightbox__arrow model-lightbox__arrow--prev" type="button" aria-label="Предыдущий кадр">${lightboxArrow("M15 6H2M6.5 1.5 2 6l4.5 4.5")}</button>
     <div class="model-lightbox__stage">
       <img class="model-lightbox__img" alt="">
     </div>
-    <button class="model-lightbox__arrow model-lightbox__arrow--next" type="button" aria-label="Следующий кадр">${arrowSvg()}</button>
+    <button class="model-lightbox__arrow model-lightbox__arrow--next" type="button" aria-label="Следующий кадр">${lightboxArrow("M1 6h13M9.5 1.5 14 6l-4.5 4.5")}</button>
     <div class="model-lightbox__footer">
       <div class="model-lightbox__thumbs" role="group" aria-label="Превью фото"></div>
       <span class="model-lightbox__num" aria-live="polite"></span>
