@@ -75,7 +75,8 @@
   margin: 0;
   color: var(--night);
   font-family: var(--font-display);
-  font-style: italic;
+  font-style: normal;
+  padding-right: 0;
   font-weight: var(--fw-medium);
   font-size: var(--fs-h1);
   line-height: var(--lh-heading);
@@ -103,8 +104,7 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 2 / 1;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 /* Текст / футер статьи — та же левая ось, чуть уже для чтения */

@@ -7,7 +7,6 @@ import { sitePath } from '../../lib/sitePath'
 import Button from '../ui/Button.astro'
 import Container from '../ui/Container.astro'
 import Eyebrow from '../ui/Eyebrow.astro'
-import Grid from '../ui/Grid.astro'
 import Lead from '../ui/Lead.astro'
 import PageTitle from '../ui/PageTitle.astro'
 import Section from '../ui/Section.astro'
@@ -62,6 +61,7 @@ const brands = list<Brand>(p.brands, defaults.brands as Brand[]).map((brand) => 
   categories: normalizeCategories(brand.categories),
 }))
 const assetBase = Astro.props.assetBaseUrl
+const tabIcon = (rel: string) => resolveImage(rel, assetBase) || themeAsset(assetBase, rel)
 ---
 
 <Section
@@ -73,24 +73,31 @@ const assetBase = Astro.props.assetBaseUrl
 >
   <div data-brands-directory>
     <Container>
-      <Grid cols="split-lead" align="end" class="brands-page__top">
-        <div>
-          <Eyebrow variant="muted">{String(p.eyebrow)}</Eyebrow>
-          <PageTitle id="brands-title">{String(p.title)}</PageTitle>
-        </div>
+      <div class="brands-page__top">
+        <Eyebrow variant="muted">{String(p.eyebrow)}</Eyebrow>
+        <PageTitle id="brands-title">{String(p.title)}</PageTitle>
         <Lead class="brands-page__lead">{String(p.lead)}</Lead>
-        <p class="brands-page__lead-short">Выберите марку, чтобы увидеть модели.</p>
-      </Grid>
+      </div>
 
       <div class="brands-page__tools">
         <div class="brands-page__tabs" role="group" aria-label="Показать бренды по категории">
           <button type="button" class="brands-page__tab" aria-pressed="true" data-category="all">
+            <img class="brands-page__tab-icon brands-page__tab-icon--all" src={tabIcon('images/icons/icon-all.png')} alt="" width="32" height="22" />
             <span class="brands-page__tab-full">Все бренды</span>
             <span class="brands-page__tab-short">Все</span>
           </button>
-          <button type="button" class="brands-page__tab" aria-pressed="false" data-category="moto">Мотоциклы</button>
-          <button type="button" class="brands-page__tab" aria-pressed="false" data-category="atv">Квадроциклы</button>
-          <button type="button" class="brands-page__tab" aria-pressed="false" data-category="snow">Снегоходы</button>
+          <button type="button" class="brands-page__tab" aria-pressed="false" data-category="moto">
+            <img class="brands-page__tab-icon" src={tabIcon('images/icons/icon-moto.png')} alt="" width="36" height="22" />
+            Мотоциклы
+          </button>
+          <button type="button" class="brands-page__tab" aria-pressed="false" data-category="atv">
+            <img class="brands-page__tab-icon" src={tabIcon('images/icons/icon-atv.png')} alt="" width="36" height="22" />
+            Квадроциклы
+          </button>
+          <button type="button" class="brands-page__tab" aria-pressed="false" data-category="snow">
+            <img class="brands-page__tab-icon" src={tabIcon('images/icons/icon-snow.png')} alt="" width="36" height="22" />
+            Снегоходы
+          </button>
         </div>
         <span class="brands-page__count" data-brands-count aria-live="polite">{brandsCountLabel(brands.length)}</span>
       </div>

@@ -37,11 +37,11 @@ const defaults = {
   categoryLabel: 'Квадроциклы',
   brandLabel: 'HiSUN',
   title: 'Tactic 550',
-  stockLabel: 'По запросу',
+  stockLabel: 'В пути',
   inStock: false,
   priceLabel: '760 000 ₽',
   lead: 'Двухместный квадроцикл для поездок по лесным дорогам и работы за городом.',
-  requestLabel: 'Уточнить наличие',
+  requestLabel: 'Заказать',
   requestId: 'tactic550',
   callLabel: 'Позвонить',
   phoneHref: 'tel:+78123369888',
@@ -124,9 +124,7 @@ const similar = list<Similar>(p.similar, defaults.similar)
 const aboutParagraphs = textList(p.aboutParagraphs, defaults.aboutParagraphs)
 const inStock = Boolean(p.inStock)
 const requestMode = inStock ? 'inspection' : 'availability'
-const requestLabel = String(
-  p.requestLabel || (inStock ? 'Договориться об осмотре' : 'Уточнить наличие'),
-)
+const requestLabel = 'Заказать'
 
 const img = (src: string) => resolveImage(src, assetBase) || asset(src)
 
@@ -167,6 +165,9 @@ const onSale = rub(priceLabel) > 0 && saving > 0
                 />
               ))
             }
+            <p class:list={['model-page__stock', { 'model-page__stock--wait': !inStock }]}>
+              {String(p.stockLabel)}
+            </p>
           </div>
           <div class="model-page__strip">
             <div class="model-page__thumbs" data-model-thumbs></div>
@@ -189,9 +190,7 @@ const onSale = rub(priceLabel) > 0 && saving > 0
             {String(p.categoryLabel)} <b>{String(p.brandLabel)}</b>
           </p>
           <h1 class="model-page__title" id="model-page-title">{String(p.title)}</h1>
-          <p class:list={['model-page__stock', { 'model-page__stock--wait': !inStock }]}>
-            {String(p.stockLabel)}
-          </p>
+          <p class="model-page__lead">{String(p.lead)}</p>
           {
             onSale ? (
               <div class="model-page__price model-page__price--sale">
@@ -205,7 +204,6 @@ const onSale = rub(priceLabel) > 0 && saving > 0
               <p class="model-page__price">{priceLabel}</p>
             )
           }
-          <p class="model-page__lead">{String(p.lead)}</p>
           <div class="model-page__actions">
             <button
               class="km-btn km-btn--solid model-page__cta"

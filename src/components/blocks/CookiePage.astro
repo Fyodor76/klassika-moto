@@ -1,0 +1,69 @@
+---
+import { mergeProps } from '../../lib/props'
+import { sitePath } from '../../lib/sitePath'
+import Container from '../ui/Container.astro'
+import Eyebrow from '../ui/Eyebrow.astro'
+import Lead from '../ui/Lead.astro'
+import PageTitle from '../ui/PageTitle.astro'
+import Section from '../ui/Section.astro'
+
+type Props = { type: string; props?: Record<string, unknown>; assetBaseUrl?: string; floors?: unknown[] }
+
+const defaults = {
+  eyebrow: 'Документы / Cookie',
+  title: 'Политика cookie',
+  lead: 'Как сайт «Классика Мото» использует cookie и локальное хранилище браузера.',
+  policyHref: '/personal-data',
+  policyLabel: 'политике обработки персональных данных',
+}
+
+const p = mergeProps(defaults, Astro.props.props)
+const policyHrefRaw = String(p.policyHref || defaults.policyHref)
+const policyHref = policyHrefRaw.startsWith('/') ? sitePath(policyHrefRaw) : policyHrefRaw
+const policyExternal = /^https?:/i.test(policyHrefRaw)
+---
+
+<Section
+  class="km-section--page-start cookie-page"
+  ariaLabelledby="cookie-title"
+  dataBlock="cookie_page"
+  tone="cream"
+  pad="default"
+>
+  <Container>
+    <article class="cookie-page__doc">
+      <Eyebrow variant="muted">{String(p.eyebrow)}</Eyebrow>
+      <PageTitle id="cookie-title">{String(p.title)}</PageTitle>
+      <Lead class="cookie-page__lead">{String(p.lead)}</Lead>
+
+      <h2>Что такое cookie</h2>
+      <p>
+        Cookie — небольшие фрагменты данных, которые сайт сохраняет в браузере. Вместе с ними может использоваться
+        локальное хранилище браузера. Они помогают запомнить ваш выбор и поддерживать работу страниц.
+      </p>
+
+      <h2>Что сохраняет этот сайт</h2>
+      <p>
+        Салон «Классика Мото» использует cookie и локальное хранилище, чтобы сайт открывался стабильно и запоминал
+        решение по уведомлению о cookie. Отдельной системы веб-аналитики и рекламных cookie на сайте нет.
+      </p>
+      <p>
+        На странице контактов встроена карта Яндекса. Этот сервис может сохранять собственные cookie по своим правилам.
+        Сведения об обработке персональных данных приведены в
+        <a href={policyHref} target={policyExternal ? '_blank' : undefined} rel={policyExternal ? 'noopener noreferrer' : undefined}>{String(p.policyLabel)}</a>.
+      </p>
+
+      <h2>Как управлять cookie</h2>
+      <p>
+        При первом визите можно принять cookie или отказаться. Выбор сохраняется в браузере, чтобы уведомление не
+        показывалось снова. Даже при отказе сайт запоминает сам факт отказа: без этой записи уведомление появлялось бы
+        на каждой странице.
+      </p>
+      <p>
+        Cookie можно удалить или ограничить в настройках браузера. После очистки сохранённого выбора уведомление
+        появится снова. Контакты салона: Санкт-Петербург, ул. Руставели, 29, +7 (812) 336-98-88,
+        <a href="mailto:info@ac-klassika.ru">info@ac-klassika.ru</a>.
+      </p>
+    </article>
+  </Container>
+</Section>

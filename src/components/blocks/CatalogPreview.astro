@@ -41,6 +41,7 @@ const defaults = {
 
 const p = mergeProps(defaults, Astro.props.props)
 const tabs = list<TypeTab>(p.tabs, defaults.tabs)
+const skeletonCards = [0, 1, 2]
 ---
 
 <Section class="catalog" id="catalog" dataBlock="catalog_preview" pad="flush" ariaLabelledby="catalog-title">
@@ -141,7 +142,21 @@ const tabs = list<TypeTab>(p.tabs, defaults.tabs)
       </div>
     </div>
 
-    <div class="product-grid" id="product-grid"></div>
+    <div class="product-grid" id="product-grid" aria-busy="true" aria-label="Загрузка моделей">
+      {
+        skeletonCards.map(() => (
+          <article class="product product--skel" aria-hidden="true">
+            <div class="product-skel__media catalog-skel__pulse"></div>
+            <div class="product-skel__body">
+              <span class="product-skel__line product-skel__line--title catalog-skel__pulse"></span>
+              <span class="product-skel__line product-skel__line--specs catalog-skel__pulse"></span>
+              <span class="product-skel__line product-skel__line--price catalog-skel__pulse"></span>
+              <span class="product-skel__cta catalog-skel__pulse"></span>
+            </div>
+          </article>
+        ))
+      }
+    </div>
     <div class="empty" id="catalog-empty" hidden>
       <h3 id="catalog-empty-title">{String(p.emptyTitle)}</h3>
       <p id="catalog-empty-text">{String(p.emptyText)}</p>

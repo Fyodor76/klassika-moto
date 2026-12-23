@@ -18,9 +18,6 @@ SOURCES = {
     "tavrida": "images/news/tavrida.webp",
     "qjmotor": "images/news/qjmotor.webp",
     "honda": "images/models/nx200/01.jpg",
-    "salon": "images/models/trk702x/01.jpg",
-    "atv": "images/models/guardian750/01.jpg",
-    "snow": "images/models/patrol800/01.jpg",
 }
 
 

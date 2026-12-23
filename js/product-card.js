@@ -94,7 +94,7 @@ export function productCardHtml(item, options = {}) {
   return `<article class="product">
     <div class="product-media" data-gallery style="--photo-scale: ${Number(item.photoScale) || 1}" role="group" aria-label="Фото ${esc(item.title)}">
       ${images}
-      <span class="stock ${item.inStock ? "in" : "wait"}">${item.inStock ? "В наличии" : "По запросу"}</span>
+      <span class="stock ${item.inStock ? "in" : "wait"}">${item.inStock ? "В наличии" : "В пути"}</span>
       ${galleryNav}
     </div>
     <div class="product-name-row">

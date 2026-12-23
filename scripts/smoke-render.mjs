@@ -46,14 +46,17 @@ for (const id of [
 assert.ok(pageHtml.includes('Мотоциклы в Санкт-Петербурге'), 'page: hero default title')
 assert.ok(!pageHtml.includes('theme-block--unknown'), 'page: no unknown blocks')
 
-// product-grid остаётся пустым — наполняет app.js. brand-track рендерится на сервере (две копии логотипов для бегущей строки).
-assert.ok(/id="product-grid"><\/div>/.test(pageHtml), 'page: product-grid empty')
+// product-grid отдаёт скелетон, карточки подставляет app.js. brand-track рендерится на сервере (две копии логотипов для бегущей строки).
+assert.ok(pageHtml.includes('id="product-grid"'), 'page: product-grid')
+assert.ok((pageHtml.match(/product--skel/g) || []).length === 3, 'page: product-grid skeleton')
+assert.ok(!/id="product-grid"><\/div>/.test(pageHtml), 'page: product-grid not empty')
 const brandTrack = pageHtml.match(/id="brand-track">([\s\S]*?)<\/div>\s*<\/div>\s*<\/div>/)
 assert.ok(brandTrack && (brandTrack[1].match(/brands-marquee__item/g) || []).length >= 2, 'page: brand-track server-rendered')
 
 // Диалог заявки — вне main.
 const mainEnd = pageHtml.indexOf('</main>')
 assert.ok(mainEnd > 0 && pageHtml.indexOf('id="request-dialog"') > mainEnd, 'page: dialog outside main')
+assert.ok(pageHtml.indexOf('data-cookie-banner') > mainEnd, 'page: cookie banner outside main')
 
 const heroPreview = await renderBlockPreview({
   assetBaseUrl: base,
@@ -77,6 +80,9 @@ const contentPages = [
   { uri: '/kredit-i-lizing', fixture: 'kredit-i-lizing.json', marker: 'data-block="credit_page"', type: 'credit_page' },
   { uri: '/dostavka', fixture: 'dostavka.json', marker: 'data-block="delivery_page"', type: 'delivery_page' },
   { uri: '/brendy', fixture: 'brendy.json', marker: 'data-block="brands_page"', type: 'brands_page' },
+  { uri: '/cookie', fixture: 'cookie.json', marker: 'data-block="cookie_page"', type: 'cookie_page' },
+  { uri: '/personal-data', fixture: 'personal-data.json', marker: 'data-block="personal_data_page"', type: 'personal_data_page' },
+  { uri: '/personal-data-consent', fixture: 'personal-data-consent.json', marker: 'data-block="personal_data_consent_page"', type: 'personal_data_consent_page' },
   { uri: '@404', fixture: '404.json', marker: 'data-block="not_found"', type: 'not_found' },
   { uri: '/novosti', fixture: 'novosti.json', marker: 'data-block="news_page"', type: 'news_page' },
   {

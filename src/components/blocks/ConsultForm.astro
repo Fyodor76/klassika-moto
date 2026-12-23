@@ -1,6 +1,7 @@
 ---
 import { themeAsset } from '../../lib/assets'
 import { mergeProps } from '../../lib/props'
+import { sitePath } from '../../lib/sitePath'
 import Container from '../ui/Container.astro'
 import Section from '../ui/Section.astro'
 
@@ -25,9 +26,12 @@ const defaults = {
   wishLabel: 'Комментарий',
   wishPlaceholder: 'Ваши пожелания (марка, тип техники, бюджет)',
   submitLabel: 'Получить консультацию',
-  consentLabel: 'Согласен на обработку персональных данных на условиях',
-  consentPolicyLabel: 'Политики конфиденциальности',
-  policyHref: 'https://klassika-moto.ru/data/politika.pdf',
+  consentLabel: 'Согласен на обработку персональных данных в соответствии с',
+  consentDocLabel: 'Согласием на обработку персональных данных',
+  consentHref: '/personal-data-consent',
+  consentJoin: 'и',
+  consentPolicyLabel: 'Политикой обработки персональных данных',
+  policyHref: '/personal-data',
   callText: 'Удобнее позвонить?',
   phone: '+7 (812) 336-98-88',
   phoneHref: 'tel:+78123369888',
@@ -40,6 +44,12 @@ const variant = String(p.variant || defaults.variant)
 const mountains = asset(String(p.mountains || defaults.mountains))
 const photo = asset(String(p.photo || defaults.photo))
 const showFormTitle = Boolean(String(p.formTitle || '').trim())
+const policyHrefRaw = String(p.policyHref || defaults.policyHref)
+const policyHref = policyHrefRaw.startsWith('/') ? sitePath(policyHrefRaw) : policyHrefRaw
+const policyExternal = /^https?:/i.test(policyHrefRaw)
+const consentHrefRaw = String(p.consentHref || defaults.consentHref)
+const consentHref = consentHrefRaw.startsWith('/') ? sitePath(consentHrefRaw) : consentHrefRaw
+const consentExternal = /^https?:/i.test(consentHrefRaw)
 ---
 
 <Section
@@ -131,7 +141,9 @@ const showFormTitle = Boolean(String(p.formTitle || '').trim())
             <input id="consult-consent" type="checkbox" name="consent" />
             <span>
               {String(p.consentLabel)}{' '}
-              <a href={String(p.policyHref)} target="_blank" rel="noopener noreferrer">{String(p.consentPolicyLabel)}</a>
+              <a href={consentHref} target={consentExternal ? '_blank' : undefined} rel={consentExternal ? 'noopener noreferrer' : undefined}>{String(p.consentDocLabel)}</a>
+              {' '}{String(p.consentJoin)}{' '}
+              <a href={policyHref} target={policyExternal ? '_blank' : undefined} rel={policyExternal ? 'noopener noreferrer' : undefined}>{String(p.consentPolicyLabel)}</a>
             </span>
           </label>
           <p class="field-error" id="consult-consent-error" hidden></p>

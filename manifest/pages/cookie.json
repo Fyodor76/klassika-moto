@@ -1,0 +1,6 @@
+{
+  "order": 85,
+  "uri": "/cookie",
+  "title": "Cookie",
+  "blocks": ["site_nav", "cookie_page", "site_footer", "site_chrome"]
+}

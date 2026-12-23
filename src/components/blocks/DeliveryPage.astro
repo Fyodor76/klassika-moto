@@ -4,7 +4,6 @@ import { list, mergeProps, stripArrow } from '../../lib/props'
 import Button from '../ui/Button.astro'
 import Container from '../ui/Container.astro'
 import Eyebrow from '../ui/Eyebrow.astro'
-import Grid from '../ui/Grid.astro'
 import Lead from '../ui/Lead.astro'
 import PageTitle from '../ui/PageTitle.astro'
 import Section from '../ui/Section.astro'
@@ -25,7 +24,7 @@ const defaults = {
   processTitle: 'Три шага до получения',
   ratesEyebrow: 'Ориентировочная стоимость',
   ratesTitle: 'Сроки и тарифы',
-  ratesLead: 'Пример расчёта для квадроцикла 2300 × 1200 × 1400 мм по данным на 04.11.2025.',
+  ratesLead: '',
   disclaimer:
     'Стоимость носит справочный характер и включает обязательную обрешётку при отправке ТК. Актуальный расчёт и сроки подтверждаются перевозчиком при оформлении.',
   phoneLinkLabel: 'Уточнить стоимость по телефону',
@@ -86,13 +85,11 @@ const rates = list<RateRow>(p.rates, defaults.rates)
 <div class="delivery-page" data-block="delivery_page" aria-labelledby="delivery-title">
   <Section pad="default" tone="cream" class="km-section--page-start">
     <Container>
-      <Grid cols="split-lead" align="end" gap="lg" class="delivery-page__intro">
-        <div>
-          <Eyebrow>{String(p.eyebrow)}</Eyebrow>
-          <PageTitle id="delivery-title">{String(p.title)}</PageTitle>
-        </div>
+      <div class="delivery-page__intro">
+        <Eyebrow>{String(p.eyebrow)}</Eyebrow>
+        <PageTitle id="delivery-title">{String(p.title)}</PageTitle>
         <Lead>{String(p.lead)}</Lead>
-      </Grid>
+      </div>
       <div class="delivery-page__methods">
         {
           methods.map((item) => (
@@ -135,7 +132,6 @@ const rates = list<RateRow>(p.rates, defaults.rates)
       <Eyebrow variant="light">{String(p.ratesEyebrow)}</Eyebrow>
       <div class="delivery-page__rateshead">
         <PageTitle as="h2">{String(p.ratesTitle)}</PageTitle>
-        <p>{String(p.ratesLead)}</p>
       </div>
       <div class="delivery-page__tablewrap" role="region" aria-label="Тарифы доставки" tabindex="0">
         <table>
@@ -144,7 +140,7 @@ const rates = list<RateRow>(p.rates, defaults.rates)
               <th scope="col">Регион</th>
               <th scope="col">Способ доставки</th>
               <th scope="col">Срок</th>
-              <th scope="col">Стоимость</th>
+              <th scope="col">Стоимость <a class="delivery-page__star" href="#delivery-cost-note" aria-label="Сноска к стоимости">*</a></th>
             </tr>
           </thead>
           <tbody>
@@ -161,7 +157,7 @@ const rates = list<RateRow>(p.rates, defaults.rates)
           </tbody>
         </table>
       </div>
-      <p class="delivery-page__disclaimer">{String(p.disclaimer)}</p>
+      <p class="delivery-page__disclaimer" id="delivery-cost-note"><span class="delivery-page__star" aria-hidden="true">*</span> {String(p.disclaimer)}</p>
       <div class="km-actions delivery-page__actions">
         <Button
           variant="solid"

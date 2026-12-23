@@ -447,13 +447,13 @@ input[type="checkbox"][aria-invalid="true"]:not(:checked) {
 }
 
 .form-consent a {
-  color: inherit;
+  color: var(--red);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 .form-consent a:hover {
-  color: var(--red);
+  color: var(--night);
 }
 
 .km-actions {

@@ -1,0 +1,77 @@
+---
+import { mergeProps } from '../../lib/props'
+import { sitePath } from '../../lib/sitePath'
+import Container from '../ui/Container.astro'
+import Eyebrow from '../ui/Eyebrow.astro'
+import Lead from '../ui/Lead.astro'
+import PageTitle from '../ui/PageTitle.astro'
+import Section from '../ui/Section.astro'
+
+type Props = { type: string; props?: Record<string, unknown>; assetBaseUrl?: string; floors?: unknown[] }
+
+const defaults = {
+  eyebrow: 'Документы / Персональные данные',
+  title: 'Согласие на обработку персональных данных',
+  lead: 'Текст согласия, которое посетитель даёт, отправляя форму или подписку на сайте салона.',
+}
+
+const p = mergeProps(defaults, Astro.props.props)
+---
+
+<Section
+  class="km-section--page-start personal-data-page"
+  ariaLabelledby="personal-data-consent-title"
+  dataBlock="personal_data_consent_page"
+  tone="cream"
+  pad="default"
+>
+  <Container>
+    <article class="personal-data-page__doc">
+      <Eyebrow variant="muted">{String(p.eyebrow)}</Eyebrow>
+      <PageTitle id="personal-data-consent-title">{String(p.title)}</PageTitle>
+      <Lead class="personal-data-page__lead">{String(p.lead)}</Lead>
+
+      <h2>1. Кто даёт согласие</h2>
+      <p>
+        Настоящим я свободно, своей волей и в своём интересе даю согласие ООО «Классика»,
+        195273, Санкт-Петербург, ул. Руставели, д. 29, на обработку персональных данных,
+        которые указываю в формах сайта салона «Классика Мото».
+      </p>
+      <p>
+        Согласие даётся в момент отправки формы заявки, консультации или подписки на новости.
+        Порядок обработки описан в
+        <a href={sitePath('/personal-data')}>политике обработки персональных данных</a>.
+      </p>
+
+      <h2>2. Какие данные</h2>
+      <p>— имя, которое я указал;</p>
+      <p>— номер телефона;</p>
+      <p>— адрес электронной почты;</p>
+      <p>— комментарий: модель, тип техники, бюджет, город или иной вопрос.</p>
+
+      <h2>3. Зачем обрабатываются данные</h2>
+      <p>— ответить на обращение и связаться со мной по заявке;</p>
+      <p>— подобрать технику, согласовать осмотр, консультацию или доставку;</p>
+      <p>— направить новости и предложения салона, если я отдельно согласился на рассылку.</p>
+
+      <h2>4. Какие действия разрешены</h2>
+      <p>
+        Салон может собирать, записывать, систематизировать, хранить, уточнять, использовать,
+        передавать в случаях, указанных в политике, блокировать, удалять и уничтожать эти данные.
+        Обработка может быть автоматизированной и без средств автоматизации.
+      </p>
+
+      <h2>5. Срок и отзыв</h2>
+      <p>
+        Согласие действует до достижения целей обработки или до его отзыва, если закон не требует
+        хранить данные дольше. Отозвать согласие можно письмом на
+        <a href="mailto:info@ac-klassika.ru">info@ac-klassika.ru</a>
+        или по телефону
+        <a href="tel:+78123369888">+7 (812) 336-98-88</a>.
+      </p>
+      <p>
+        Отзыв не влияет на законность обработки, которая была выполнена до отзыва.
+      </p>
+    </article>
+  </Container>
+</Section>

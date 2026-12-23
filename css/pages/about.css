@@ -121,7 +121,7 @@
 }
 .about-page__benefit-num {
   color: var(--red);
-  font: var(--fw-medium) var(--fs-lead) var(--font-display);
+  font: var(--fw-medium) var(--fs-h3) / 1 var(--font-display);
 }
 .about-page__benefit h3 {
   font: var(--fw-medium) var(--fs-h3) / var(--lh-title) var(--font-display);

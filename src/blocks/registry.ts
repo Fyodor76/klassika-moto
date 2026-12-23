@@ -19,6 +19,9 @@ import NewsPage from '../components/blocks/NewsPage.astro'
 import NewsArticle from '../components/blocks/NewsArticle.astro'
 import CatalogPage from '../components/blocks/CatalogPage.astro'
 import ModelPage from '../components/blocks/ModelPage.astro'
+import CookiePage from '../components/blocks/CookiePage.astro'
+import PersonalDataPage from '../components/blocks/PersonalDataPage.astro'
+import PersonalDataConsentPage from '../components/blocks/PersonalDataConsentPage.astro'
 import UnknownBlock from '../components/blocks/UnknownBlock.astro'
 
 /** type → Astro component (single registry for BlockList / Container). */
@@ -45,6 +48,9 @@ export const blockRegistry: Record<string, any> = {
   news_article: NewsArticle,
   catalog_page: CatalogPage,
   model_page: ModelPage,
+  cookie_page: CookiePage,
+  personal_data_page: PersonalDataPage,
+  personal_data_consent_page: PersonalDataConsentPage,
 }
 
 export function resolveBlock(type: string) {

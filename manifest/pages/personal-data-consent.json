@@ -1,0 +1,6 @@
+{
+  "order": 87,
+  "uri": "/personal-data-consent",
+  "title": "Согласие на обработку персональных данных",
+  "blocks": ["site_nav", "personal_data_consent_page", "site_footer", "site_chrome"]
+}

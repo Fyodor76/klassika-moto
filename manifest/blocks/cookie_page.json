@@ -1,0 +1,20 @@
+{
+  "order": 145,
+  "type": "cookie_page",
+  "title": "Политика cookie",
+  "component": "blocks/CookiePage.astro",
+  "fields": [
+    { "key": "eyebrow", "type": "input", "label": "Надпись (eyebrow)" },
+    { "key": "title", "type": "input", "label": "Заголовок" },
+    { "key": "lead", "type": "textarea", "label": "Лид" },
+    { "key": "policyHref", "type": "input", "label": "Ссылка на политику обработки персональных данных" },
+    { "key": "policyLabel", "type": "input", "label": "Текст ссылки на политику" }
+  ],
+  "defaultProps": {
+    "eyebrow": "Документы / Cookie",
+    "title": "Политика cookie",
+    "lead": "Как сайт «Классика Мото» использует cookie и локальное хранилище браузера.",
+    "policyHref": "/personal-data",
+    "policyLabel": "политике обработки персональных данных"
+  }
+}

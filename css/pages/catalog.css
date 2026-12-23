@@ -9,12 +9,12 @@ body.catalog-page-locked {
 }
 
 .catalog-page__title {
-  margin: var(--km-space-3) 0 var(--km-space-2);
+  margin: var(--km-space-3) 0 var(--km-space-4);
 }
 
 .catalog-page__lead {
   max-width: 660px;
-  margin: 0 0 var(--km-space-4);
+  margin: 0 0 calc(var(--km-stack) + var(--km-space-4));
   color: var(--c-text-muted);
   font-size: var(--t-intro);
   line-height: var(--lh-body);
@@ -586,7 +586,7 @@ body.catalog-page-locked {
 
 @media (max-width: 767px) {
   .catalog-page__lead {
-    margin-bottom: var(--km-space-4);
+    margin-bottom: var(--km-space-5);
   }
 
   .catalog-page__tabs {

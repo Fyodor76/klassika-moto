@@ -1,0 +1,6 @@
+{
+  "order": 86,
+  "uri": "/personal-data",
+  "title": "Политика обработки персональных данных",
+  "blocks": ["site_nav", "personal_data_page", "site_footer", "site_chrome"]
+}

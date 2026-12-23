@@ -5,6 +5,9 @@
 .delivery-page__intro {
   margin-bottom: 0;
 }
+.delivery-page__intro .km-lead {
+  margin-top: var(--km-space-4);
+}
 .delivery-page__methods {
   margin-top: var(--km-stack);
   display: grid;
@@ -21,7 +24,7 @@
 }
 .delivery-page__idx {
   color: #ed6877;
-  font: var(--fw-medium) var(--fs-body) var(--font-display);
+  font: var(--fw-medium) var(--fs-h3) / 1 var(--font-display);
 }
 .delivery-page__method h2 {
   font: var(--fw-medium) var(--fs-h3) / var(--lh-title) var(--font-display);
@@ -115,12 +118,18 @@
   color: #fff;
   font-weight: var(--fw-black);
 }
+.delivery-page__star {
+  color: inherit;
+  text-decoration: none;
+  border: 0;
+}
 .delivery-page__disclaimer {
   font-size: var(--t-note);
   color: #b3b5b3;
   line-height: var(--lh-body);
-  max-width: 920px;
+  max-width: none;
   margin: var(--km-space-4) 0 var(--km-space-3);
+  white-space: pre-line;
 }
 .delivery-page__rates .km-btn--text {
   color: var(--cream);

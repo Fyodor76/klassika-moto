@@ -1,0 +1,16 @@
+{
+  "themeId": "klassika-moto",
+  "site": { "id": "local", "clientId": "local-client", "domain": "localhost" },
+  "page": { "id": "cookie", "uri": "/cookie" },
+  "seo": {
+    "title": "Политика cookie — Классика Мото",
+    "description": "Как сайт «Классика Мото» использует cookie и локальное хранилище браузера."
+  },
+  "assetBaseUrl": "/",
+  "floors": [
+    { "id": "nav", "type": "site_nav", "props": {} },
+    { "id": "cookie", "type": "cookie_page", "props": {} },
+    { "id": "footer", "type": "site_footer", "props": {} },
+    { "id": "chrome", "type": "site_chrome", "props": {} }
+  ]
+}

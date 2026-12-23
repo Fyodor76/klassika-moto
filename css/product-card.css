@@ -113,18 +113,21 @@
 .stock {
   position: absolute;
   z-index: 2;
-  top: 0;
-  right: 0;
+  top: var(--km-space-1);
+  right: var(--km-space-1);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--km-space-2);
   margin: 0;
-  padding: 0;
-  color: #7a7670;
-  font-size: var(--t-label);
-  font-weight: var(--fw-label);
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
+  padding: 6px 12px 6px 10px;
+  background: var(--cream);
+  border-radius: 0;
+  box-shadow: 0 1px 4px rgba(17, 19, 21, 0.12);
+  color: var(--night);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  letter-spacing: normal;
+  text-transform: none;
   line-height: 1;
   pointer-events: none;
 }
@@ -132,13 +135,14 @@
 .stock::before {
   content: "";
   width: 8px;
-  height: 1.5px;
-  background: currentColor;
+  height: 8px;
+  border-radius: 50%;
+  background: #d4a017;
   flex-shrink: 0;
 }
 
-.stock.in {
-  color: var(--red);
+.stock.in::before {
+  background: #337449;
 }
 
 .product-name-row {
@@ -218,7 +222,7 @@
 
 .product .price {
   margin: auto 0 var(--km-space-3);
-  font-size: var(--fs-price);
+  font-size: 26px;
   line-height: var(--lh-title);
 }
 
@@ -243,7 +247,7 @@
 
 .price-discount del {
   color: var(--c-text-soft);
-  font-size: var(--fs-h4);
+  font-size: 16px;
   font-weight: var(--fw-medium);
   line-height: var(--lh-title);
   text-decoration-thickness: 1.5px;

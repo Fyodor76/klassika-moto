@@ -1,0 +1,16 @@
+{
+  "themeId": "klassika-moto",
+  "site": { "id": "local", "clientId": "local-client", "domain": "localhost" },
+  "page": { "id": "personal-data-consent", "uri": "/personal-data-consent" },
+  "seo": {
+    "title": "Согласие на обработку персональных данных — Классика Мото",
+    "description": "Текст согласия на обработку персональных данных, которое посетитель даёт в формах сайта салона."
+  },
+  "assetBaseUrl": "/",
+  "floors": [
+    { "id": "nav", "type": "site_nav", "props": {} },
+    { "id": "personal-data-consent", "type": "personal_data_consent_page", "props": {} },
+    { "id": "footer", "type": "site_footer", "props": {} },
+    { "id": "chrome", "type": "site_chrome", "props": {} }
+  ]
+}

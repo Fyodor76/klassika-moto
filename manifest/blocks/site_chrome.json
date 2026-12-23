@@ -5,22 +5,42 @@
   "component": "blocks/SiteChrome.astro",
   "fields": [
     { "key": "closeLabel", "type": "input", "label": "aria-label кнопки закрытия" },
+    { "key": "nameLabel", "type": "input", "label": "Подпись имени" },
+    { "key": "namePlaceholder", "type": "input", "label": "Placeholder имени" },
     { "key": "phoneLabel", "type": "input", "label": "Подпись телефона" },
     { "key": "phonePlaceholder", "type": "input", "label": "Placeholder телефона" },
     { "key": "commentLabel", "type": "input", "label": "Подпись комментария" },
     { "key": "commentPlaceholder", "type": "input", "label": "Placeholder комментария" },
-    { "key": "consentLabel", "type": "input", "label": "Текст согласия перед ссылкой" },
+    { "key": "consentLabel", "type": "input", "label": "Текст согласия перед ссылками" },
+    { "key": "consentDocLabel", "type": "input", "label": "Ссылка на согласие" },
+    { "key": "consentHref", "type": "input", "label": "Адрес согласия" },
+    { "key": "consentJoin", "type": "input", "label": "Союз между ссылками" },
     { "key": "consentPolicyLabel", "type": "input", "label": "Ссылка на политику в согласии" },
-    { "key": "policyHref", "type": "input", "label": "Ссылка на политику" }
+    { "key": "policyHref", "type": "input", "label": "Ссылка на политику" },
+    { "key": "cookieText", "type": "textarea", "label": "Текст уведомления о cookie" },
+    { "key": "cookiePolicyLabel", "type": "input", "label": "Ссылка на политику cookie" },
+    { "key": "cookiePolicyHref", "type": "input", "label": "Адрес политики cookie" },
+    { "key": "cookieAcceptLabel", "type": "input", "label": "Кнопка принятия cookie" },
+    { "key": "cookieDeclineLabel", "type": "input", "label": "Кнопка отказа от cookie" }
   ],
   "defaultProps": {
     "closeLabel": "Закрыть",
+    "nameLabel": "Имя",
+    "namePlaceholder": "Как к вам обращаться?",
     "phoneLabel": "Телефон",
     "phonePlaceholder": "+7 (___) ___-__-__",
     "commentLabel": "Комментарий (необязательно)",
     "commentPlaceholder": "Ваш вопрос или пожелания",
-    "consentLabel": "Согласен на обработку персональных данных на условиях",
-    "consentPolicyLabel": "Политики конфиденциальности",
-    "policyHref": "https://klassika-moto.ru/data/politika.pdf"
+    "consentLabel": "Согласен на обработку персональных данных в соответствии с",
+    "consentDocLabel": "Согласием на обработку персональных данных",
+    "consentHref": "/personal-data-consent",
+    "consentJoin": "и",
+    "consentPolicyLabel": "Политикой обработки персональных данных",
+    "policyHref": "/personal-data",
+    "cookieText": "Мы используем файлы cookie, чтобы сайт работал стабильнее и был удобнее для вас. Подробнее — в",
+    "cookiePolicyLabel": "политике cookie",
+    "cookiePolicyHref": "/cookie",
+    "cookieAcceptLabel": "Принять",
+    "cookieDeclineLabel": "Отказаться"
   }
 }

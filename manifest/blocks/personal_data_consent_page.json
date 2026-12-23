@@ -1,0 +1,16 @@
+{
+  "order": 147,
+  "type": "personal_data_consent_page",
+  "title": "Согласие на обработку персональных данных",
+  "component": "blocks/PersonalDataConsentPage.astro",
+  "fields": [
+    { "key": "eyebrow", "type": "input", "label": "Надпись (eyebrow)" },
+    { "key": "title", "type": "input", "label": "Заголовок" },
+    { "key": "lead", "type": "textarea", "label": "Лид" }
+  ],
+  "defaultProps": {
+    "eyebrow": "Документы / Персональные данные",
+    "title": "Согласие на обработку персональных данных",
+    "lead": "Текст согласия, которое посетитель даёт, отправляя форму или подписку на сайте салона."
+  }
+}

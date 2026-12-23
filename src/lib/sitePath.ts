@@ -11,6 +11,9 @@ const DEV_PAGE_MAP: Record<string, string> = {
   '/brendy': '/dev/brendy',
   '/novosti': '/dev/novosti',
   '/katalog': '/dev/katalog',
+  '/cookie': '/dev/cookie',
+  '/personal-data': '/dev/personal-data',
+  '/personal-data-consent': '/dev/personal-data-consent',
 }
 
 export function sitePath(href: string): string {

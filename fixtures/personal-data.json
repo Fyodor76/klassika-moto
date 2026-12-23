@@ -1,0 +1,16 @@
+{
+  "themeId": "klassika-moto",
+  "site": { "id": "local", "clientId": "local-client", "domain": "localhost" },
+  "page": { "id": "personal-data", "uri": "/personal-data" },
+  "seo": {
+    "title": "Политика обработки персональных данных — Классика Мото",
+    "description": "Как салон «Классика Мото» обрабатывает и защищает персональные данные посетителей сайта."
+  },
+  "assetBaseUrl": "/",
+  "floors": [
+    { "id": "nav", "type": "site_nav", "props": {} },
+    { "id": "personal-data", "type": "personal_data_page", "props": {} },
+    { "id": "footer", "type": "site_footer", "props": {} },
+    { "id": "chrome", "type": "site_chrome", "props": {} }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "themeId": "klassika-moto",
+  "site": { "id": "local", "clientId": "local-client", "domain": "localhost" },
+  "page": {
+    "id": "novosti-qjmotor",
+    "uri": "/novosti/qjmotor-skoro-v-klassika-moto"
+  },
+  "seo": {
+    "title": "QJMOTOR скоро в Классика Мото | Новости",
+    "description": "Классика Мото становится официальным дилером QJMOTOR."
+  },
+  "assetBaseUrl": "/",
+  "floors": [
+    { "id": "nav", "type": "site_nav", "props": {} },
+    {
+      "id": "article",
+      "type": "news_article",
+      "props": {
+        "crumbCurrent": "QJMOTOR",
+        "title": "QJMOTOR скоро в Классика Мото",
+        "dateLabel": "17.09.2026",
+        "datetime": "2026-09-17",
+        "category": "Новости салона",
+        "image": "images/news/qjmotor.webp",
+        "imageAlt": "Мотоциклы QJMOTOR",
+        "lead": "Классика Мото становится официальным дилером QJMOTOR !!!",
+        "paragraphs": ["Классика Мото становится официальным дилером QJMOTOR !!!"]
+      }
+    },
+    { "id": "footer", "type": "site_footer", "props": {} },
+    { "id": "chrome", "type": "site_chrome", "props": {} }
+  ]
+}

@@ -1,13 +1,13 @@
 {
   "id": "klassika-moto",
   "title": "Классика Мото",
-  "version": "0.1.25",
+  "version": "0.1.30",
   "kind": "landing",
   "renderer": "astro",
   "editor": "theme-blocks",
   "active": true,
   "source": "dealercms-sites/klassika-moto",
-  "asset_base_url": "https://80pyeo2vg2.a.trbcdn.net/themes/klassika-moto/0.1.25/",
+  "asset_base_url": "https://80pyeo2vg2.a.trbcdn.net/themes/klassika-moto/0.1.30/",
   "package": {
     "artifact_url": "",
     "entrypoint": "render.js",
@@ -214,6 +214,26 @@
       ]
     },
     {
+      "uri": "/novosti/qjmotor-skoro-v-klassika-moto",
+      "title": "QJMOTOR скоро в Классика Мото",
+      "blocks": [
+        "site_nav",
+        "news_article",
+        "site_footer",
+        "site_chrome"
+      ]
+    },
+    {
+      "uri": "/novosti/motocikly-honda-v-nalichii",
+      "title": "Мотоциклы Honda в наличии",
+      "blocks": [
+        "site_nav",
+        "news_article",
+        "site_footer",
+        "site_chrome"
+      ]
+    },
+    {
       "uri": "/dostavka",
       "title": "Доставка",
       "blocks": [
@@ -229,6 +249,36 @@
       "blocks": [
         "site_nav",
         "brands_page",
+        "site_footer",
+        "site_chrome"
+      ]
+    },
+    {
+      "uri": "/cookie",
+      "title": "Cookie",
+      "blocks": [
+        "site_nav",
+        "cookie_page",
+        "site_footer",
+        "site_chrome"
+      ]
+    },
+    {
+      "uri": "/personal-data",
+      "title": "Политика обработки персональных данных",
+      "blocks": [
+        "site_nav",
+        "personal_data_page",
+        "site_footer",
+        "site_chrome"
+      ]
+    },
+    {
+      "uri": "/personal-data-consent",
+      "title": "Согласие на обработку персональных данных",
+      "blocks": [
+        "site_nav",
+        "personal_data_consent_page",
         "site_footer",
         "site_chrome"
       ]
@@ -712,7 +762,22 @@
         {
           "key": "consentLabel",
           "type": "input",
-          "label": "Текст согласия перед ссылкой"
+          "label": "Текст согласия перед ссылками"
+        },
+        {
+          "key": "consentDocLabel",
+          "type": "input",
+          "label": "Ссылка на согласие"
+        },
+        {
+          "key": "consentHref",
+          "type": "input",
+          "label": "Адрес согласия"
+        },
+        {
+          "key": "consentJoin",
+          "type": "input",
+          "label": "Союз между ссылками"
         },
         {
           "key": "consentPolicyLabel",
@@ -730,9 +795,12 @@
         "submitLabel": "Получить консультацию",
         "phone": "+7 (812) 336-98-88",
         "phoneHref": "tel:+78123369888",
-        "policyHref": "https://klassika-moto.ru/data/politika.pdf",
-        "consentLabel": "Согласен на обработку персональных данных на условиях",
-        "consentPolicyLabel": "Политики конфиденциальности",
+        "policyHref": "/personal-data",
+        "consentLabel": "Согласен на обработку персональных данных в соответствии с",
+        "consentDocLabel": "Согласием на обработку персональных данных",
+        "consentHref": "/personal-data-consent",
+        "consentJoin": "и",
+        "consentPolicyLabel": "Политикой обработки персональных данных",
         "photo": "images/showcase-atv.webp"
       }
     },
@@ -910,7 +978,7 @@
             {
               "key": "number",
               "type": "input",
-              "label": "Номер (01 /)"
+              "label": "Номер (01)"
             },
             {
               "key": "title",
@@ -947,17 +1015,17 @@
         "benefitsTitle": "Помогаем не только с выбором",
         "benefits": [
           {
-            "number": "01 /",
+            "number": "01",
             "title": "Доставка по России",
             "text": "Работаем с транспортными компаниями и доставляем технику в любой регион."
           },
           {
-            "number": "02 /",
+            "number": "02",
             "title": "Оригинальная техника",
             "text": "Прямые поставки от брендов — без посредников и сомнительных схем."
           },
           {
-            "number": "03 /",
+            "number": "03",
             "title": "Поддержка и запчасти",
             "text": "Помогаем с сервисом и подбором запчастей после покупки."
           }
@@ -1008,6 +1076,21 @@
           "key": "consentLabel",
           "type": "input",
           "label": "Текст согласия"
+        },
+        {
+          "key": "consentDocLabel",
+          "type": "input",
+          "label": "Ссылка на согласие"
+        },
+        {
+          "key": "consentHref",
+          "type": "input",
+          "label": "Адрес согласия"
+        },
+        {
+          "key": "consentJoin",
+          "type": "input",
+          "label": "Союз между ссылками"
         },
         {
           "key": "policyHref",
@@ -1103,8 +1186,15 @@
         "accentLead": "Новости салона без лишних писем.",
         "subscribeButton": "Подписаться",
         "consentLabel": "Согласен получать рассылку на условиях",
-        "policyLabel": "Политики конфиденциальности",
-        "policyHref": "https://klassika-moto.ru/data/politika.pdf",
+        "consentDocLabel": "Согласия на обработку персональных данных",
+        "consentHref": "/personal-data-consent",
+        "consentJoin": "и",
+        "policyLabel": "Политики обработки персональных данных",
+        "policyHref": "/personal-data",
+        "consentFooterLabel": "Согласие на обработку персональных данных",
+        "policyFooterLabel": "Политика обработки персональных данных",
+        "cookieFooterLabel": "Cookie",
+        "cookieHref": "/cookie",
         "hours": "Ежедневно 09:00–21:00",
         "phone": "+7 (812) 336-98-88",
         "phoneHref": "tel:+78123369888",
@@ -1285,6 +1375,16 @@
           "label": "aria-label кнопки закрытия"
         },
         {
+          "key": "nameLabel",
+          "type": "input",
+          "label": "Подпись имени"
+        },
+        {
+          "key": "namePlaceholder",
+          "type": "input",
+          "label": "Placeholder имени"
+        },
+        {
           "key": "phoneLabel",
           "type": "input",
           "label": "Подпись телефона"
@@ -1307,7 +1407,22 @@
         {
           "key": "consentLabel",
           "type": "input",
-          "label": "Текст согласия перед ссылкой"
+          "label": "Текст согласия перед ссылками"
+        },
+        {
+          "key": "consentDocLabel",
+          "type": "input",
+          "label": "Ссылка на согласие"
+        },
+        {
+          "key": "consentHref",
+          "type": "input",
+          "label": "Адрес согласия"
+        },
+        {
+          "key": "consentJoin",
+          "type": "input",
+          "label": "Союз между ссылками"
         },
         {
           "key": "consentPolicyLabel",
@@ -1318,17 +1433,52 @@
           "key": "policyHref",
           "type": "input",
           "label": "Ссылка на политику"
+        },
+        {
+          "key": "cookieText",
+          "type": "textarea",
+          "label": "Текст уведомления о cookie"
+        },
+        {
+          "key": "cookiePolicyLabel",
+          "type": "input",
+          "label": "Ссылка на политику cookie"
+        },
+        {
+          "key": "cookiePolicyHref",
+          "type": "input",
+          "label": "Адрес политики cookie"
+        },
+        {
+          "key": "cookieAcceptLabel",
+          "type": "input",
+          "label": "Кнопка принятия cookie"
+        },
+        {
+          "key": "cookieDeclineLabel",
+          "type": "input",
+          "label": "Кнопка отказа от cookie"
         }
       ],
       "defaultProps": {
         "closeLabel": "Закрыть",
+        "nameLabel": "Имя",
+        "namePlaceholder": "Как к вам обращаться?",
         "phoneLabel": "Телефон",
         "phonePlaceholder": "+7 (___) ___-__-__",
         "commentLabel": "Комментарий (необязательно)",
         "commentPlaceholder": "Ваш вопрос или пожелания",
-        "consentLabel": "Согласен на обработку персональных данных на условиях",
-        "consentPolicyLabel": "Политики конфиденциальности",
-        "policyHref": "https://klassika-moto.ru/data/politika.pdf"
+        "consentLabel": "Согласен на обработку персональных данных в соответствии с",
+        "consentDocLabel": "Согласием на обработку персональных данных",
+        "consentHref": "/personal-data-consent",
+        "consentJoin": "и",
+        "consentPolicyLabel": "Политикой обработки персональных данных",
+        "policyHref": "/personal-data",
+        "cookieText": "Мы используем файлы cookie, чтобы сайт работал стабильнее и был удобнее для вас. Подробнее — в",
+        "cookiePolicyLabel": "политике cookie",
+        "cookiePolicyHref": "/cookie",
+        "cookieAcceptLabel": "Принять",
+        "cookieDeclineLabel": "Отказаться"
       }
     },
     {
@@ -1878,7 +2028,7 @@
         "processTitle": "Три шага до получения",
         "ratesEyebrow": "Ориентировочная стоимость",
         "ratesTitle": "Сроки и тарифы",
-        "ratesLead": "Пример расчёта для квадроцикла 2300 × 1200 × 1400 мм по данным на 04.11.2025.",
+        "ratesLead": "",
         "disclaimer": "Стоимость носит справочный характер и включает обязательную обрешётку при отправке ТК. Актуальный расчёт и сроки подтверждаются перевозчиком при оформлении.",
         "phoneLinkLabel": "Уточнить стоимость по телефону",
         "phoneHref": "tel:+78123369888",
@@ -2042,7 +2192,7 @@
             {
               "key": "visualTone",
               "type": "input",
-              "label": "Тон заглушки (tavrida / qjmotor / honda / salon / atv / snow)"
+              "label": "Тон заглушки (tavrida / qjmotor / honda)"
             }
           ]
         }
@@ -2055,8 +2205,8 @@
           {
             "href": "/novosti/tavrida-novyj-brend-v-klassika-moto",
             "category": "Новый бренд",
-            "title": "«Таврида» в «Классика Мото»",
-            "text": "Рассказываем о новой марке мототехники, представленной в нашем салоне.",
+            "title": "Таврида, новый бренд в Классика Мото",
+            "text": "Квадроциклы и снегоходы таврида в Классика Мото",
             "dateLabel": "03.11.2026",
             "datetime": "2026-11-03",
             "image": "images/news/covers/tavrida.webp",
@@ -2068,8 +2218,8 @@
           {
             "href": "/novosti/qjmotor-skoro-v-klassika-moto",
             "category": "Новости салона",
-            "title": "«Классика Мото» — дилер QJMOTOR",
-            "text": "Знакомимся с модельным рядом марки и готовимся к новым поступлениям.",
+            "title": "QJMOTOR скоро в Классика Мото",
+            "text": "Классика Мото становится официальным дилером QJMOTOR !!!",
             "dateLabel": "17.09.2026",
             "datetime": "2026-09-17",
             "image": "images/news/covers/qjmotor.webp",
@@ -2081,54 +2231,15 @@
           {
             "href": "/novosti/motocikly-honda-v-nalichii",
             "category": "В наличии",
-            "title": "Мотоциклы Honda в наличии",
-            "text": "Информация о моделях Honda, доступных для знакомства в мотосалоне.",
+            "title": "Мотоциклы Honda ! В наличии !",
+            "text": "Классика Мото становится официальным дилером мотоциклов HONDA !!!",
             "dateLabel": "03.11.2025",
             "datetime": "2025-11-03",
             "image": "images/news/covers/honda.webp",
             "alt": "Мотоцикл Honda NX200",
             "visualWord": "HONDA",
-            "visualSub": "В салоне",
+            "visualSub": "В наличии",
             "visualTone": "honda"
-          },
-          {
-            "href": "/novosti/obnovlenie-ekspozicii-salona",
-            "category": "Мотосалон",
-            "title": "Обновление экспозиции мотосалона",
-            "text": "Новая расстановка техники в шоуруме и возможность посмотреть модели вблизи.",
-            "dateLabel": "15.10.2025",
-            "datetime": "2025-10-15",
-            "image": "images/news/covers/salon.webp",
-            "alt": "Мотоцикл Benelli TRK 702 X",
-            "visualWord": "КЛАССИКА МОТО",
-            "visualSub": "Санкт-Петербург",
-            "visualTone": "salon"
-          },
-          {
-            "href": "/novosti/kvadrocikly-dlya-zagorodnyh-marshrutov",
-            "category": "Квадроциклы",
-            "title": "Квадроциклы для загородных маршрутов",
-            "text": "На что обратить внимание при знакомстве с утилитарной техникой.",
-            "dateLabel": "25.09.2025",
-            "datetime": "2025-09-25",
-            "image": "images/news/covers/atv.webp",
-            "alt": "Квадроцикл Hisun Guardian 750",
-            "visualWord": "ATV",
-            "visualSub": "Квадроциклы",
-            "visualTone": "atv"
-          },
-          {
-            "href": "/novosti/podgotovka-k-zimnemu-sezonu",
-            "category": "Снегоходы",
-            "title": "Подготовка к зимнему сезону",
-            "text": "Коротко о подборе снегохода и вопросах, которые стоит обсудить перед покупкой.",
-            "dateLabel": "08.09.2025",
-            "datetime": "2025-09-08",
-            "image": "images/news/covers/snow.webp",
-            "alt": "Снегоход РМ Тайга Патруль 800 SWT",
-            "visualWord": "СНЕГОХОДЫ",
-            "visualSub": "Зимний сезон",
-            "visualTone": "snow"
           }
         ]
       }
@@ -2410,20 +2521,113 @@
         "crumbNews": "Новости",
         "crumbNewsHref": "/novosti",
         "crumbCurrent": "Таврида",
-        "title": "Таврида — новый бренд в «Классика Мото»",
+        "title": "Таврида, новый бренд в Классика Мото",
         "dateLabel": "3 ноября 2026",
         "datetime": "2026-11-03",
         "category": "Новости салона",
         "image": "images/news/tavrida.webp",
         "imageAlt": "Эмблема бренда Таврида",
-        "lead": "Квадроциклы и снегоходы «Таврида» — в «Классика Мото».",
+        "lead": "Квадроциклы и снегоходы Таврида в Классика Мото",
         "paragraphs": [
           {
-            "html": "Информацию о доступных моделях и наличии техники можно уточнить в салоне по телефону <a href=\"tel:+78123369888\">+7&nbsp;(812)&nbsp;336-98-88</a>."
+            "html": "Квадроциклы и снегоходы таврида в Классика Мото"
           }
         ],
         "backLabel": "Все новости",
         "backHref": "/novosti"
+      }
+    },
+    {
+      "type": "cookie_page",
+      "title": "Политика cookie",
+      "component": "blocks/CookiePage.astro",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "type": "input",
+          "label": "Надпись (eyebrow)"
+        },
+        {
+          "key": "title",
+          "type": "input",
+          "label": "Заголовок"
+        },
+        {
+          "key": "lead",
+          "type": "textarea",
+          "label": "Лид"
+        },
+        {
+          "key": "policyHref",
+          "type": "input",
+          "label": "Ссылка на политику обработки персональных данных"
+        },
+        {
+          "key": "policyLabel",
+          "type": "input",
+          "label": "Текст ссылки на политику"
+        }
+      ],
+      "defaultProps": {
+        "eyebrow": "Документы / Cookie",
+        "title": "Политика cookie",
+        "lead": "Как сайт «Классика Мото» использует cookie и локальное хранилище браузера.",
+        "policyHref": "/personal-data",
+        "policyLabel": "политике обработки персональных данных"
+      }
+    },
+    {
+      "type": "personal_data_page",
+      "title": "Политика обработки персональных данных",
+      "component": "blocks/PersonalDataPage.astro",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "type": "input",
+          "label": "Надпись (eyebrow)"
+        },
+        {
+          "key": "title",
+          "type": "input",
+          "label": "Заголовок"
+        },
+        {
+          "key": "lead",
+          "type": "textarea",
+          "label": "Лид"
+        }
+      ],
+      "defaultProps": {
+        "eyebrow": "Документы / Персональные данные",
+        "title": "Политика обработки персональных данных",
+        "lead": "Как салон «Классика Мото» обрабатывает и защищает персональные данные посетителей сайта."
+      }
+    },
+    {
+      "type": "personal_data_consent_page",
+      "title": "Согласие на обработку персональных данных",
+      "component": "blocks/PersonalDataConsentPage.astro",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "type": "input",
+          "label": "Надпись (eyebrow)"
+        },
+        {
+          "key": "title",
+          "type": "input",
+          "label": "Заголовок"
+        },
+        {
+          "key": "lead",
+          "type": "textarea",
+          "label": "Лид"
+        }
+      ],
+      "defaultProps": {
+        "eyebrow": "Документы / Персональные данные",
+        "title": "Согласие на обработку персональных данных",
+        "lead": "Текст согласия, которое посетитель даёт, отправляя форму или подписку на сайте салона."
       }
     },
     {
@@ -2857,11 +3061,11 @@
         "categoryLabel": "Квадроциклы",
         "brandLabel": "HiSUN",
         "title": "Tactic 550",
-        "stockLabel": "По запросу",
+        "stockLabel": "В пути",
         "inStock": false,
         "priceLabel": "760 000 ₽",
         "lead": "Двухместный квадроцикл для поездок по лесным дорогам и работы за городом.",
-        "requestLabel": "Уточнить наличие",
+        "requestLabel": "Заказать",
         "requestId": "tactic550",
         "callLabel": "Позвонить",
         "phoneHref": "tel:+78123369888",

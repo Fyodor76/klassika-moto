@@ -217,6 +217,48 @@
   margin-top: var(--km-space-6);
 }
 
+.product--skel {
+  pointer-events: none;
+}
+
+.product-skel__media {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+.product-skel__body {
+  display: grid;
+  margin-top: var(--km-space-4);
+}
+
+.product-skel__line {
+  display: block;
+}
+
+.product-skel__line--title {
+  width: 72%;
+  height: 37px;
+}
+
+.product-skel__line--specs {
+  width: 58%;
+  height: 36px;
+  margin-top: var(--km-space-4);
+}
+
+.product-skel__line--price {
+  width: 36%;
+  height: 30px;
+  margin-top: var(--km-space-6);
+}
+
+.product-skel__cta {
+  display: block;
+  width: 100%;
+  height: 46px;
+  margin-top: var(--km-space-3);
+}
+
 .product-grid.is-leaving {
   transform: translateY(10px);
   transition: transform 0.18s ease;

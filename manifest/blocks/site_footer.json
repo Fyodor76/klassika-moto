@@ -45,6 +45,21 @@
       "label": "Текст согласия"
     },
     {
+      "key": "consentDocLabel",
+      "type": "input",
+      "label": "Ссылка на согласие"
+    },
+    {
+      "key": "consentHref",
+      "type": "input",
+      "label": "Адрес согласия"
+    },
+    {
+      "key": "consentJoin",
+      "type": "input",
+      "label": "Союз между ссылками"
+    },
+    {
       "key": "policyHref",
       "type": "input",
       "label": "Ссылка на политику"
@@ -138,8 +153,15 @@
     "accentLead": "Новости салона без лишних писем.",
     "subscribeButton": "Подписаться",
     "consentLabel": "Согласен получать рассылку на условиях",
-    "policyLabel": "Политики конфиденциальности",
-    "policyHref": "https://klassika-moto.ru/data/politika.pdf",
+    "consentDocLabel": "Согласия на обработку персональных данных",
+    "consentHref": "/personal-data-consent",
+    "consentJoin": "и",
+    "policyLabel": "Политики обработки персональных данных",
+    "policyHref": "/personal-data",
+    "consentFooterLabel": "Согласие на обработку персональных данных",
+    "policyFooterLabel": "Политика обработки персональных данных",
+    "cookieFooterLabel": "Cookie",
+    "cookieHref": "/cookie",
     "hours": "Ежедневно 09:00–21:00",
     "phone": "+7 (812) 336-98-88",
     "phoneHref": "tel:+78123369888",

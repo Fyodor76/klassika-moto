@@ -62,7 +62,22 @@
     {
       "key": "consentLabel",
       "type": "input",
-      "label": "Текст согласия перед ссылкой"
+      "label": "Текст согласия перед ссылками"
+    },
+    {
+      "key": "consentDocLabel",
+      "type": "input",
+      "label": "Ссылка на согласие"
+    },
+    {
+      "key": "consentHref",
+      "type": "input",
+      "label": "Адрес согласия"
+    },
+    {
+      "key": "consentJoin",
+      "type": "input",
+      "label": "Союз между ссылками"
     },
     {
       "key": "consentPolicyLabel",
@@ -80,9 +95,12 @@
     "submitLabel": "Получить консультацию",
     "phone": "+7 (812) 336-98-88",
     "phoneHref": "tel:+78123369888",
-    "policyHref": "https://klassika-moto.ru/data/politika.pdf",
-    "consentLabel": "Согласен на обработку персональных данных на условиях",
-    "consentPolicyLabel": "Политики конфиденциальности",
+    "policyHref": "/personal-data",
+    "consentLabel": "Согласен на обработку персональных данных в соответствии с",
+    "consentDocLabel": "Согласием на обработку персональных данных",
+    "consentHref": "/personal-data-consent",
+    "consentJoin": "и",
+    "consentPolicyLabel": "Политикой обработки персональных данных",
     "photo": "images/showcase-atv.webp"
   }
 }

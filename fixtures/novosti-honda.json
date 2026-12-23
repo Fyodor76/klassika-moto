@@ -1,0 +1,33 @@
+{
+  "themeId": "klassika-moto",
+  "site": { "id": "local", "clientId": "local-client", "domain": "localhost" },
+  "page": {
+    "id": "novosti-honda",
+    "uri": "/novosti/motocikly-honda-v-nalichii"
+  },
+  "seo": {
+    "title": "Мотоциклы Honda в наличии | Новости",
+    "description": "Классика Мото становится официальным дилером мотоциклов HONDA."
+  },
+  "assetBaseUrl": "/",
+  "floors": [
+    { "id": "nav", "type": "site_nav", "props": {} },
+    {
+      "id": "article",
+      "type": "news_article",
+      "props": {
+        "crumbCurrent": "Honda",
+        "title": "Мотоциклы Honda ! В наличии !",
+        "dateLabel": "03.11.2025",
+        "datetime": "2025-11-03",
+        "category": "В наличии",
+        "image": "images/models/nx200/01.jpg",
+        "imageAlt": "Мотоцикл Honda NX200",
+        "lead": "Мотоциклы Honda в наличии !!!",
+        "paragraphs": ["Классика Мото становится официальным дилером мотоциклов HONDA !!!"]
+      }
+    },
+    { "id": "footer", "type": "site_footer", "props": {} },
+    { "id": "chrome", "type": "site_chrome", "props": {} }
+  ]
+}

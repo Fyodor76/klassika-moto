@@ -6,10 +6,12 @@
 
 .news-page__title {
   margin: var(--km-space-3) 0 var(--km-space-3);
+  font-style: italic;
+  padding-right: 0.16em;
 }
 
 .news-page__lead {
-  max-width: 630px;
+  max-width: none;
   color: var(--muted);
   font-size: var(--t-intro);
   line-height: var(--lh-body);
@@ -139,15 +141,6 @@
 .news-page__visual--honda .news-page__word {
   letter-spacing: 0.03em;
 }
-.news-page__visual--salon {
-  background: #383d3a;
-}
-.news-page__visual--atv {
-  background: #424943;
-}
-.news-page__visual--snow {
-  background: #313b42;
-}
 .news-page__visual--tavrida .news-page__word {
   font-size: var(--fs-h2);
 }
@@ -175,7 +168,8 @@
   color: var(--night);
   font-family: var(--font-display);
   font-size: var(--fs-h3);
-  font-style: italic;
+  font-style: normal;
+  padding-right: 0;
   font-weight: var(--fw-medium);
   line-height: var(--lh-title);
   letter-spacing: var(--ls-heading);

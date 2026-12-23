@@ -48,23 +48,6 @@
   overflow: hidden;
 }
 
-.model-page__stage::before {
-  content: "";
-  position: absolute;
-  inset: 4% 2% 12% 1%;
-  background: linear-gradient(
-    112deg,
-    transparent 19%,
-    #e7e5df 19% 23%,
-    transparent 23% 25%,
-    #e7e5df 25% 29%,
-    transparent 29% 31%,
-    #e7e5df 31% 77%,
-    transparent 77%
-  );
-  z-index: -1;
-}
-
 .model-page__stage img {
   position: absolute;
   inset: 6% 5%;
@@ -89,6 +72,7 @@
 
 html.model-lightbox-open {
   overflow: hidden;
+  scrollbar-gutter: auto;
 }
 
 .model-lightbox {
@@ -336,6 +320,7 @@ html.model-lightbox-open {
   align-items: center;
   gap: var(--km-space-3);
   margin: 0;
+  min-width: 0;
   font-size: var(--t-label);
   font-weight: var(--fw-label);
   text-transform: uppercase;
@@ -360,7 +345,7 @@ html.model-lightbox-open {
 .model-page__title {
   font-family: var(--font-display);
   font-weight: var(--fw-bold);
-  font-size: var(--fs-display);
+  font-size: 48px;
   letter-spacing: var(--ls-heading);
   margin: var(--km-space-2) 0 var(--km-space-4);
   text-transform: uppercase;
@@ -370,16 +355,29 @@ html.model-lightbox-open {
 }
 
 .model-page__stock {
-  display: flex;
+  position: absolute;
+  z-index: 2;
+  top: var(--km-space-1);
+  left: var(--km-space-1);
+  display: inline-flex;
   align-items: center;
   gap: var(--km-space-2);
   margin: 0;
+  padding: 6px 12px 6px 10px;
+  background: var(--cream);
+  border-radius: 0;
+  box-shadow: 0 1px 4px rgba(17, 19, 21, 0.12);
   font-weight: var(--fw-bold);
   font-size: var(--fs-sm);
+  line-height: 1;
+  color: var(--night);
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 .model-page__stock::before {
   content: "";
+  flex: none;
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -387,13 +385,13 @@ html.model-lightbox-open {
 }
 
 .model-page__stock--wait::before {
-  background: #92908a;
+  background: #d4a017;
 }
 
 .model-page__price {
   font-family: var(--font-display);
   font-weight: var(--fw-bold);
-  font-size: var(--fs-h2);
+  font-size: var(--fs-h3);
   margin: var(--km-space-4) 0 var(--km-space-4);
   letter-spacing: var(--ls-heading);
   text-transform: uppercase;

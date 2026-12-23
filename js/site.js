@@ -261,6 +261,8 @@ function paintCatalog() {
   const filtersActive = activeFilterCount() > 0;
 
   grid.innerHTML = items.map((item) => productCardHtml(item)).join("");
+  grid.removeAttribute("aria-busy");
+  grid.removeAttribute("aria-label");
   grid.hidden = items.length === 0;
   empty.hidden = items.length > 0;
 
@@ -498,35 +500,32 @@ function openDialogShell() {
   const requestForm = $("request-form");
   if (requestForm?.classList.contains("is-sent")) requestForm.reset();
   clearFormSuccess(requestForm);
+  setFieldError($("dialog-name"), $("dialog-name-error"), "");
   setFieldError($("dialog-phone"), $("dialog-phone-error"), "");
   if ($("dialog-consent")) setFieldError($("dialog-consent"), $("dialog-consent-error"), "");
   const dialog = $("request-dialog");
   dialog.classList.remove("is-closing");
   dialog.showModal();
-  $("dialog-phone").focus();
+  $("dialog-name")?.focus();
 }
 
-function openRequest(item, mode) {
+function openRequest(item, mode, trigger) {
   if (!item) return;
   requestProduct = item;
   returnFocus = { id: item.id, mode };
   const inspection = mode === "inspection";
-  $("dialog-title").textContent = inspection
-    ? `Посмотреть ${item.title} в салоне`
-    : `Есть ли ${item.title} в салоне?`;
-  $("dialog-lead").textContent = inspection
-    ? "Укажите удобный день — менеджер свяжется с вами, чтобы подтвердить время."
-    : `Оставьте номер телефона. Менеджер уточнит наличие ${item.title} и свяжется с вами.`;
+  $("dialog-title").textContent = `Заказать ${item.title}`;
+  $("dialog-lead").textContent = "Оставьте контактные данные, и менеджер свяжется с вами.";
   const choice = $("dialog-choice");
   if (choice) {
-    choice.hidden = false;
-    choice.textContent = `Модель: ${item.title}. Версия: ${item.version}.`;
+    choice.textContent = "";
+    choice.hidden = true;
   }
   $("dialog-comment-label").textContent = inspection ? "Удобный день (необязательно)" : "Комментарий (необязательно)";
   $("dialog-comment").placeholder = inspection
     ? "Например, суббота после обеда"
     : "Ваш вопрос или пожелания";
-  $("dialog-submit").textContent = inspection ? "Согласовать осмотр" : "Уточнить наличие";
+  $("dialog-submit").textContent = "Оформить заявку";
   openDialogShell();
 }
 
@@ -536,7 +535,7 @@ function openConsult(trigger) {
   $("dialog-title").textContent = "Получить консультацию";
   $("dialog-lead").textContent =
     trigger?.dataset?.consultLead ||
-    "Оставьте номер телефона — менеджер свяжется с вами и поможет с выбором техники.";
+    "Оставьте контактные данные, и менеджер свяжется с вами.";
   const choice = $("dialog-choice");
   if (choice) {
     choice.textContent = "";
@@ -644,11 +643,15 @@ function resetForm(form) {
 function bindForms() {
   $("request-form")?.addEventListener("submit", async (event) => {
     event.preventDefault();
+    const name = $("dialog-name");
+    const nameOk = Boolean(name?.value.trim());
+    setFieldError(name, $("dialog-name-error"), nameOk ? "" : "Укажите имя.");
     const phoneOk = validPhone($("dialog-phone"), $("dialog-phone-error"));
     const consentOk = validConsent($("dialog-consent"), $("dialog-consent-error"));
-    if (!phoneOk) $("dialog-phone").focus();
+    if (!nameOk) name?.focus();
+    else if (!phoneOk) $("dialog-phone").focus();
     else if (!consentOk) $("dialog-consent").focus();
-    if (!phoneOk || !consentOk) return;
+    if (!nameOk || !phoneOk || !consentOk) return;
     const form = event.target;
     const phone = $("dialog-phone").value.trim();
     const mode = returnFocus?.mode;
@@ -779,7 +782,7 @@ function bindForms() {
     setFieldError(email, error, ok ? "" : "Проверьте адрес электронной почты.");
   });
 
-  ["dialog-phone", "consult-phone", "subscribe-email"].forEach((id) => {
+  ["dialog-name", "dialog-phone", "consult-phone", "subscribe-email"].forEach((id) => {
     $(id)?.addEventListener("input", () => {
       const error = $(id + "-error");
       if (error) setFieldError($(id), error, "");
@@ -791,8 +794,10 @@ function bindForms() {
       if (error) setFieldError($(id), error, "");
     });
   });
-  document.querySelector(".footer-subscribe-policy")?.addEventListener("click", (event) => {
-    event.stopPropagation();
+  document.querySelectorAll(".footer-subscribe-policy, .form-consent a").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.stopPropagation();
+    });
   });
 }
 
@@ -807,7 +812,7 @@ function bindCatalog() {
       }
     }
     const requestButton = event.target.closest("[data-request]");
-    if (requestButton) openRequest(productById(requestButton.dataset.request), requestButton.dataset.mode);
+    if (requestButton) openRequest(productById(requestButton.dataset.request), requestButton.dataset.mode, requestButton);
     const consultButton = event.target.closest("[data-open-consult]");
     if (consultButton) {
       event.preventDefault();
@@ -1614,6 +1619,63 @@ if (!isCatalogPage) {
   window.addEventListener("pagehide", saveState);
 }
 
+(() => {
+  const banner = document.querySelector("[data-cookie-banner]");
+  if (!banner) return;
+
+  const storageKey = "klassika-cookie-consent";
+  const acceptButton = banner.querySelector("[data-cookie-accept]");
+  const declineButton = banner.querySelector("[data-cookie-decline]");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let hideTimer = null;
+
+  const hasChoice = () => {
+    try {
+      return Boolean(window.localStorage.getItem(storageKey));
+    } catch {
+      return false;
+    }
+  };
+
+  const saveChoice = (value) => {
+    try {
+      window.localStorage.setItem(storageKey, value);
+    } catch {
+      /* ignore quota / private mode */
+    }
+  };
+
+  const showBanner = () => {
+    banner.hidden = false;
+    banner.classList.remove("cookie-banner--leaving");
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        banner.classList.add("cookie-banner--visible");
+      });
+    });
+  };
+
+  const hideBanner = (choice) => {
+    saveChoice(choice);
+    banner.classList.remove("cookie-banner--visible");
+    banner.classList.add("cookie-banner--leaving");
+
+    const delay = reduceMotion.matches ? 0 : 320;
+    window.clearTimeout(hideTimer);
+    hideTimer = window.setTimeout(() => {
+      banner.hidden = true;
+      banner.classList.remove("cookie-banner--leaving");
+    }, delay);
+  };
+
+  if (!hasChoice()) {
+    window.setTimeout(showBanner, reduceMotion.matches ? 0 : 600);
+  }
+
+  acceptButton?.addEventListener("click", () => hideBanner("accepted"));
+  declineButton?.addEventListener("click", () => hideBanner("declined"));
+})();
+
 // Заявки с витрины /katalog — через общий request-dialog
 document.addEventListener("click", (event) => {
   if (!isCatalogPage) return;
@@ -1622,5 +1684,5 @@ document.addEventListener("click", (event) => {
   );
   if (!requestButton) return;
   const item = productById(requestButton.dataset.request);
-  if (item) openRequest(item, requestButton.dataset.mode);
+  if (item) openRequest(item, requestButton.dataset.mode, requestButton);
 });

@@ -22,8 +22,11 @@ const defaults = {
   emailPlaceholder: 'Ваш email',
   subscribeButton: 'Подписаться',
   consentLabel: 'Согласен получать рассылку на условиях',
-  policyLabel: 'Политики конфиденциальности',
-  policyHref: 'https://klassika-moto.ru/data/politika.pdf',
+  consentDocLabel: 'Согласия на обработку персональных данных',
+  consentHref: '/personal-data-consent',
+  consentJoin: 'и',
+  policyLabel: 'Политики обработки персональных данных',
+  policyHref: '/personal-data',
   brandName: 'Классика Мото',
   logo: 'images/logo-moto.svg',
   logoWidth: 213,
@@ -49,7 +52,10 @@ const defaults = {
     { label: 'Новости и акции', href: '/novosti' },
     { label: 'Контакты', href: '/kontakty' },
   ] as FooterLink[],
-  policyFooterLabel: 'Политика конфиденциальности',
+  consentFooterLabel: 'Согласие на обработку персональных данных',
+  policyFooterLabel: 'Политика обработки персональных данных',
+  cookieFooterLabel: 'Cookie',
+  cookieHref: '/cookie',
   copyright: '© 2026 Классика Мото',
 }
 
@@ -58,6 +64,12 @@ const navLinks = list<FooterLink>(p.navLinks, defaults.navLinks)
 const salonLinks = list<FooterLink>(p.salonLinks, defaults.salonLinks)
 const addressLines = list<string>(p.addressLines, defaults.addressLines)
 const logo = resolveImage(p.logo, Astro.props.assetBaseUrl) || asset(defaults.logo)
+const policyHrefRaw = String(p.policyHref || defaults.policyHref)
+const policyHref = policyHrefRaw.startsWith('/') ? sitePath(policyHrefRaw) : policyHrefRaw
+const policyExternal = /^https?:/i.test(policyHrefRaw)
+const consentHrefRaw = String(p.consentHref || defaults.consentHref)
+const consentHref = consentHrefRaw.startsWith('/') ? sitePath(consentHrefRaw) : consentHrefRaw
+const consentExternal = /^https?:/i.test(consentHrefRaw)
 ---
 
 <footer class="footer" data-block="site_footer" data-subscribe-variant="horizontal" id="site-footer">
@@ -116,9 +128,16 @@ const logo = resolveImage(p.logo, Astro.props.assetBaseUrl) || asset(defaults.lo
             {String(p.consentLabel)}{' '}
             <a
               class="footer-subscribe-policy"
-              href={String(p.policyHref)}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={consentHref}
+              target={consentExternal ? '_blank' : undefined}
+              rel={consentExternal ? 'noopener noreferrer' : undefined}
+            >{String(p.consentDocLabel)}</a>
+            {' '}{String(p.consentJoin)}{' '}
+            <a
+              class="footer-subscribe-policy"
+              href={policyHref}
+              target={policyExternal ? '_blank' : undefined}
+              rel={policyExternal ? 'noopener noreferrer' : undefined}
             >{String(p.policyLabel)}</a>
           </span>
         </label>
@@ -193,7 +212,11 @@ const logo = resolveImage(p.logo, Astro.props.assetBaseUrl) || asset(defaults.lo
     </Container>
     <Container class="footer-bottom">
       <span>{String(p.copyright)}</span>
-      <a href={String(p.policyHref)} target="_blank" rel="noopener noreferrer">{String(p.policyFooterLabel)}</a>
+      <span class="footer-bottom__links">
+        <a href={consentHref} target={consentExternal ? '_blank' : undefined} rel={consentExternal ? 'noopener noreferrer' : undefined}>{String(p.consentFooterLabel)}</a>
+        <a href={policyHref} target={policyExternal ? '_blank' : undefined} rel={policyExternal ? 'noopener noreferrer' : undefined}>{String(p.policyFooterLabel)}</a>
+        <a href={sitePath(String(p.cookieHref))}>{String(p.cookieFooterLabel)}</a>
+      </span>
     </Container>
   </div>
 </footer>

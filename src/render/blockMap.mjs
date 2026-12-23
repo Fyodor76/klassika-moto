@@ -20,6 +20,9 @@ export const KNOWN_BLOCK_TYPES = [
   'news_article',
   'catalog_page',
   'model_page',
+  'cookie_page',
+  'personal_data_page',
+  'personal_data_consent_page',
 ]
 
 export function isKnownBlockType(type) {

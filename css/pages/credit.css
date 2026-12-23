@@ -60,19 +60,24 @@
 .credit-page__meta b {
   font-size: var(--fs-body);
 }
+.credit-page__notes {
+  display: grid;
+  gap: var(--km-space-2);
+  margin-top: var(--km-space-4);
+  padding-left: var(--km-space-3);
+  border-left: 2px solid var(--red);
+}
 .credit-page__legal-note {
   font-size: var(--t-note);
   line-height: var(--lh-body);
   color: #555854;
-  margin: var(--km-space-4) 0 0;
-  padding-left: var(--km-space-3);
-  border-left: 2px solid var(--red);
+  margin: 0;
 }
 .credit-page__leasing {
   font-size: var(--t-note);
   line-height: var(--lh-body);
   color: #565956;
-  margin: var(--km-space-3) 0 0;
+  margin: 0;
 }
 .credit-page__leasing strong {
   color: var(--night);
@@ -107,7 +112,7 @@
 .credit-page__benefits-list li::before {
   content: counter(benefit, decimal-leading-zero);
   color: var(--red);
-  font: var(--fw-medium) var(--fs-h3)/1 var(--font-display);
+  font: var(--fw-medium) var(--fs-h3) / 1 var(--font-display);
   flex: none;
   width: 1.4em;
   font-variant-numeric: tabular-nums;
@@ -119,14 +124,19 @@
   line-height: var(--lh-body);
   color: #656562;
 }
-.credit-page__legal summary {
-  cursor: pointer;
+.credit-page__legal h2 {
+  margin: 0 0 var(--km-space-3);
+  font-family: var(--font-body);
   font-size: var(--t-item);
   font-weight: var(--t-item-weight);
+  font-style: normal;
+  letter-spacing: 0;
+  line-height: var(--lh-tight);
   color: var(--night);
 }
 .credit-page__legal p {
-  max-width: 1000px;
+  max-width: none;
+  margin: 0;
 }
 .credit-page__faq.km-section {
   padding-top: var(--km-section-y);

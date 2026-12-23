@@ -1,0 +1,35 @@
+.cookie-page__doc {
+  max-width: none;
+}
+
+.cookie-page__lead {
+  max-width: none;
+  margin-bottom: var(--km-space-6);
+}
+
+.cookie-page__doc h2 {
+  margin: var(--km-space-6) 0 var(--km-space-3);
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-heading);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+}
+
+.cookie-page__doc p {
+  margin: 0 0 var(--km-space-3);
+  color: var(--muted);
+  font-size: var(--t-text);
+  line-height: var(--lh-body);
+}
+
+.cookie-page__doc a {
+  color: var(--night);
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-underline-offset: 3px;
+}
+
+.cookie-page__doc a:hover {
+  color: var(--red);
+}

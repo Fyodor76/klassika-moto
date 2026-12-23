@@ -175,10 +175,12 @@ const ctaOpensDialog = !ctaHref || ctaHref === '#consult'
           ))
         }
       </div>
-      <p class="credit-page__legal-note" role="note">{String(p.legalNote)}</p>
-      <p class="credit-page__leasing"
-        ><strong>Лизинг.</strong> {String(p.leasingNote).replace(/^Лизинг\.\s*/, '')}</p
-      >
+      <div class="credit-page__notes">
+        <p class="credit-page__legal-note" role="note">{String(p.legalNote)}</p>
+        <p class="credit-page__leasing"
+          ><strong>Лизинг.</strong> {String(p.leasingNote).replace(/^Лизинг\.\s*/, '')}</p
+        >
+      </div>
     </Container>
   </Section>
 
@@ -188,7 +190,7 @@ const ctaOpensDialog = !ctaHref || ctaHref === '#consult'
         <div>
           <Eyebrow>{String(p.benefitsEyebrow)}</Eyebrow>
           <PageTitle as="h2" variant="section">{String(p.benefitsTitle)}</PageTitle>
-          <p class="credit-page__benefits-text">{String(p.benefitsText)}</p>
+          <Lead>{String(p.benefitsText)}</Lead>
           <Button href={String(p.phoneHref)} variant="text">{stripArrow(p.phoneLinkLabel)} <Arrow out /></Button>
         </div>
         <ol class="credit-page__benefits-list">
@@ -200,10 +202,10 @@ const ctaOpensDialog = !ctaHref || ctaHref === '#consult'
 
   <Section pad="flush" tone="cream">
     <Container>
-      <details class="credit-page__legal">
-        <summary>{String(p.legalSummary)}</summary>
+      <div class="credit-page__legal">
+        <h2>{String(p.legalSummary)}</h2>
         <p>{String(p.legalBody)}</p>
-      </details>
+      </div>
     </Container>
   </Section>
 

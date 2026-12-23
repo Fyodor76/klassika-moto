@@ -44,8 +44,8 @@
 }
 
 .moto-news__title {
-  font-style: italic;
-  padding-right: 0.16em;
+  font-style: normal;
+  padding-right: 0;
   font-size: var(--fs-h2);
   line-height: var(--lh-heading);
   text-wrap: balance;

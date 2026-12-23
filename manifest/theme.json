@@ -1,13 +1,13 @@
 {
   "id": "klassika-moto",
   "title": "Классика Мото",
-  "version": "0.1.25",
+  "version": "0.1.30",
   "kind": "landing",
   "renderer": "astro",
   "editor": "theme-blocks",
   "active": true,
   "source": "dealercms-sites/klassika-moto",
-  "asset_base_url": "https://80pyeo2vg2.a.trbcdn.net/themes/klassika-moto/0.1.25/",
+  "asset_base_url": "https://80pyeo2vg2.a.trbcdn.net/themes/klassika-moto/0.1.30/",
   "package": {
     "artifact_url": "",
     "entrypoint": "render.js",

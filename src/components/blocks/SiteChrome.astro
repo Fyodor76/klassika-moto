@@ -1,20 +1,39 @@
 ---
 import { mergeProps } from '../../lib/props'
+import { sitePath } from '../../lib/sitePath'
 
 type Props = { type: string; props?: Record<string, unknown>; assetBaseUrl?: string; floors?: unknown[] }
 
 const defaults = {
   closeLabel: 'Закрыть',
+  nameLabel: 'Имя',
+  namePlaceholder: 'Как к вам обращаться?',
   phoneLabel: 'Телефон',
   phonePlaceholder: '+7 (___) ___-__-__',
   commentLabel: 'Комментарий (необязательно)',
   commentPlaceholder: 'Ваш вопрос или пожелания',
-  consentLabel: 'Согласен на обработку персональных данных на условиях',
-  consentPolicyLabel: 'Политики конфиденциальности',
-  policyHref: 'https://klassika-moto.ru/data/politika.pdf',
+  consentLabel: 'Согласен на обработку персональных данных в соответствии с',
+  consentDocLabel: 'Согласием на обработку персональных данных',
+  consentHref: '/personal-data-consent',
+  consentJoin: 'и',
+  consentPolicyLabel: 'Политикой обработки персональных данных',
+  policyHref: '/personal-data',
+  cookieText: 'Мы используем файлы cookie, чтобы сайт работал стабильнее и был удобнее для вас. Подробнее — в',
+  cookiePolicyLabel: 'политике cookie',
+  cookiePolicyHref: '/cookie',
+  cookieAcceptLabel: 'Принять',
+  cookieDeclineLabel: 'Отказаться',
 }
 
 const p = mergeProps(defaults, Astro.props.props)
+const cookieHrefRaw = String(p.cookiePolicyHref || defaults.cookiePolicyHref)
+const cookieHref = cookieHrefRaw.startsWith('/') ? sitePath(cookieHrefRaw) : cookieHrefRaw
+const policyHrefRaw = String(p.policyHref || defaults.policyHref)
+const policyHref = policyHrefRaw.startsWith('/') ? sitePath(policyHrefRaw) : policyHrefRaw
+const policyExternal = /^https?:/i.test(policyHrefRaw)
+const consentHrefRaw = String(p.consentHref || defaults.consentHref)
+const consentHref = consentHrefRaw.startsWith('/') ? sitePath(consentHrefRaw) : consentHrefRaw
+const consentExternal = /^https?:/i.test(consentHrefRaw)
 ---
 
 <dialog class="dialog" id="request-dialog" aria-labelledby="dialog-title" data-block="site_chrome">
@@ -25,6 +44,19 @@ const p = mergeProps(defaults, Astro.props.props)
     </div>
     <p class="dialog-lead" id="dialog-lead"></p>
     <p class="dialog-choice" id="dialog-choice"></p>
+    <div class="dialog-field">
+      <label for="dialog-name">{String(p.nameLabel)}</label>
+      <input
+        id="dialog-name"
+        name="name"
+        type="text"
+        autocomplete="name"
+        placeholder={String(p.namePlaceholder)}
+        maxlength="80"
+        required
+      />
+      <p class="field-error" id="dialog-name-error" hidden></p>
+    </div>
     <div class="dialog-field">
       <label for="dialog-phone">{String(p.phoneLabel)}</label>
       <input
@@ -49,7 +81,9 @@ const p = mergeProps(defaults, Astro.props.props)
       <input id="dialog-consent" type="checkbox" name="consent" />
       <span>
         {String(p.consentLabel)}{' '}
-        <a href={String(p.policyHref)} target="_blank" rel="noopener noreferrer">{String(p.consentPolicyLabel)}</a>
+        <a href={consentHref} target={consentExternal ? '_blank' : undefined} rel={consentExternal ? 'noopener noreferrer' : undefined}>{String(p.consentDocLabel)}</a>
+        {' '}{String(p.consentJoin)}{' '}
+        <a href={policyHref} target={policyExternal ? '_blank' : undefined} rel={policyExternal ? 'noopener noreferrer' : undefined}>{String(p.consentPolicyLabel)}</a>
       </span>
     </label>
     <p class="field-error" id="dialog-consent-error" hidden></p>
@@ -57,3 +91,39 @@ const p = mergeProps(defaults, Astro.props.props)
     <p class="form-status" id="dialog-status" role="status"></p>
   </form>
 </dialog>
+
+<div
+  class="cookie-banner"
+  data-cookie-banner
+  role="dialog"
+  aria-modal="false"
+  aria-labelledby="cookie-banner-title"
+  aria-describedby="cookie-banner-text"
+  hidden
+>
+  <div class="cookie-banner__panel">
+    <div class="cookie-banner__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 3a9 9 0 1 0 9 9 3.2 3.2 0 0 1-3.2-3.2A3.2 3.2 0 0 1 12 3Z"></path>
+        <circle cx="9" cy="10" r="1" fill="currentColor" stroke="none"></circle>
+        <circle cx="13.5" cy="14" r="1" fill="currentColor" stroke="none"></circle>
+        <circle cx="8.5" cy="15.5" r="0.8" fill="currentColor" stroke="none"></circle>
+      </svg>
+    </div>
+
+    <p class="cookie-banner__copy" id="cookie-banner-text">
+      <span id="cookie-banner-title" class="visually-hidden">Уведомление о cookie</span>
+      {String(p.cookieText)}{' '}
+      <a class="cookie-banner__link" href={cookieHref}>{String(p.cookiePolicyLabel)}</a>
+    </p>
+
+    <div class="cookie-banner__actions">
+      <button class="km-btn km-btn--solid km-btn--sm cookie-banner__button" type="button" data-cookie-accept>
+        {String(p.cookieAcceptLabel)}
+      </button>
+      <button class="km-btn km-btn--ghost km-btn--sm cookie-banner__button" type="button" data-cookie-decline>
+        {String(p.cookieDeclineLabel)}
+      </button>
+    </div>
+  </div>
+</div>
